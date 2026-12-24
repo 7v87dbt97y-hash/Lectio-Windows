@@ -2,6 +2,8 @@
 
 [Download Lectio med indbygget Python](https://github.com/7v87dbt97y-hash/Lectio-Windows/releases/download/v0.2.0-preview/Lectio-Windows-x64.zip)
 
+**Har du hentet Lectio-Windows-main.zip?** Det er kildekoden. Hent i stedet Lectio-Windows-x64.zip via linket ovenfor. Du behøver hverken pip eller en separat Python-installation.
+
 1. Højreklik på ZIP-filen, og vælg **Udpak alle**. Brug en kort placering, fx mappen Overførsler.
 2. Åbn mappen Lectio og dobbeltklik på **Lectio.exe**. Lad konsolvinduet stå åbent. Du skal ikke installere Python.
 3. Vælg **Kom i gang** i browseren, vælg din skole og log ind med din egen konto. Første gang kræves internet til hentning af Chromium.
