@@ -1,0 +1,25 @@
+name: Windows package
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  startup:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - name: Download and extract
+        shell: pwsh
+        run: |
+          Invoke-WebRequest "https://github.com/7v87dbt97y-hash/Lectio-Windows/releases/download/v0.2.0-preview/Lectio-Windows-x64.zip" -OutFile app.zip
+          Expand-Archive app.zip -DestinationPath "Elev Ø"
+      - name: Launch EXE without installed Python on PATH
+        working-directory: Elev Ø/Lectio
+        run: |
+          Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version
+          .\runtime\python.exe -X utf8 smoke.py
+      - name: Verify private Chromium installation
+        working-directory: Elev Ø/Lectio
+        run: |
+          .\runtime\python.exe -X utf8 -m lectio_core.foundation.browser_runtime
+          if ($LASTEXITCODE) { exit 1 }
+          .\runtime\python.exe -X utf8 -c "from lectio_core.foundation.browser_runtime import configure_browser_runtime,launch_options; configure_browser_runtime(); from playwright.sync_api import sync_playwright; p=sync_playwright().start(); b=p.chromium.launch(**launch_options()); print(b.version); b.close(); p.stop()"

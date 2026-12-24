@@ -5,6 +5,11 @@ with tempfile.TemporaryDirectory() as folder:
     for key in ('LECTIO_ACCOUNT_ROOT','LECTIO_DATA_DIR','LECTIO_LEGACY_ROOT'):
         env.pop(key,None)
     cmd=[sys.executable,'-X','utf8','-B','Lectio app samlet.py','--no-open']
+    packaged = Path("Lectio.exe").is_file()
+    if packaged:
+        print(sys.getwindowsversion(),flush=True)
+        env["PATH"]=os.path.join(env["SYSTEMROOT"],"System32")
+        cmd=[str(Path("Lectio.exe").resolve()),"--no-open"]
     child=subprocess.Popen(cmd,env=env)
     try:
         base='http://127.0.0.1:29748'
@@ -24,5 +29,8 @@ with tempfile.TemporaryDirectory() as folder:
         assert (Path(folder)/'LectioWindows').is_dir()
         print('OK',len(assets))
     finally:
-        child.terminate()
+        if packaged and child.poll() is None:
+            subprocess.run(["taskkill","/PID",str(child.pid),"/T","/F"],check=True)
+        elif child.poll() is None:
+            child.terminate()
         child.wait(timeout=15)

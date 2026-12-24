@@ -1,12 +1,14 @@
-# Lectio til Windows – prøveversion
+# Lectio til Windows 11 x64
 
-Uofficielt elevprojekt. Kræver Windows 11 x64, Python 3.14 x64 med kommandoen py og internet.
+[Download Lectio med indbygget Python](https://github.com/7v87dbt97y-hash/Lectio-Windows/releases/download/v0.2.0-preview/Lectio-Windows-x64.zip)
 
-1. Hent kildekoden via Code → Download ZIP og pak hele mappen ud.
-2. Dobbeltklik på Start Lectio.cmd. Første gang installeres Python-pakker automatisk. Lad vinduet stå åbent.
-3. I browseren vælger du Kom i gang, vælger din skole og logger ind med dit eget Lectio-login. Appens egen Chromium hentes ved første behov.
-4. Afslut med Ctrl+C i kommandovinduet. AI kræver en separat lokal forbindelse til din egen udbyder.
+1. Højreklik på ZIP-filen, og vælg **Udpak alle**. Brug en kort placering, fx mappen Overførsler.
+2. Åbn mappen Lectio og dobbeltklik på **Lectio.exe**. Lad konsolvinduet stå åbent. Du skal ikke installere Python.
+3. Vælg **Kom i gang** i browseren, vælg din skole og log ind med din egen konto. Første gang kræves internet til hentning af Chromium.
+4. Afslut med Ctrl+C i konsolvinduet. AI kræver en separat lokal forbindelse til din egen udbyder.
 
 Brug hver jeres Windows-bruger på en delt computer. Login, svar og lokale indstillinger gemmes i %LOCALAPPDATA%\LectioWindows. Del aldrig denne mappe. Luk appen før du fjerner mappen. Sletning fjerner også lokale svar og profiler.
 
-Appen kører i browseren. Mac-funktioner som menulinje, Nøglering, Wispr Flow og direkte redigering i åbne Office-dokumenter er ikke porteret. Almindelige dokumenter åbnes i Windows' standardprogram. Visse knapper og hjælpetekster gælder stadig Mac. AI, konvertering, forhåndsvisning og skolelogin er ikke verificeret på Windows. Der følger ingen lærebøger eller elevkonti med.
+Uofficiel, usigneret prøveversion. Windows kan vise en advarsel. Appen er ikke verificeret på Windows 11. Test Lectio.cmd kontrollerer opstart og webfiler med en midlertidig profil uden skolelogin. Mac-funktioner som menulinje, Nøglering, Wispr Flow og direkte redigering i åbne Office-dokumenter er ikke porteret. Almindelige dokumenter åbnes i Windows' standardprogram. Visse knapper og hjælpetekster gælder stadig Mac. AI, konvertering, forhåndsvisning og skolelogin er ikke verificeret på Windows.
+
+GitHubs Code → Download ZIP indeholder kun kildekoden. Brug linket ovenfor til den færdige pakke.
