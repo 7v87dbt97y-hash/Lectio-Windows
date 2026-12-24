@@ -1,0 +1,55 @@
+.automation-page{max-width:980px}
+.auto-summary{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid #dbe4ef;border-radius:14px;background:#fff}
+.auto-summary>div{flex:1;min-width:0}
+.auto-summary strong{display:block;font-size:16px}
+.auto-summary small{display:block;margin-top:2px;font-size:13px;color:#5f7089}
+.auto-summary .auto-bar{margin-top:8px;max-width:360px}
+.auto-bar{display:block;height:5px;border-radius:999px;background:#e4eaf3;overflow:hidden}
+.auto-bar>span{display:block;height:100%;border-radius:inherit;background:#256b4a;transition:width .3s}
+.auto-list{list-style:none;margin:0;padding:0}
+.auto-row{display:grid;grid-template-columns:minmax(150px,190px) minmax(0,1fr) auto;align-items:center;gap:18px;min-height:62px;padding:9px 18px}
+.auto-row+.auto-row{border-top:1px solid #edf1f6}
+.auto-row-name strong{display:flex;align-items:center;gap:8px;font-size:14px}
+.auto-row-name{display:block;justify-self:start;margin:-6px -10px;padding:6px 10px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.auto-row-name:hover{background:rgba(37,84,160,.07)}
+.auto-row-name:focus-visible{outline:2px solid #2f6fd6;outline-offset:2px}
+.auto-row-go{display:inline-flex;opacity:0;color:#5f7089;transform:translateX(-3px);transition:opacity .15s,transform .15s}
+.auto-row-go svg{width:14px;height:14px}
+.auto-row-name:hover .auto-row-go,.auto-row-name:focus-visible .auto-row-go{opacity:1;transform:none}
+html[data-theme="dark"] .auto-row-name:hover{background:rgba(255,255,255,.07)}
+.auto-row-name small{display:block;margin-top:1px;font-size:12.5px;color:#5f7089}
+.auto-row-status small{display:block;font-size:12.5px;color:#5f7089}
+.auto-row-status small[data-tone="warn"]{color:#9a5b00;font-weight:600}
+.auto-row-status small[data-tone="ok"]{color:#256b4a;font-weight:600}
+.auto-row-status .auto-bar{margin-top:5px;max-width:300px}
+.auto-row-actions{display:flex;align-items:center;justify-content:flex-end;gap:14px}
+.auto-row[data-on="true"]{background:#f6f9fe}
+.auto-weeks{overflow:hidden}
+.auto-group-title{margin:0;padding:14px 18px 6px;border-top:1px solid #edf1f6;font-size:12px;font-weight:700;color:#5f7089}
+.auto-more{padding:6px 18px 14px}
+.auto-past{border-top:1px solid #edf1f6}
+.auto-past>summary{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;font-size:12px;font-weight:700;color:#5f7089;cursor:pointer;list-style:none}
+.auto-past>summary::-webkit-details-marker{display:none}
+.auto-past>summary>span{display:flex;align-items:center;gap:8px}
+.auto-past>summary svg{width:14px;height:14px;transition:transform .15s}
+.auto-past[open]>summary svg{transform:rotate(90deg)}
+.auto-past .auto-row:first-child{border-top:1px solid #edf1f6}
+.auto-days{display:flex;gap:6px}
+.auto-day{min-width:44px;height:34px;padding:0 10px;border:1px solid #dbe4ef;border-radius:9px;background:#fff;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+.auto-day[aria-pressed="true"]{border-color:#1c4eb0;background:#1c4eb0;color:#fff;font-weight:600}
+#autoRecheck{height:36px;padding:0 10px;border:1px solid #dbe4ef;border-radius:9px;background:#fff;color:inherit;font:inherit;font-size:13px}
+.auto-note{margin-top:14px}
+html[data-theme="dark"] .auto-summary,html[data-theme="dark"] .auto-day,html[data-theme="dark"] #autoRecheck{background:#172130;border-color:#33445a}
+html[data-theme="dark"] .auto-summary small,html[data-theme="dark"] .auto-row-name small,html[data-theme="dark"] .auto-row-status small,html[data-theme="dark"] .auto-group-title,html[data-theme="dark"] .auto-past>summary{color:#a9b8cc}
+html[data-theme="dark"] .auto-row+.auto-row,html[data-theme="dark"] .auto-group-title,html[data-theme="dark"] .auto-past,html[data-theme="dark"] .auto-past .auto-row:first-child{border-color:#2a394c}
+html[data-theme="dark"] .auto-row[data-on="true"]{background:#1b2738}
+html[data-theme="dark"] .auto-bar{background:#2a394c}
+html[data-theme="dark"] .auto-bar>span{background:#55b285}
+html[data-theme="dark"] .auto-row-status small[data-tone="warn"]{color:#f0bd6b}
+html[data-theme="dark"] .auto-row-status small[data-tone="ok"]{color:#7fd0a8}
+html[data-theme="dark"] .auto-day[aria-pressed="true"]{background:#3f6fd0;border-color:#3f6fd0;color:#fff}
+@media(prefers-reduced-motion:reduce){.auto-bar>span,.auto-past>summary svg{transition:none}}
+@media(max-width:700px){.auto-summary{flex-wrap:wrap}.auto-days{flex-wrap:wrap}.auto-row{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.auto-row-status{grid-column:1/-1;grid-row:2}.auto-row-status:empty{display:none}}
+/* One more tab: the bar still holds its tabs and the light/dark switch on one line. */
+.settings-tabs button[data-page]{padding-inline:9px}
+.settings-tabs .settings-tabs-gap{width:2px}

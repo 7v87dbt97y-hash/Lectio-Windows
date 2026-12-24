@@ -1,0 +1,1 @@
+"""From the model's answer to the finished Word document: task boundaries and titles, headings, question typography, links, equations, drawn figures, highlights, page flow, the check of every answer, the list of what is missing, and the student's own documents."""

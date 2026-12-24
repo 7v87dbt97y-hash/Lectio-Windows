@@ -1,0 +1,31 @@
+/* A picture question of an exam set, in the page of Billedbeskrivelser (training-pictures.js). The page's own look comes from
+   picture-descriptions.css; here it only stands inside the task's page: no frame of its own, and the page scrolls as one. */
+.training-shell.is-task-picture{--t-column:1500px}
+.is-task-picture .tk-body{gap:26px}
+.is-task-picture .tk-side{order:2}
+.is-task-picture .tk-head:empty{display:none}
+.is-task-picture .pd-page.is-exam{display:block;border-radius:0;overflow:visible;background:none}
+.is-task-picture .pd-page.is-exam .pd-work{display:block;height:auto}
+.is-task-picture .pd-page.is-exam .pd-library{overflow:visible;padding:0;background:none}
+.is-task-picture .pd-page.is-exam .pd-width{max-width:none;margin:0}
+.is-task-picture .pd-page.is-exam .pd-instruction{white-space:pre-line}
+.is-task-picture .pd-figure img{max-height:min(62vh,620px);object-fit:contain}
+.is-task-picture .pd-zoom.is-zoomed .pd-figure img{max-height:none}
+/* The set's own list can stand beside the task, so it is the page's own width that decides, not the window's. */
+.is-task-picture .tk-main{container:exam-picture/inline-size}
+/* In one column the writing comes right under the picture and its task; the words, the checks and the tools follow it. */
+@container exam-picture (max-width:760px){
+ .pd-page.is-exam .pd-task{grid-template-columns:minmax(0,1fr);gap:14px}
+ .pd-page.is-exam :is(.pd-task-left,.pd-task-right){display:contents}
+ .pd-page.is-exam .pd-task>*>*{margin-top:0;margin-bottom:0}
+ .pd-page.is-exam .pd-words{order:1}.pd-page.is-exam .pd-checks{order:2}.pd-page.is-exam .pd-side{order:3}.pd-page.is-exam .pd-helper:not(.pd-side *){order:4}
+}
+/* Træning gives every button its own ink; these keep Billedbeskrivelser's. */
+html body[data-page="training"] .training-shell .pd-page.is-exam :is(.pd-button:not(.is-quiet),.pd-pill[aria-pressed="true"],.pd-free-step.is-now){color:var(--d-on-primary,#fff)}
+html body[data-page="training"] .training-shell .pd-page.is-exam .pd-link{color:var(--t-accent)}
+.tk-picture-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--t-line)}
+.tk-picture-right{display:flex;flex:1 1 100%;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.tk-picture-right>div{display:flex;flex:1 1 160px;flex-direction:column;gap:1px;min-width:0}
+.tk-picture-right strong{font-size:15px;color:var(--t-ink)}
+.tk-picture-right small{font-size:13px;color:var(--t-muted)}
+.tk-picture-right .tk-verdict-mark{--tk-tone:var(--tk-ok)}

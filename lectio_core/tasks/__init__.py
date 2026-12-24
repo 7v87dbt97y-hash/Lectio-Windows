@@ -1,0 +1,1 @@
+"""Finding the tasks a lesson gives: exercise lists, tasks in materials, slides and books, exercise numbers and names, teacher directions, oral presentations, and receipts so a task is made only once."""

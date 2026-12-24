@@ -1,0 +1,17 @@
+/* Notch embed (?notch=1): only the module's sections, on a transparent page in the notch's dark card. */
+html.notch-embed,html.notch-embed body{background:transparent!important;margin:0!important;padding:0!important;min-width:0!important;overflow-x:hidden!important}
+html.notch-embed .shell,html.notch-embed .boot-screen,html.notch-embed #toast,html.notch-embed #detail>.dialoghead,
+html.notch-embed .module-overview-meta,html.notch-embed .module-session-actions,html.notch-embed .module-chat-panel,html.notch-embed .module-chat-open-button,
+html.notch-embed .module-toolbar-panel,html.notch-embed .module-feedback,html.notch-embed .module-chapter-form,html.notch-embed .module-chapter-status,
+html.notch-embed .module-chapter-remove,html.notch-embed .module-panel:has(.module-chapter-form):not(:has(.module-chapter-find)),
+html.notch-embed .word-help,html.notch-embed .word-help-action,html.notch-embed .highlight-bar,html.notch-embed #moduleHoverPreview,html.notch-embed .photo-zoom{display:none!important}
+html.notch-embed #detail{position:fixed!important;inset:0!important;width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important;overflow-x:hidden!important;overflow-y:auto!important;scrollbar-gutter:auto!important}
+html.notch-embed #detail::backdrop{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.notch-embed #detail>.dialogbody{padding:6px!important;margin:0!important;background:transparent!important;overflow:visible!important;max-height:none!important;min-width:0!important}
+html.notch-embed .module-detail-content,html.notch-embed .module-organized,html.notch-embed .module-reading{width:100%!important;max-width:none!important;min-width:0!important;margin-left:0!important;margin-right:0!important;grid-template-columns:minmax(0,1fr)!important}
+html.notch-embed .module-detail-content.module-enter{animation:none!important}
+html.notch-embed .module-reading>*{min-width:0;max-width:100%}
+html.notch-embed #detailBody{overflow-wrap:anywhere}
+html.notch-embed #detailBody :is(img,video,svg,iframe,table,canvas){max-width:100%}
+html.notch-embed #detailBody pre{white-space:pre-wrap}
+html.notch-embed .module-task-section:not(:has(.module-task-card)){display:none!important}

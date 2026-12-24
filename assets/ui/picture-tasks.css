@@ -1,0 +1,32 @@
+/* Billedbeskrivelser: choosing one of the exam's tasks and what it demands (picture-tasks.js). */
+.pd-choose{margin-bottom:14px;padding:12px 14px;border:1px solid var(--d-line,#d5e0ee);border-radius:12px;background:var(--d-surface,#fff)}
+.pd-choose .pd-pills,.pd-wants .pd-pills{margin:0;gap:6px}
+.pd-choose-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:8px}
+.pd-choose-head .pd-subhead{margin:0}
+.pd-choose-wants{margin-top:12px}
+.pd-choose-wants>summary{width:max-content;max-width:100%;cursor:pointer;color:var(--training-muted);font-size:12.5px;font-weight:700}
+.pd-wants{display:grid;gap:8px;margin-top:10px}
+.pd-want-row{display:grid;grid-template-columns:98px minmax(0,1fr);align-items:baseline;gap:4px 10px}
+.pd-want-name{color:var(--training-muted);font-size:12.5px;font-weight:650}
+.pd-make .pd-wants{margin:12px 0 14px}
+.pd-make>.pd-pills{margin-bottom:0;gap:6px}
+.pd-options{display:grid;gap:6px;margin-bottom:14px}
+.pd-option{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--d-line,#d5e0ee);border-radius:10px;background:var(--d-surface,#fff);color:inherit;font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.pd-option-box{display:grid;flex:none;place-items:center;width:20px;height:20px;border:1.5px solid currentColor;border-radius:5px;font-weight:700;line-height:1}
+.pd-option.is-right{border-color:#2f8a5b}
+.pd-option.is-wrong{border-color:#c0563f}
+.pd-pair-photo{margin:0 0 16px}
+.pd-pair-photo figcaption{margin-bottom:6px;font-size:13.5px;font-weight:700}
+.pd-pair-rows{display:grid;gap:8px;margin:12px 0;padding:0;list-style:none}
+.pd-pair-row{padding:10px 12px;border:1px solid var(--d-line,#d5e0ee);border-radius:10px;background:var(--d-surface,#fff)}
+.pd-pair-row>p{margin:0 0 8px}
+.pd-pair-row>p.pd-muted{margin:8px 0 0}
+.pd-pair-row .pd-pills{align-items:center;margin:0;gap:6px}
+.pd-pair-row.is-right{border-color:#2f8a5b}
+/* The answer given stays to be seen when it is right and can no longer be changed. */
+.pd-pair-row .pd-pill:disabled{cursor:default}
+#pdRoot .pd-pair-row .pd-pill[aria-pressed="true"]:disabled{opacity:1;background:#2f8a5b!important;border-color:#2f8a5b!important;color:#fff!important}
+.pd-pair-row.is-wrong{border-color:#c0563f}
+.pd-pair-mark{font-size:12.5px;font-weight:650}
+@container (max-width:460px){.pd-want-row{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.pd-want-row{grid-template-columns:minmax(0,1fr)}}

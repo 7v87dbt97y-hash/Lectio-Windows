@@ -1,0 +1,488 @@
+/* Opgaveretter: file uploads, explained feedback and teacher requirements. */
+.book-review-page{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+.book-review-card{padding:0;border:1px solid var(--d-line,#dfe7f2);border-radius:var(--d-radius,14px);background:var(--d-surface,#fff);box-shadow:var(--d-shadow-sm,none);min-width:0}
+.book-review-history>h3{margin:0 0 4px;font-size:15px;color:var(--d-ink,#142c48)}
+.book-review-field small{font-weight:400;font-size:12px;color:var(--d-muted,#5b6b80)}
+.book-review-view-head h3{margin:0 0 4px;font-size:16px;color:var(--d-ink,#142c48)}
+.book-review-row strong{display:block;font-size:13.5px;font-weight:600}
+.book-review-book{margin-top:4px}
+.book-review-book .module-theory-scroll{max-height:520px;overflow:auto}
+@media (max-width:980px){.book-review-page{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.book-review-card{padding:14px}}
+.book-review-form{display:flex;flex-direction:column;gap:12px}
+.book-review-intro{margin:0;font-size:13.5px;line-height:1.5;color:var(--d-ink-2,#33465e)}
+.book-review-field{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13px;color:var(--d-ink,#142c48)}
+.book-review-small{margin:0;font-size:12px;color:var(--d-muted,#5b6b80)}
+.book-review-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.book-review-status{font-size:13px;color:var(--d-accent,#285db1)}
+.book-review-status:empty{display:none}
+.book-review-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.book-review-list:empty{display:none}
+.book-review-working{margin:0;font-size:13px;color:var(--d-accent,#285db1)}
+.book-review-row{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:1px solid var(--d-line,#d6e1f0);border-radius:10px;background:var(--d-surface,#fff);color:var(--d-ink,#142c48);text-align:left;font:inherit;font-size:13px;cursor:pointer}
+.book-review-row:hover{background:var(--d-sunken,#eef4fc)}
+.book-review-row small{display:block;font-size:11.5px;color:var(--d-muted,#5b6b80)}
+.book-review-row[aria-pressed="true"]{background:var(--d-primary,#142c48);border-color:var(--d-primary,#142c48);color:var(--d-on-primary,#fff)}
+.book-review-row[aria-pressed="true"] small{color:inherit;opacity:.8}
+.book-review-count{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;border-radius:8px;background:var(--d-sunken,#e8eef7);color:var(--d-ink,#142c48);font-weight:700}
+.book-review-row[aria-pressed="true"] .book-review-count{background:var(--d-on-primary,#fff);color:var(--d-primary,#142c48)}
+.book-review-view{margin-top:16px;padding-top:14px;border-top:1px solid var(--d-line,#dfe7f2)}
+.book-review-basis{margin:0 0 8px;font-size:13px;color:var(--d-ink-2,#33465e)}
+.book-review-group{margin-top:16px}
+.book-review-group h4{margin:0 0 6px;font-size:14px;color:var(--d-ink,#142c48)}
+.book-review-group :is(ul,ol){margin:0;padding-left:20px;line-height:1.5}
+.book-review-group li+li{margin-top:10px}
+.book-review-group li>p{margin:0}
+.book-review-group.is-errors h4{color:#b3261e}
+.book-review-none{margin:0;font-size:13px;color:var(--d-muted,#5b6b80)}
+.book-review-cite{margin:6px 0 0;padding:6px 10px;border-left:3px solid var(--d-accent,#1f5bd8);background:var(--d-accent-soft,#eef3fd);border-radius:0 8px 8px 0}
+.book-review-cite blockquote{margin:0;font-style:italic;font-size:13px}
+.book-review-cite blockquote::before{content:'“'}
+.book-review-cite blockquote::after{content:'”'}
+.book-review-cite figcaption{margin-top:3px;font-size:12px;color:var(--d-muted,#5b6b80)}
+.book-review-id{display:inline-block;margin-right:6px;padding:0 5px;border-radius:5px;background:var(--d-primary,#142c48);color:var(--d-on-primary,#fff);font-size:11px;font-weight:700;font-style:normal;line-height:17px}
+.book-review-unchecked{display:block;margin-top:3px;font-size:12px;color:#8a5a00}
+.book-review-sections{list-style:none;padding:0!important}
+html[data-theme="dark"] .book-review-group.is-errors h4{color:#ff8a80}
+html[data-theme="dark"] .book-review-unchecked{color:#f0c060}
+html[data-theme="dark"]:not([data-design="ny"]) :is(.book-review-card,.book-review-row){background:#172130;border-color:#33445a;color:#e7eef8}
+html[data-theme="dark"]:not([data-design="ny"]) .book-review-cite{background:#18233a}
+
+.book-review-group li>.book-review-argument{margin-top:4px;color:var(--d-ink-2,#33465e)}
+.book-review-requirements{list-style:none;padding-left:0!important}
+.book-review-requirement-status{display:inline-block;margin-bottom:4px;padding:2px 7px;border-radius:6px;font-size:12px;font-weight:600;background:var(--d-sunken,#eef4fc);color:var(--d-ink,#142c48)}
+.book-review-requirement-status.is-opfyldt{border-left:3px solid #23834a}
+.book-review-requirement-status.is-delvist{border-left:3px solid #b77a13}
+.book-review-requirement-status.is-mangler{border-left:3px solid #c4433b}
+
+.book-review-document{padding-top:14px;border-top:1px solid var(--d-line,#dfe7f2)}
+.book-review-changes p{white-space:pre-wrap;overflow-wrap:anywhere}
+.book-review-apply-status{font-size:13px;color:var(--d-accent,#285db1)}
+.book-review-apply-status:empty{display:none}
+/* Document cards */
+
+
+.book-review-corrected-card{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:1px solid var(--d-line,#dfe7f2);border-radius:10px;background:var(--d-surface,#fff);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.book-review-corrected-card:hover{border-color:var(--d-accent,#285db1)}
+.book-review-corrected-card>span:nth-child(2){flex:1;min-width:0}
+.book-review-corrected-card strong{display:block;font-size:13.5px;overflow-wrap:anywhere}
+.book-review-corrected-card small{display:block;font-size:12px;color:var(--d-muted,#5b6b80)}
+
+.book-review-doc-icon{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;background:#e8f0fc;color:#2b5797;flex:none}
+.book-review-corrected-card{margin-top:10px}
+.book-review-corrected-card .btn{pointer-events:none;white-space:nowrap}
+
+html[data-theme="dark"]:not([data-design="ny"]) :is(.book-review-corrected-card){background:#172130;border-color:#33445a;color:#e7eef8}
+@media (max-width:560px){.book-review-corrected-card{flex-wrap:wrap}.book-review-corrected-card .btn{width:100%;text-align:center}}
+
+/* Same panel headings and file-reference interaction as the other app pages. */
+.book-review-page,.book-review-page *{box-sizing:border-box}
+.book-review-page{overflow-wrap:anywhere}
+
+.book-review-panel-body{padding:20px;min-width:0}
+.book-review-card>.module-panel-heading{background:var(--d-surface-2,#f7f9fc);border-color:var(--d-line,#dfe7f2)}
+
+.book-review-uploads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.book-review-drop{display:flex;align-items:center;flex:1;min-width:0;border:1px dashed var(--d-line,#b7c8de);border-radius:9px;background:var(--d-surface-2,#fbfcff);font-weight:400}
+.book-review-file{display:flex;align-items:center;gap:10px;flex:1;min-width:0;padding:16px 12px;border:0;border-radius:9px;background:transparent;color:var(--d-ink,#294465);font:inherit;text-align:left;cursor:pointer}
+.book-review-file>span:last-child{min-width:0}
+.book-review-file strong{display:block;font-size:12px;line-height:1.5;font-weight:600;overflow-wrap:anywhere}
+.book-review-file small{display:block;margin-top:4px;line-height:1.5}
+.book-review-file:hover{background:var(--d-sunken,#eef4fc)}
+.book-review-drop.is-dragging,.book-review-form.is-dragging{outline:2px solid var(--d-accent,#3768bd);outline-offset:5px;background:var(--d-accent-soft,#eef4ff)}
+.book-review-remove{margin-right:8px;flex:none;font-size:12px}
+.book-review-page button:focus-visible,.book-review-page summary:focus-visible{outline:2px solid var(--d-accent,#3768bd);outline-offset:3px}
+.book-review-page [hidden]{display:none!important}
+.book-review-row>span:last-child{min-width:0}
+.book-review-row small{line-height:1.5}
+.book-review-row .book-review-overview{margin-top:5px;font-weight:600}
+.book-review-view-head{padding-bottom:14px;border-bottom:1px solid var(--d-line,#dfe7f2)}
+.book-review-meta,.book-review-topics{margin:6px 0;font-size:12px;color:var(--d-muted,#5b6b80)}
+.book-review-overview{margin:8px 0 0;font-size:12px;font-weight:600;line-height:1.6;color:var(--d-ink,#142c48)}
+.book-review-row[aria-pressed="true"] .book-review-overview{color:inherit}
+.book-review-group{padding:16px;border:1px solid var(--d-line,#dfe7f2);border-radius:10px;background:var(--d-surface,#fff)}
+.book-review-group summary,.book-review-change-details summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--d-ink,#142c48)}
+.book-review-group[open]>summary,.book-review-change-details[open]>summary{margin-bottom:12px}
+.book-review-change-details{margin-top:12px}
+.book-review-view>[data-book-review-delete]{margin-top:16px;font-size:12px;color:var(--d-muted,#5b6b80)}
+.book-review-view>.book-review-small{margin-top:16px}
+
+.book-review-doc-icon img,.book-review-doc-icon svg{width:24px;height:24px;object-fit:contain}
+@media(max-width:760px){.book-review-uploads,.book-review-list{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.book-review-card{padding:0}.book-review-panel-body{padding:14px}.book-review-group{padding:12px}.book-review-drop{flex-wrap:wrap}.book-review-file{padding:13px 10px}.book-review-card>.module-panel-heading{padding:14px}}
+.book-review-document>.book-review-corrected-card:first-child{margin-top:0}
+.book-review-corrected-card+.book-review-actions{margin-top:12px}
+
+.book-review-model-control{position:relative;min-width:0}
+.book-review-model-control>.module-generation-model-panel{max-width:min(420px,calc(100vw - 40px));max-height:min(600px,70vh);overflow:auto;z-index:20}
+.book-review-model-control>.module-generation-model-button{max-width:100%;overflow-wrap:anywhere}
+
+/* Actionable diagnosis, with checked citations and a concrete next action. */
+.book-review-remarks{list-style:none;padding-left:0!important}
+.book-review-remarks>.book-review-remark{padding:14px;border:1px solid var(--d-line,#dfe7f2);border-radius:9px;min-width:0}
+.book-review-remark-title{font-weight:600}
+.book-review-badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.book-review-severity,.book-review-type{display:inline-block;padding:2px 7px;border-radius:5px;background:var(--d-sunken,#eef4fc);color:var(--d-ink,#142c48);font-size:12px}
+.book-review-severity.is-stor{border-left:3px solid #c4433b}
+.book-review-severity.is-middel{border-left:3px solid #b77a13}
+.book-review-severity.is-lille{border-left:3px solid #23834a}
+.book-review-remark>.book-review-where,.book-review-remark>.book-review-evidence{margin-top:8px;white-space:pre-wrap}
+.book-review-remark>.book-review-fix{margin-top:10px;padding:8px 10px;border-left:3px solid var(--d-accent,#285db1);background:var(--d-accent-soft,#eef3fd);border-radius:0 6px 6px 0;white-space:pre-wrap}
+.book-review-summary{font-size:13px;line-height:1.5;margin:10px 0 0;color:var(--d-ink-2,#33465e)}
+
+/* ---- Opgaveretter v3: calm cards, one colour per meaning (red fejl, amber mangler, green done) ---- */
+/* Fills behind white text are written in hsl(): the dark look lightens --br-* as text colours, and a light red behind
+   white text could not be seen (13.12.2026). */
+.book-review-page{--br-red:#c4433b;--br-red-bg:#fdf1f0;--br-amber:#b7791f;--br-amber-bg:#fdf6e8;--br-green:#23834a;--br-green-bg:#eef8f1;--br-blue:#285db1;--br-blue-bg:#eef3fc;--br-line:var(--d-line,#e3e9f2);--br-muted:var(--d-muted,#5b6b80)}
+/* Upload zones: the icon is the hint; the chosen file's name appears beside it. */
+.book-review-drop{min-height:76px;justify-content:center}
+.book-review-file{justify-content:center;padding:18px 12px}
+.book-review-file-text:has(strong:empty){display:none}
+.book-review-drop.has-file .book-review-file{justify-content:flex-start}
+/* Program logos (Word, PowerPoint, PDF …) at one size everywhere. */
+.book-review-type-icon{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;border-radius:9px;background:var(--d-surface-2,#f6f8fb)}
+.book-review-type-icon :is(img,svg){width:26px;height:26px}
+/* Pills */
+.book-review-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.book-review-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:650;white-space:nowrap;background:var(--d-sunken,#eef2f7);color:var(--d-ink,#142c48)}
+.book-review-pill.is-done{background:var(--br-green-bg);color:var(--br-green)}
+.book-review-pill.is-open,.book-review-pill.is-missing{background:var(--br-amber-bg);color:var(--br-amber)}
+.book-review-pill.is-error{background:var(--br-red-bg);color:var(--br-red)}
+.book-review-row[aria-pressed="true"] .book-review-pill{background:rgba(255,255,255,.16);color:inherit}
+/* Document cards and list rows */
+.book-review-corrected-card{gap:14px;padding:12px 14px}
+.book-review-corrected-text{flex:1;min-width:0}
+.book-review-corrected-text small{margin-top:2px}
+.book-review-row{gap:12px;padding:12px 14px;align-items:flex-start}
+.book-review-row .book-review-type-icon{width:34px;height:34px}
+.book-review-row[aria-pressed="true"] .book-review-type-icon{background:rgba(255,255,255,.92)}
+.book-review-row-text{flex:1;min-width:0}
+.book-review-row-text strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* The open correction */
+.book-review-view{display:grid;gap:16px;margin-top:18px;padding-top:18px;border-top:1px solid var(--br-line)}
+.book-review-hero{display:flex;align-items:center;gap:14px}
+.book-review-hero .book-review-type-icon{width:48px;height:48px;border-radius:12px}
+.book-review-hero .book-review-type-icon :is(img,svg){width:32px;height:32px}
+.book-review-hero h3{margin:0;font-size:19px;line-height:1.3;color:var(--d-ink,#142c48)}
+.book-review-hero .book-review-meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin:4px 0 0;font-size:12.5px;color:var(--br-muted)}
+.book-review-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.book-review-tile{padding:12px 14px;border-radius:12px;border:1px solid var(--br-line);background:var(--d-surface,#fff)}
+.book-review-tile strong{display:block;font-size:24px;line-height:1.1;font-weight:700}
+.book-review-tile span{font-size:12px;font-weight:600;color:var(--br-muted)}
+.book-review-tile.is-error strong{color:var(--br-red)}.book-review-tile.is-error{background:var(--br-red-bg);border-color:transparent}
+.book-review-tile.is-missing strong{color:var(--br-amber)}.book-review-tile.is-missing{background:var(--br-amber-bg);border-color:transparent}
+.book-review-tile.is-done strong{color:var(--br-green)}.book-review-tile.is-done{background:var(--br-green-bg);border-color:transparent}
+.book-review-tile.is-neutral strong{color:var(--br-blue)}.book-review-tile.is-neutral{background:var(--br-blue-bg);border-color:transparent}
+.book-review-summary{padding:14px 16px;border-radius:12px;background:var(--d-surface-2,#f6f8fb);border:1px solid var(--br-line)}
+.book-review-summary strong{display:block;font-size:12px;letter-spacing:.3px;text-transform:uppercase;color:var(--br-muted);margin-bottom:4px}
+.book-review-summary p{margin:0;font-size:14px;line-height:1.6}
+/* Blocks */
+.book-review-block{padding:16px;border:1px solid var(--br-line);border-radius:12px;background:var(--d-surface,#fff)}
+.book-review-block>h4{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:15px;color:var(--d-ink,#142c48)}
+.book-review-count-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 7px;border-radius:999px;background:var(--d-sunken,#eef2f7);font-size:11.5px;font-weight:700;color:var(--br-muted)}
+.book-review-block>summary{cursor:pointer;font-weight:650;font-size:14px}
+.book-review-priorities{margin:0;padding:0;list-style:none;counter-reset:prio;display:grid;gap:8px}
+.book-review-priorities li{counter-increment:prio;display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.book-review-priorities li::before{content:counter(prio);flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:hsl(217 63% 43%);color:#fff;font-size:12px;font-weight:700;margin-top:1px}
+.book-review-all-clear{margin:0;padding:12px 14px;border-radius:10px;background:var(--br-green-bg);color:var(--br-green);font-weight:650}
+/* Problem cards */
+.book-review-cards{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.book-review-card-item{position:relative;padding:14px 16px 14px 18px;border:1px solid var(--br-line);border-radius:11px;background:var(--d-surface,#fff)}
+.book-review-card-item::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:hsl(217 63% 43%)}
+.book-review-card-item.is-error::before{background:hsl(4 54% 50%)}
+.book-review-card-item.is-missing::before{background:hsl(36 71% 42%)}
+.book-review-chips{display:flex;gap:6px;margin-bottom:6px}
+.book-review-chip{padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.2px;background:var(--d-sunken,#eef2f7);color:var(--br-muted)}
+.book-review-chip.is-error{background:var(--br-red-bg);color:var(--br-red)}
+.book-review-chip.is-missing{background:var(--br-amber-bg);color:var(--br-amber)}
+.book-review-chip.is-step{background:var(--br-blue-bg);color:var(--br-blue)}
+.book-review-chip.is-stor{background:#fbe3e1;color:#9d2c24}
+.book-review-item-title{margin:0 0 10px;font-size:14.5px;font-weight:650;line-height:1.45;color:var(--d-ink,#142c48)}
+.book-review-lines{display:grid;gap:8px;margin:0}
+.book-review-line{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:baseline}
+.book-review-line dt{font-size:11px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--br-muted)}
+.book-review-line dd{margin:0;font-size:13.5px;line-height:1.55;color:var(--d-ink-2,#33465e)}
+.book-review-line q{font-style:italic;quotes:"“" "”"}
+.book-review-line cite{display:block;margin-top:2px;font-size:11.5px;font-style:normal;color:var(--br-muted)}
+.book-review-line.is-source dd{padding:8px 10px;border-radius:8px;background:var(--br-blue-bg)}
+.book-review-line.is-fix dd{padding:8px 10px;border-radius:8px;background:var(--br-green-bg);color:#1b5e38;font-weight:550}
+@media (max-width:620px){.book-review-line{grid-template-columns:minmax(0,1fr);gap:3px}}
+/* Requirements checklist */
+.book-review-checklist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.book-review-check{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--d-surface-2,#f8fafc)}
+.book-review-check-mark{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;font-size:13px;font-weight:700;color:#fff}
+.book-review-check.is-opfyldt .book-review-check-mark{background:hsl(144 58% 33%)}
+.book-review-check.is-delvist .book-review-check-mark{background:hsl(36 71% 42%)}
+.book-review-check.is-mangler .book-review-check-mark{background:hsl(4 54% 50%)}
+.book-review-check-title{margin:0;font-weight:650;font-size:13.5px}
+.book-review-check-why{margin:2px 0 0;font-size:13px;color:var(--d-ink-2,#33465e);line-height:1.5}
+.book-review-check-source{margin:6px 0 0;font-size:12.5px;color:var(--br-muted)}
+.book-review-check-source cite{font-style:normal;margin-left:6px}
+/* Good points */
+.book-review-good{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.book-review-good li{display:flex;gap:10px;align-items:flex-start}
+.book-review-good li>span{color:var(--br-green);font-weight:700}
+.book-review-good p{margin:0;font-size:13.5px}
+.book-review-good small{display:block;color:var(--br-muted);font-size:12.5px}
+/* Changes and tips */
+.book-review-changes del{color:var(--br-red);text-decoration-color:rgba(196,67,59,.5)}
+.book-review-changes ins{color:var(--br-green);text-decoration:none;font-weight:600}
+.book-review-tips{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--br-blue-bg)}
+.book-review-tips strong{font-size:12.5px}
+.book-review-tips ul{margin:4px 0 0;padding-left:18px;font-size:13px;line-height:1.5}
+.book-review-footer{display:flex;justify-content:flex-end;align-items:center;gap:10px}
+.book-review-delete{color:var(--br-muted)}
+html[data-theme="dark"] .book-review-page{--br-red-bg:#3a1f1d;--br-amber-bg:#3a2f17;--br-green-bg:#173323;--br-blue-bg:#1a2a44;--br-line:#2f3d52}
+html[data-theme="dark"] .book-review-line.is-fix dd{color:#9fe0b7}
+.book-review-upload-icon{color:var(--br-muted,#5b6b80)}.book-review-drop.is-dragging .book-review-upload-icon,.book-review-drop:hover .book-review-upload-icon{color:var(--br-blue,#285db1)}
+
+.book-review-comparison{min-width:0}
+.book-review-compare-head,.book-review-compare-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,.3fr) minmax(100px,.35fr);gap:12px;align-items:start}
+.book-review-compare-head{font-weight:600;padding:10px 0}
+.book-review-compare-list{list-style:none;margin:0;padding:0}
+.book-review-compare-row{padding:14px 0;border-top:1px solid var(--br-line);overflow-wrap:anywhere}
+.book-review-compare-row p{grid-column:1/-1;margin:0;font-size:13px}
+.book-review-compare-label{display:none}
+@media(max-width:560px){.book-review-compare-head{display:none}.book-review-compare-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.book-review-compare-row>strong{grid-column:1/-1}.book-review-compare-label{display:inline}.book-review-compare-row .book-review-pill{white-space:normal}.book-review-corrected-card{min-width:0}}
+.book-review-compare-summary{margin:0 0 10px}
+.book-review-before{font-weight:700}
+.book-review-before.is-bad{color:var(--br-red)}
+.book-review-before.is-part{color:var(--br-amber)}
+/* The corrected document: what is fixed, with how; simple ticks, nothing empty. */
+.book-review-fixed-heading{display:flex;align-items:center;gap:8px;margin:16px 0 10px;font-size:14px;color:var(--d-ink,#142c48)}
+.book-review-fixed,.book-review-still{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.book-review-fixed li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--br-green-bg)}
+.book-review-fixed li.is-part{background:var(--br-amber-bg)}
+.book-review-fixed-mark{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:hsl(144 58% 33%);color:#fff;font-size:12px;font-weight:700}
+.book-review-fixed li.is-part .book-review-fixed-mark{background:hsl(36 71% 42%)}
+.book-review-fixed-title{margin:0;font-weight:650;font-size:13.5px;line-height:1.45}
+.book-review-fixed-why{margin:3px 0 0;font-size:13px;line-height:1.5;color:var(--d-ink-2,#33465e)}
+.book-review-fixed-change{margin:4px 0 0;font-size:12.5px;line-height:1.5}
+.book-review-fixed-change del{color:var(--br-red)}.book-review-fixed-change ins{color:var(--br-green);text-decoration:none;font-weight:600}
+.book-review-still li{padding:8px 12px;border-radius:10px;background:var(--br-amber-bg);color:var(--br-amber);font-weight:600;font-size:13px}
+
+/* Opgaveretter: what the correction used from a book page, marked in yellow and listed beside "Sidens indhold". */
+.book-review-book .ibog-head{gap:10px}
+.book-review-book .ibog-head>h1,.book-review-book .ibog-head>h2{flex:1 1 260px}
+mark.review-used{background:#ffe45c;color:inherit;font-weight:700;border-radius:3px;padding:.05em 0;box-decoration-break:clone;-webkit-box-decoration-break:clone;scroll-margin-top:24px}
+.review-used-head{justify-content:flex-end;margin-bottom:12px}
+.review-used-toc ol{left:0;right:auto;width:min(380px,85vw)}
+.review-used-toc li{flex-direction:column}
+.review-used-toc li:before{display:none}
+.review-used-toc li strong{display:inline;background:#ffe45c;font-weight:700;color:#3a3000;border-radius:3px;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.review-used-toc li small{display:block;margin-top:3px;font-size:12px;color:#6b6b6b}
+.review-used-toc .ibog-toc-count{background:#e0b400;color:#2b2300}
+html[data-theme="dark"] mark.review-used,html[data-theme="dark"] .review-used-toc li strong{background:#7a6510;color:#fff6c8}
+html[data-theme="dark"] .review-used-toc li small{color:#a9b8ca}
+
+/* The sections used are book cards as in the timetable; the page folds out under its card. */
+.book-review-sections{display:flex;flex-direction:column;gap:10px;margin:10px 0 0}
+.book-review-section .book-review-id{display:inline-block;align-self:flex-start;width:max-content;margin-bottom:4px}
+.book-review-section .book-review-reading:not([hidden]){margin-top:12px}
+
+/* Fejl, Mangler and Krav opfyldt fold their own list out below the tiles, and in again. */
+button.book-review-tile{position:relative;display:block;width:100%;font:inherit;text-align:left;color:inherit;cursor:pointer;transition:filter .12s,box-shadow .12s}
+button.book-review-tile:hover:not(:disabled){filter:brightness(.97)}
+button.book-review-tile:focus-visible{outline:2px solid var(--br-blue);outline-offset:2px}
+button.book-review-tile:disabled{cursor:default}
+button.book-review-tile[aria-expanded="true"]{box-shadow:inset 0 0 0 2px currentColor}
+button.book-review-tile.is-error[aria-expanded="true"]{color:var(--br-red)}
+button.book-review-tile.is-missing[aria-expanded="true"]{color:var(--br-amber)}
+button.book-review-tile.is-done[aria-expanded="true"]{color:var(--br-green)}
+button.book-review-tile.is-neutral[aria-expanded="true"]{color:var(--br-blue)}
+.book-review-tile-arrow{position:absolute;top:12px;right:12px;display:inline-flex;color:var(--br-muted);transform:rotate(90deg);transition:transform .15s}
+.book-review-tile-arrow svg{width:16px;height:16px}
+button.book-review-tile[aria-expanded="true"] .book-review-tile-arrow{transform:rotate(-90deg)}
+.book-review-fold{margin-top:12px}
+.book-review-fold>ul{margin:0}
+/* Lærerens krav: several files listed one under the other, the add button below them. */
+.book-review-drop-many{flex-direction:column;align-items:stretch}
+.book-review-file-list{list-style:none;margin:0;padding:8px 8px 0;display:flex;flex-direction:column;gap:6px}
+.book-review-file-row{display:flex;align-items:center;gap:10px;min-width:0;padding:6px 4px 6px 10px;border:1px solid var(--d-line,#dbe4f0);border-radius:8px;background:var(--d-surface,#fff)}
+.book-review-file-row .book-review-remove{margin-right:0}
+.book-review-file-name{flex:1;min-width:0;font-size:12px;font-weight:600;line-height:1.5;color:var(--d-ink,#294465);overflow-wrap:anywhere}
+.book-review-drop-many.has-file .book-review-file{justify-content:center;padding:10px 12px}
+.book-review-drop-many.has-file .book-review-file .instruction-reference-icon svg{width:18px;height:18px}
+/* Dine rettelser: two sections (Dine opgaver / Rettelser) and the document shown with its marks. */
+.book-review-tabs{margin:0 0 14px}
+.book-review-rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.book-review-goto{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.review-doc{margin:14px 0}
+.review-doc-page-body{max-height:640px;overflow:auto;border:1px solid var(--br-line);border-radius:12px;padding:18px 22px;background:var(--d-surface,#fff);font-size:14px;line-height:1.65}
+.review-doc-row{margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+h5.review-doc-row{font-size:15px;margin:14px 0 8px}
+.review-doc-row.is-question{font-weight:600}
+.review-doc-row.is-table{padding-left:10px;border-left:2px solid var(--br-line)}
+.review-doc-page{margin:18px 0 8px;padding-top:10px;border-top:1px dashed var(--br-line);font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--br-muted)}
+.review-doc-page:first-child{margin-top:0;padding-top:0;border-top:0}
+.review-doc-cell{display:inline-block;min-width:44px;margin-right:8px;padding:0 6px;border-radius:5px;background:var(--br-blue-bg);color:var(--br-blue);font:600 11.5px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace}
+.review-doc-mark{border-radius:3px;padding:0 1px;color:inherit}
+.review-doc-mark sup{margin-left:2px;font-size:10px;font-weight:700}
+.review-doc-mark.is-error{background:var(--br-red-bg);box-shadow:inset 0 -2px 0 var(--br-red)}
+.review-doc-mark.is-error sup{color:var(--br-red)}
+.review-doc-mark.is-missing{background:var(--br-amber-bg);box-shadow:inset 0 -2px 0 var(--br-amber)}
+.review-doc-mark.is-missing sup{color:var(--br-amber)}
+.review-doc-mark.is-changed,.review-doc-mark.is-added{background:var(--br-green-bg);box-shadow:inset 0 -2px 0 var(--br-green)}
+.review-doc-mark.is-changed sup,.review-doc-mark.is-added sup{color:var(--br-green)}
+.review-doc-notes{list-style:none;margin:2px 0 14px;padding:0;display:grid;gap:8px}
+.review-doc-notes.is-loose{margin-top:8px}
+.review-doc-note{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px 12px;border-radius:10px;border-left:3px solid var(--br-line);background:var(--d-sunken,#f6f8fb);font-size:13px;line-height:1.5}
+.review-doc-note p{margin:0 0 4px}
+.review-doc-note p:last-child{margin-bottom:0}
+.review-doc-note.is-error{border-left-color:var(--br-red)}
+.review-doc-note.is-missing{border-left-color:var(--br-amber)}
+.review-doc-note.is-changed,.review-doc-note.is-added{border-left-color:var(--br-green)}
+.review-doc-note-label{font-weight:700;font-size:12px;color:var(--br-muted)}
+.review-doc-note-title{font-weight:600}
+.review-doc-note del{color:var(--br-red)}
+.review-doc-note ins{color:var(--br-green);text-decoration:none;font-weight:600}
+@media (max-width:640px){.book-review-rows{grid-template-columns:1fr}.review-doc-page-body{padding:14px}}
+/* Dine rettelser: the two sections are a small switch above the cards, never a cell of the grid stretched to their height. */
+.book-review-list{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+.book-review-list>.book-review-tabs{align-self:flex-start;margin:0;flex-wrap:nowrap}
+.book-review-list>:is(.book-review-working,.book-review-none){margin:0}
+.book-review-rows{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.book-review-row{align-items:center}
+.book-review-row .book-review-pills{margin-top:6px}
+/* Lærerens krav: upload a file, or pick exam sets from Eksamen; the two ways in share the zone. */
+.book-review-add{display:flex;align-items:stretch;min-width:0}
+.book-review-add .book-review-file{flex:1 1 0}
+.book-review-archive strong{overflow-wrap:normal}
+.book-review-archive{gap:8px;border-left:1px dashed var(--d-line,#b7c8de);border-radius:0 9px 9px 0}
+.book-review-archive .instruction-reference-icon{width:22px;height:22px;color:var(--d-accent,#285db1)}
+.book-review-archive .instruction-reference-icon svg{width:20px;height:20px}
+.book-review-archive:hover,.book-review-add .book-review-file:hover{background:var(--d-sunken,#eef4fc)}
+.book-review-archive:focus-visible{outline:2px solid var(--d-accent,#285db1);outline-offset:-2px}
+.book-review-drop-many.has-file .book-review-add{margin-top:8px;border-top:1px dashed var(--d-line,#b7c8de)}
+.book-review-file-row.is-exam .exam-avatar{width:30px;height:30px;border-radius:8px;font-size:11px}
+.book-review-file-row.is-exam .exam-avatar.is-icon svg{width:18px;height:18px}
+.book-review-file-name small{display:block;font-weight:400;font-size:11.5px;color:var(--d-muted,#5b6b80)}
+/* The window with Eksamen's sets: search, subjects, tiles to tick, and the count with Tilføj at the bottom. */
+.review-exam-dialog{width:min(860px,calc(100vw - 36px))}
+.review-exam-picker{--training-ink:var(--d-ink,#142c48);--training-muted:var(--d-ink-2,#5b6b80);display:flex;flex-direction:column;gap:14px;min-height:0;color:var(--training-ink)}
+.review-exam-search{width:100%;padding:10px 14px;border:1px solid var(--d-line,#c6d5e8);border-radius:10px;background:var(--d-surface,#fff);color:inherit;font:inherit;font-size:14px}
+.review-exam-search:focus-visible{outline:2px solid var(--d-accent,#285db1);outline-offset:1px}
+.review-exam-body{max-height:min(52dvh,520px);min-height:180px;overflow-y:auto;padding:2px}
+.review-exam-body .exam-subjects{margin-bottom:14px}
+.review-exam-tiles{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.review-exam-tile{position:relative;padding-right:34px}
+.review-exam-check{position:absolute;top:50%;right:9px;display:grid;place-items:center;width:20px;height:20px;margin-top:-10px;border:1.5px solid var(--d-line,#b7c8de);border-radius:50%;font-size:11px;font-weight:700;color:transparent}
+.review-exam-tile[aria-pressed="true"]{border-color:var(--d-accent,#285db1);background:var(--d-accent-soft,#eef3fc);box-shadow:inset 0 0 0 1px var(--d-accent,#285db1)}
+.review-exam-tile[aria-pressed="true"] .review-exam-check{border-color:var(--d-accent,#285db1);background:var(--d-accent,#285db1);color:var(--d-on-accent,#fff)}
+.review-exam-footer{display:flex;align-items:center;gap:10px;padding-top:12px;border-top:1px solid var(--d-line,#dfe7f2)}
+.review-exam-count{flex:1;min-width:0;font-size:13px;color:var(--d-muted,#5b6b80)}
+html[data-theme="dark"] .review-exam-tile{background:var(--d-surface,#172130);border-color:var(--d-line,#33445a)}
+html[data-theme="dark"] .review-exam-tile[aria-pressed="true"]{background:var(--d-accent-soft,#18233a)}
+@media(max-width:560px){.book-review-add{flex-direction:column}.book-review-archive{border-left:0;border-top:1px dashed var(--d-line,#b7c8de);border-radius:0 0 9px 9px}}
+.book-review-uploads{align-items:start}
+/* A paper on an exam set: which exam it is marked as (in the form), and the grade with its walk through the goals. */
+.book-review-exam-note{margin:8px 8px 0;padding:9px 12px;border-radius:9px;background:var(--br-blue-bg,#eef3fc);color:var(--d-ink,#142c48);font-size:12.5px;font-weight:400;line-height:1.5}
+.book-review-exam-note strong{font-weight:650}
+.book-review-pill.is-grade{background:var(--d-accent,#285db1);color:var(--d-on-accent,#fff)}
+.book-review-grade{display:grid;gap:14px;padding:16px;border:1px solid var(--br-line);border-radius:14px;background:var(--d-surface,#fff)}
+.book-review-grade-top{display:flex;gap:16px;align-items:center}
+.book-review-grade-mark{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:96px;padding:12px 14px;border-radius:12px;background:var(--d-accent,#285db1);color:var(--d-on-accent,#fff)}
+.book-review-grade-mark strong{font-size:38px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.book-review-grade-mark span{margin-top:4px;font-size:11.5px;font-weight:600;opacity:.9}
+.book-review-grade-text{min-width:0}
+.book-review-grade-text h4{margin:0 0 4px;font-size:15px;color:var(--d-ink,#142c48)}
+.book-review-grade-text p{margin:0;font-size:13.5px;line-height:1.55;color:var(--d-ink-2,#33465e)}
+.book-review-grade-goals summary{cursor:pointer;font-size:13.5px;font-weight:650;color:var(--d-ink,#142c48)}
+.book-review-grade-goals .book-review-checklist{margin-top:10px}
+.book-review-grade-next{padding:10px 12px;border-radius:10px;background:var(--br-blue-bg);font-size:13px;line-height:1.5}
+.book-review-grade-next strong{display:block;font-size:12px;letter-spacing:.3px;text-transform:uppercase;color:var(--br-blue);margin-bottom:2px}
+.book-review-grade-next p{margin:0}
+.book-review-grade .book-review-small a{color:var(--d-accent,#285db1)}
+@media(max-width:560px){.book-review-grade-top{flex-direction:column;align-items:stretch}}
+/* Retter nu: what is being corrected, how far the app is, and what it has done so far. */
+.book-review-progress[hidden]{display:none}
+.book-review-progress .book-review-panel-body{display:grid;gap:14px}
+.book-review-progress-top{display:flex;align-items:center;gap:12px;min-width:0}
+.book-review-progress-text{flex:1;min-width:0}
+.book-review-progress-text strong{display:block;font-size:14.5px;font-weight:650;color:var(--d-ink,#142c48);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.book-review-progress-text small{display:block;margin-top:2px;font-size:12.5px;color:var(--d-muted,#5b6b80);font-variant-numeric:tabular-nums}
+.book-review-progress-state{flex:none;display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:650}
+.book-review-progress-state.is-running{background:var(--br-blue-bg);color:var(--br-blue)}
+.book-review-progress-state.is-failed{background:var(--br-red-bg);color:var(--br-red)}
+.book-review-progress-state i{width:8px;height:8px;border-radius:50%;background:currentColor;animation:book-review-pulse 1.4s ease-in-out infinite}
+@keyframes book-review-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.book-review-stages{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.book-review-stages li{position:relative;display:flex;flex-direction:column;gap:7px;padding-top:10px;border-top:3px solid var(--br-line);font-size:12.5px;font-weight:600;color:var(--d-muted,#5b6b80)}
+.book-review-stage-dot{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--d-sunken,#eef2f7);font-size:11.5px;font-weight:700}
+.book-review-stages li.is-done{border-top-color:var(--br-green);color:var(--d-ink,#142c48)}
+.book-review-stages li.is-done .book-review-stage-dot{background:hsl(144 58% 33%);color:#fff}
+.book-review-stages li.is-active{border-top-color:var(--d-accent,#285db1);color:var(--d-accent,#285db1)}
+.book-review-stages li.is-active .book-review-stage-dot{background:var(--d-accent,#285db1);color:var(--d-on-accent,#fff);animation:book-review-pulse 1.4s ease-in-out infinite}
+.book-review-stages li.is-failed{border-top-color:var(--br-red);color:var(--br-red)}
+.book-review-stages li.is-failed .book-review-stage-dot{background:hsl(4 54% 50%);color:#fff}
+.book-review-progress-now{margin:0;padding:10px 12px;border-radius:10px;background:var(--d-surface-2,#f6f8fb);font-size:13.5px;line-height:1.5;color:var(--d-ink,#142c48)}
+.book-review-progress-log summary{cursor:pointer;font-size:12.5px;font-weight:650;color:var(--d-muted,#5b6b80)}
+.book-review-progress-log ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.book-review-progress-log li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;font-size:12.5px;line-height:1.5;color:var(--d-ink-2,#33465e)}
+.book-review-progress-log time{color:var(--d-muted,#5b6b80);font-variant-numeric:tabular-nums}
+.book-review-progress-log li.is-now{font-weight:650;color:var(--d-ink,#142c48)}
+@media(prefers-reduced-motion:reduce){.book-review-progress-state i,.book-review-stages li.is-active .book-review-stage-dot{animation:none}}
+@media(max-width:640px){.book-review-stages{grid-auto-flow:row;gap:8px}.book-review-stages li{flex-direction:row;align-items:center;padding:0 0 0 10px;border-top:0;border-left:3px solid var(--br-line)}.book-review-stages li.is-done{border-left-color:var(--br-green)}.book-review-stages li.is-active{border-left-color:var(--d-accent,#285db1)}.book-review-stages li.is-failed{border-left-color:var(--br-red)}}
+/* Fuld rettelse / Kun karakter, and the teacher's short remarks in the paper. */
+.book-review-mode-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.book-review-mode{margin:0;flex-wrap:nowrap}
+.book-review-mode-hint{font-size:12.5px;color:var(--d-muted,#5b6b80)}
+.book-review-chip:is(.is-great,.is-good){background:var(--br-green-bg);color:var(--br-green)}
+.book-review-chip.is-fine{background:var(--br-blue-bg);color:var(--br-blue)}
+.book-review-chip.is-weak{background:var(--br-amber-bg);color:var(--br-amber)}
+.book-review-chip.is-great{font-weight:750}
+.review-doc-mark:is(.is-great,.is-good){background:var(--br-green-bg);box-shadow:inset 0 -2px 0 var(--br-green)}
+.review-doc-mark:is(.is-great,.is-good) sup{color:var(--br-green)}
+.review-doc-mark.is-fine{background:var(--br-blue-bg);box-shadow:inset 0 -2px 0 var(--br-blue)}
+.review-doc-mark.is-fine sup{color:var(--br-blue)}
+.review-doc-mark.is-weak{background:var(--br-amber-bg);box-shadow:inset 0 -2px 0 var(--br-amber)}
+.review-doc-mark.is-weak sup{color:var(--br-amber)}
+.review-doc-note:is(.is-great,.is-good){border-left-color:var(--br-green)}
+.review-doc-note.is-fine{border-left-color:var(--br-blue)}
+.review-doc-note.is-weak{border-left-color:var(--br-amber)}
+.book-review-block.is-remarks .book-review-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+/* A chosen file stays in the upload until its cross is pressed, or until it is sent to be corrected. */
+.book-review-drop{position:relative}
+.book-review-x{display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;margin:0;padding:0;border:0;border-radius:50%;background:var(--d-sunken,#e8eef7);color:var(--d-ink-2,#33465e);font:inherit;font-size:16px;line-height:1;cursor:pointer}
+.book-review-x[hidden]{display:none}
+.book-review-x:hover{background:var(--br-red-bg,#fdf1f0);color:var(--br-red,#c4433b)}
+.book-review-x:focus-visible{outline:2px solid var(--d-accent,#285db1);outline-offset:2px}
+.book-review-drop>.book-review-x{position:absolute;top:8px;right:8px}
+.book-review-drop.has-file:not(.book-review-drop-many){border-style:solid;background:var(--d-surface,#fff)}
+.book-review-drop.has-file:not(.book-review-drop-many) .book-review-file{padding-right:44px}
+.book-review-file-row .book-review-x{margin-right:4px}
+/* The paper as its own pages, the remarks laid over the words, and the bar that steps through them. */
+.review-paged{display:grid;gap:10px}
+.review-nav{display:grid;gap:10px;padding:12px;border:1px solid var(--br-line);border-radius:12px;background:var(--d-surface,#fff)}
+.review-nav-filters{display:flex;flex-wrap:wrap;gap:6px}
+.review-nav-filters .book-review-chip{border:1px solid transparent;font:inherit;font-size:12px;font-weight:650;cursor:pointer}
+.review-nav-filters .book-review-chip.is-all{background:var(--d-sunken,#eef2f7);color:var(--d-ink,#142c48)}
+.review-nav-filters .book-review-chip[aria-pressed="true"]{border-color:currentColor;box-shadow:0 0 0 1px currentColor}
+.review-nav-filters .book-review-chip:focus-visible,.review-nav-arrow:focus-visible,.review-hit:focus-visible{outline:2px solid var(--d-accent,#285db1);outline-offset:2px}
+.review-nav-row{display:flex;align-items:flex-start;gap:12px}
+.review-nav-current{flex:1;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;font-size:13px;line-height:1.5}
+.review-nav-current p{margin:0 0 4px}.review-nav-current p:last-child{margin-bottom:0}
+.review-nav-step{flex:none;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:650;color:var(--d-muted,#5b6b80);font-variant-numeric:tabular-nums}
+.review-nav-arrow{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0 0 2px;border:1px solid var(--br-line);border-radius:50%;background:var(--d-surface,#fff);color:var(--d-ink,#142c48);font:inherit;font-size:20px;line-height:1;cursor:pointer}
+.review-nav-arrow:hover{background:var(--d-sunken,#eef4fc)}
+.review-pages{max-height:min(80vh,920px);overflow:auto;display:grid;gap:14px;justify-items:center;padding:14px;border:1px solid var(--br-line);border-radius:12px;background:var(--d-sunken,#eef1f6);overscroll-behavior:contain}
+.review-page{margin:0;width:min(820px,100%);display:grid;gap:6px;justify-items:center}
+.review-page figcaption{font-size:11px;color:var(--d-muted,#6b7280)}
+.review-sheet{position:relative;width:100%}
+.review-sheet img{display:block;width:100%;height:auto;aspect-ratio:var(--ratio);background:#fff;box-shadow:0 1px 3px #0000001f,0 6px 18px #00000014;-webkit-user-drag:none}
+.review-hit{position:absolute;margin:0;padding:0;border:0;border-radius:2px;background:color-mix(in srgb,var(--hit,#285db1) 22%,transparent);box-shadow:inset 0 -2px 0 var(--hit,#285db1);cursor:pointer;transition:opacity .15s,background .15s}
+.review-hit:is(.is-great,.is-good,.is-changed,.is-added){--hit:hsl(144 58% 33%)}
+.review-hit.is-fine{--hit:hsl(217 63% 43%)}
+.review-hit:is(.is-weak,.is-missing){--hit:hsl(36 71% 42%)}
+.review-hit.is-error{--hit:hsl(4 54% 50%)}
+.review-hit sup{position:absolute;left:-2px;top:-15px;padding:0 5px;border-radius:5px;background:var(--hit,#285db1);color:#fff;font-size:10px;font-weight:700;line-height:15px;white-space:nowrap}
+.review-hit.is-dim{opacity:.18}
+.review-hit.is-current{background:color-mix(in srgb,var(--hit,#285db1) 38%,transparent);box-shadow:inset 0 -2px 0 var(--hit,#285db1),0 0 0 2px var(--hit,#285db1)}
+@media(max-width:640px){.review-nav-row{flex-direction:column}.review-nav-step{align-self:flex-end}}
+/* Each file under Dine opgaver and Rettelser has a small red cross in its top right corner, which deletes it after a confirmation. */
+.book-review-row-wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
+.book-review-row-wrap>.book-review-row{padding-right:38px}
+.book-review-row-x{position:absolute;top:6px;right:6px;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--br-red,#c4433b);font:inherit;font-size:16px;font-weight:600;line-height:1;cursor:pointer}
+.book-review-row-x:hover{background:var(--br-red,#c4433b);color:#fff}
+.book-review-row-x:focus-visible{outline:2px solid var(--d-accent,#285db1);outline-offset:2px}
+.book-review-row[aria-pressed="true"]+.book-review-row-x:not(:hover){color:#ff9c94}

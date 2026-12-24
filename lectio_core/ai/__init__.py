@@ -1,0 +1,1 @@
+"""The AI side: Codex, Claude Code and Gemini as providers, the model picker, streamed answers, and the fixed writing rules given to the model (the student's own voice, no chatbot tone, no gaps written out)."""

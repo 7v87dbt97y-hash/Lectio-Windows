@@ -1,0 +1,57 @@
+/* Bøjningsskemaet til højre for en grammatiksamtale (training-schemes.js). Det står ved siden af øvelserne og lægger sig
+   først over samtalen i et smalt vindue, hvor der ikke er plads til begge. */
+.tr-scheme{display:flex;flex-direction:column;flex:0 0 clamp(340px,34%,400px);min-width:0;border-left:1px solid var(--t-line);background:var(--t-surface)}
+.tr-scheme-head{display:flex;align-items:center;gap:10px;height:56px;flex-shrink:0;padding:0 10px 0 16px;border-bottom:1px solid var(--t-line)}
+.tr-scheme-head .tr-aside-mark svg{width:16px;height:16px}
+.tr-scheme-head h3{flex:1;margin:0;font-size:15px;font-weight:650;color:var(--t-ink)}
+.tr-scheme-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 12px 22px}
+.tr-scheme-chips,.tr-scheme-list{display:flex;flex-wrap:wrap;gap:6px}
+.tr-scheme-chips{margin-bottom:10px}
+html body :is([data-page="training"] .training-shell,.tr-dict-host) .tr-scheme-chip{min-height:30px;padding:4px 12px;border:1px solid var(--t-line);border-radius:999px;background:var(--t-surface);color:var(--t-ink-2);font:inherit;font-size:13px;line-height:1.3;text-align:left;box-shadow:none;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+html body :is([data-page="training"] .training-shell,.tr-dict-host) .tr-scheme-chip:hover{background:var(--t-hover);color:var(--t-ink)}
+html body :is([data-page="training"] .training-shell,.tr-dict-host) .tr-scheme-chip.is-on{border-color:transparent;background:var(--t-accent-soft);color:var(--t-accent);font-weight:600}
+html body :is([data-page="training"] .training-shell,.tr-dict-host) .tr-scheme-chip:focus-visible{outline:2px solid var(--t-accent);outline-offset:2px}
+.tr-scheme-all{margin:0 0 14px}
+.tr-scheme-all>summary{display:inline-flex;align-items:center;gap:6px;padding:4px 2px;color:var(--t-muted);font-size:13px;font-weight:550;list-style:none;cursor:pointer}
+.tr-scheme-all>summary::-webkit-details-marker{display:none}
+.tr-scheme-all>summary:hover{color:var(--t-ink)}
+.tr-scheme-all>summary:focus-visible{outline:2px solid var(--t-accent);outline-offset:2px;border-radius:6px}
+.tr-scheme-all>summary svg{width:15px;height:15px}
+.tr-scheme-all>summary svg:last-child{transform:rotate(90deg);transition:transform .15s}
+.tr-scheme-all[open]>summary svg:last-child{transform:rotate(-90deg)}
+.tr-scheme-group{margin:12px 0 6px;color:var(--t-muted);font-size:11.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase}
+.tr-scheme-copy{color:var(--t-ink);font-size:14px;line-height:1.55}
+.tr-scheme-copy h3{margin:18px 0 6px;font-size:14.5px}
+.tr-scheme-copy p{margin:6px 0}
+.tr-scheme-copy .training-table-scroll{margin:10px 0;border-radius:10px}
+.tr-scheme-copy .training-table-scroll table{font-size:12.5px;line-height:1.45}
+.tr-scheme-copy .training-table-scroll :is(th,td),.tr-scheme-copy .training-table-scroll :is(th,td):first-child:not(:only-child){min-width:0;padding:6px 5px;overflow-wrap:break-word}
+.tr-scheme-copy .training-table-scroll th{font-size:12px}
+.tr-scheme-copy .training-table-scroll :is(th,td):first-child{padding-left:8px}
+.tr-scheme-copy .training-table-scroll td strong{color:var(--t-accent);font-weight:650}
+.tr-scheme-empty{margin:18px 4px;color:var(--t-muted);font-size:13.5px;line-height:1.5;text-align:center}
+/* Fra Hjælp under en øvelse: skemaet til højre, fast. */
+html body[data-page="training"] .training-shell .training-help-pin{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:4px 12px;border:1px solid var(--t-line);border-radius:999px;background:var(--t-surface);color:var(--t-ink-2);font:inherit;font-size:13px;box-shadow:none;cursor:pointer}
+html body[data-page="training"] .training-shell .training-help-pin svg{width:14px;height:14px}
+html body[data-page="training"] .training-shell .training-help-pin:hover{background:var(--t-hover);color:var(--t-ink)}
+html body[data-page="training"] .training-shell .training-help-pin:focus-visible{outline:2px solid var(--t-accent);outline-offset:2px}
+@media(max-width:1000px){html body[data-page="training"] .training-shell .tr-bar .tr-tool[data-tr-scheme]>span{display:none}}
+/* Too narrow for both side by side (training-schemes.js measures Træning's width): over the conversation at the right. */
+.tr-scheme.is-over{position:absolute;top:0;right:0;bottom:0;z-index:34;width:min(340px,100%);box-shadow:-14px 0 36px -20px #00000055}
+/* The schemes' own section on the subject's page and their page (view "schemes"), made as the grammar page. */
+.training-shell[data-view="schemes"] :is(.tr-welcome,.training-messages,.tr-dock,.tr-thinking,.tr-error,.tr-jump,.tr-below){display:none!important}
+.ts-tiles .tr-skill-text small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ts-page{gap:16px}
+.ts-groups{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:12px;border-bottom:1px solid var(--t-line)}
+html body[data-page="training"] .training-shell .ts-group{min-height:32px;padding:5px 12px;border:0;border-radius:10px;background:transparent;color:var(--t-ink-2);font:inherit;font-size:13.5px;font-weight:550;box-shadow:none;cursor:pointer;transition:background .15s,color .15s}
+html body[data-page="training"] .training-shell .ts-group:hover{background:var(--t-hover);color:var(--t-ink)}
+html body[data-page="training"] .training-shell .ts-group.is-on{background:var(--t-accent-soft);color:var(--t-accent);font-weight:650}
+html body[data-page="training"] .training-shell .ts-group:focus-visible{outline:2px solid var(--t-accent);outline-offset:2px}
+.ts-copy{margin-top:6px;font-size:15px;line-height:1.6}
+.ts-copy h2{margin:0 0 12px;font-size:21px;line-height:1.3;font-weight:650;letter-spacing:-.01em;color:var(--t-ink)}
+.ts-copy h3{margin:24px 0 8px;font-size:16px}
+.ts-copy .training-table-scroll{margin:12px 0}
+.ts-copy .training-table-scroll table{font-size:14px}
+.ts-copy .training-table-scroll :is(th,td),.ts-copy .training-table-scroll :is(th,td):first-child:not(:only-child){padding:8px 12px}
+.ts-copy .training-table-scroll th{font-size:13px}
+@media(prefers-reduced-motion:reduce){html body[data-page="training"] .training-shell .ts-group{transition:none}}

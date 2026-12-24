@@ -1,0 +1,109 @@
+/* Øvelserne i Spansk som i Billedbeskrivelser (19.12.2026; training-desk.js): the task on the left, the field and its
+   corrections on the right, the exercises as numbered steps over them. The corrections are Billedbeskrivelser's own
+   (pd-review …), in Træning's colours here, so they follow the day, the night and the chosen look.
+   .gc-test is the quick test in Chat (general-chat.js), which is drawn as these cards are. */
+.training-shell[data-view="chat"]:is([data-desk="on"],[data-desk="held"]){--t-column:1180px}
+.training-shell[data-desk="held"] #trainingThinking{display:none}
+.training-messages[data-desk="on"]{container:desk / inline-size}
+.training-messages[data-similar="page"][data-desk="on"]>.training-message-user.is-answer,.training-messages[data-similar="page"]>.training-message.is-superseded,.training-messages[data-desk="on"]>.training-message[data-desk-past="1"]{display:none}
+.tr-desk,.tr-desk-head{--training-ink:var(--t-ink);--training-muted:var(--t-muted);--trd-good:var(--tk-ok,hsl(146 67% 37%));--trd-fix:var(--tk-mid,hsl(38 100% 43%));--trd-tip:var(--t-accent)}
+.tr-desk-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.tr-desk-head .pd-free-steps{flex-wrap:wrap;align-items:center}
+.tr-desk-head .pd-link{margin-left:auto}
+.tr-desk-more{color:var(--t-muted)}
+html body :is([data-page="training"] .training-shell,.gc-test) .pd-free-step{box-sizing:border-box;width:28px;height:28px;min-height:0;padding:0;border:1px solid var(--t-line-strong);border-radius:50%;background:var(--t-surface);box-shadow:none;color:var(--t-accent);font-size:12.5px;font-weight:700}
+html body :is([data-page="training"] .training-shell,.gc-test) .pd-free-step.is-over{color:var(--t-muted);border-color:var(--t-line)}
+html body :is([data-page="training"] .training-shell,.gc-test) .pd-free-step.is-done{border-color:var(--trd-good);background:color-mix(in srgb,var(--trd-good) 14%,var(--t-surface));color:color-mix(in srgb,var(--trd-good) 80%,var(--t-ink))}
+html body :is([data-page="training"] .training-shell,.gc-test) .pd-free-step.is-now{border-color:var(--t-accent);background:var(--t-accent);color:var(--d-on-accent,#fff)}
+.training-shell .pd-free-count{background:var(--t-accent-soft);color:var(--t-accent)}
+
+/* One card, two sides; under each other when the column is narrow. */
+:is(#trainingMessages,.gc-test) .training-assistant-content.is-task.tr-desk{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:none;padding:clamp(16px,2.6cqi,26px);border:1px solid var(--tr-edge,var(--t-line));border-radius:22px;background:var(--tr-panel,var(--t-surface));box-shadow:var(--tr-depth,none)}
+@container desk (min-width:700px){:is(#trainingMessages,.gc-test) .training-assistant-content.is-task.tr-desk{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(20px,3cqi,40px);align-items:start}}
+.tr-desk-task,.tr-desk-work,.tr-desk-whole{min-width:0}
+/* The whole answer: under what to do, beside the work; on a narrow page after the work. */
+@container desk (min-width:700px){.tr-desk:has(>.tr-desk-whole){grid-template-rows:auto 1fr}.tr-desk:has(>.tr-desk-whole)>.tr-desk-work{grid-column:2;grid-row:1/span 2}.tr-desk>.tr-desk-whole{grid-column:1;grid-row:2}}
+.tr-desk-whole{padding-top:14px;border-top:1px solid var(--t-line)}
+.tr-desk-whole header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px}
+.tr-desk-whole h3{margin:0;color:var(--t-ink);font-size:13.5px;font-weight:700}
+.tr-desk-whole header span{color:var(--t-muted);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.tr-desk-whole ol{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.tr-desk-whole li{--trd-tone:var(--t-muted);display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px;margin:0;color:var(--t-ink);font-size:14.5px;line-height:1.5}
+.tr-desk-whole li.is-right{--trd-tone:var(--trd-good)}
+.tr-desk-whole li:is(.is-now,.is-wrong){--trd-tone:var(--trd-fix)}
+.tr-desk-sign{display:grid;place-items:center;width:20px;height:20px;margin-top:1px;border-radius:50%;background:color-mix(in srgb,var(--trd-tone) 18%,transparent);color:color-mix(in srgb,var(--trd-tone) 70%,var(--t-ink));font-size:12px;font-weight:700;line-height:1}
+.tr-desk-whole li.is-now .tr-desk-sign{background:var(--trd-tone);color:#fff}
+.tr-desk-whole small{display:block;color:var(--t-muted);font-size:12.5px}
+.tr-desk-word{padding:0 3px;border-radius:4px;font-weight:650}
+.tr-desk-word.is-right{background:color-mix(in srgb,var(--trd-good) 18%,transparent)}
+.tr-desk-word.is-wrong{background:color-mix(in srgb,var(--trd-fix) 22%,transparent);text-decoration:line-through}
+:is(#trainingMessages,.gc-test) .training-assistant-content.tr-desk:has(>.tr-desk-work:empty){grid-template-columns:minmax(0,1fr)}
+.tr-desk-work:empty{display:none}
+.tr-desk-task .tr-exercise-title{margin-bottom:8px;color:var(--t-muted);font-size:13.5px;font-weight:700}
+:is(#trainingMessages,.gc-test) .tr-desk .tr-desk-task .training-message-copy{font-size:17px;line-height:1.55}
+.tr-desk-work>*+*{margin-top:14px}
+.tr-desk-work .tr-message-tools{justify-content:flex-end}
+
+/* The field, as the fields there. */
+.tr-desk-write{display:flex;flex-direction:column;gap:8px;margin:0}
+.tr-desk .pd-starter{color:var(--t-ink);font-size:13.5px;font-weight:700}
+html body :is([data-page="training"] .training-shell,.gc-test) .tr-desk-field{box-sizing:border-box;width:100%;min-height:78px;margin:0;padding:10px 12px;border:1px solid var(--t-line-strong);border-radius:12px;background:var(--t-surface);box-shadow:none;color:var(--t-ink);font:inherit;font-size:16px;line-height:1.5;resize:none;overflow-y:auto}
+html body :is([data-page="training"] .training-shell,.gc-test) .tr-desk-field:focus{outline:2px solid color-mix(in srgb,var(--t-accent) 45%,transparent);outline-offset:1px}
+html body :is([data-page="training"] .training-shell,.gc-test) .tr-desk-field[readonly]{background:var(--t-soft)}
+.tr-desk .pd-free-buttons{align-items:center}
+html body :is([data-page="training"] .training-shell,.gc-test) .tr-desk :is([data-training-help],[data-training-skip]){min-height:38px;padding:8px 14px;border:1px solid var(--t-line-strong);border-radius:10px;background:var(--t-surface);box-shadow:none;color:var(--t-ink);font-size:13.5px;font-weight:600}
+.tr-desk-nav{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.tr-desk-nav[hidden]{display:none}
+.tr-desk-right>:is(p,ul){margin:4px 0 0}
+.tr-desk-right>ul{padding-left:18px}
+.tr-desk-why{margin-top:10px}
+.tr-desk-why .pd-feedback{margin-top:8px}
+.tr-desk-ask{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin-top:10px}
+.tr-desk-ask:empty{display:none}
+.tr-desk-ask>.pd-deep{margin-top:0}
+.tr-desk-ask>.pd-deep:has(.pd-deep-card,.pd-feedback){flex:1 1 100%}
+.tr-desk .tr-desk-work>:is(.tr-desk-right,.tr-desk-on){margin-top:14px}
+.tr-desk-rules{margin:14px 0 6px;font-size:13.5px;font-weight:700;color:var(--t-ink)}
+.tr-desk-write.is-sent :is(.pd-review-ways,[data-pd-review-mine]){display:none}
+
+/* The corrections in Træning's own colours. */
+html body :is([data-page="training"] .training-shell,.gc-test) .tr-desk .pd-button{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 16px;border:1px solid var(--t-accent);border-radius:10px;background:var(--t-accent);box-shadow:none;color:var(--d-on-accent,#fff);font-size:13.5px;font-weight:600}
+html body :is([data-page="training"] .training-shell,.gc-test) .tr-desk .pd-button.is-quiet{border-color:var(--t-line-strong);background:var(--t-surface);color:var(--t-ink)}
+html body :is([data-page="training"] .training-shell,.gc-test) .tr-desk .pd-button.is-quiet:hover{background:var(--t-hover)}
+html body :is([data-page="training"] .training-shell,.gc-test) :is(.tr-desk,.tr-desk-head) .pd-link{min-height:0;padding:0;border:0;background:none;box-shadow:none;color:var(--t-accent);font-size:13px;font-weight:600}
+.tr-desk .pd-review{padding:14px 16px;border:1px solid var(--t-line);border-radius:14px;background:var(--t-soft);color:var(--t-ink)}
+.tr-desk .pd-review.is-sentence{margin-top:0}
+.tr-desk .tr-desk-miss{padding:0;border:0;background:none}
+.tr-desk .pd-review-dots i{background:color-mix(in srgb,var(--t-ink) 12%,transparent)}
+.tr-desk .pd-review-dots i.is-good:is(.is-done,.is-now){background:var(--trd-good)}
+.tr-desk .pd-review-dots i.is-fix:is(.is-done,.is-now){background:var(--trd-fix)}
+.tr-desk .pd-review-dots i.is-tip:is(.is-done,.is-now){background:var(--trd-tip)}
+.tr-desk .pd-review-step{--trd-tone:var(--t-muted);border:1px solid color-mix(in srgb,var(--trd-tone) 30%,var(--t-line));background:color-mix(in srgb,var(--trd-tone) 7%,var(--t-surface))}
+.tr-desk .pd-review-step:is(.is-good,.is-end){--trd-tone:var(--trd-good)}
+.tr-desk .pd-review-step.is-fix{--trd-tone:var(--trd-fix)}
+.tr-desk .pd-review-step.is-tip{--trd-tone:var(--trd-tip)}
+.tr-desk .pd-review-step h4{color:var(--t-ink)}
+.tr-desk .pd-review-step>.pd-review-kind{color:color-mix(in srgb,var(--trd-tone) 70%,var(--t-ink))}
+.tr-desk .pd-review-step>.pd-review-kind .pd-review-icon{background:var(--trd-tone);color:#fff}
+.tr-desk .pd-review-sentence{margin:0 0 10px;border:0;background:var(--t-surface);color:var(--t-ink)}
+.tr-desk-write>.pd-review-sentence{margin:0;border:1px solid var(--t-line)}
+.tr-desk .pd-review-mark:is(.is-good,.is-fixed){background:color-mix(in srgb,var(--trd-good) 22%,transparent);box-shadow:inset 0 -2px var(--trd-good)}
+.tr-desk .pd-review-mark.is-fix{background:color-mix(in srgb,var(--trd-fix) 24%,transparent);box-shadow:inset 0 -2px var(--trd-fix)}
+.tr-desk .pd-review-mark.is-tip{background:color-mix(in srgb,var(--trd-tip) 18%,transparent);box-shadow:inset 0 -2px var(--trd-tip)}
+.tr-desk .pd-review-explain{color:var(--t-ink-2,var(--t-ink))}
+.tr-desk .pd-review-explain[hidden]{display:none}
+.tr-desk .pd-review-fix del{color:var(--tk-no,#b3261e)}
+.tr-desk .pd-review-fix ins{color:color-mix(in srgb,var(--trd-good) 75%,var(--t-ink))}
+html body :is([data-page="training"] .training-shell,.gc-test) .tr-desk .pd-review-row input{min-height:38px;border:1px solid var(--t-line-strong);border-radius:10px;background:var(--t-surface);box-shadow:none;color:var(--t-ink);font-size:15px}
+.tr-desk .pd-feedback{margin:0;background:color-mix(in srgb,var(--trd-good) 12%,var(--t-surface));color:var(--t-ink)}
+.tr-desk .pd-review-step .pd-feedback{margin-top:12px}
+.tr-desk .pd-feedback.is-wrong{background:color-mix(in srgb,var(--trd-fix) 14%,var(--t-surface))}
+.tr-desk .pd-feedback.is-own{background:var(--t-accent-soft)}
+html body :is([data-page="training"] .training-shell,.gc-test) .tr-desk .pd-chip{min-height:0;border:1px solid var(--t-line-strong);background:var(--t-surface);box-shadow:none;color:var(--t-ink)}
+.tr-desk .pd-danish{border-left-color:var(--t-line-strong);background:var(--t-surface)}
+.tr-desk .pd-danish-text{color:var(--t-ink)}
+.tr-desk :is(.pd-danish-label,.pd-danish-text.is-waiting,.pd-deep-card h5,.pd-deep-examples .pd-da){color:var(--t-muted)}
+.tr-desk .pd-deep-card{background:var(--t-surface);color:var(--t-ink)}
+.tr-desk .pd-deep-card :is(th,td){border-bottom-color:var(--t-line)}
+.tr-desk .pd-deep-remember{border-top-color:var(--t-line)}
+.tr-desk .pd-ideas-wait{display:flex;align-items:center;gap:10px;margin:0;font-size:13.5px}

@@ -1,0 +1,40 @@
+::highlight(lectio-word){background:#d4e3ff;color:#16385c}
+.word-help,.word-help[popover]{position:fixed;inset:auto;margin:0;padding:0;width:min(22rem,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;z-index:100000;background:#fff;color:#244666;border:1px solid #9eb9dc;border-radius:15px;box-shadow:0 12px 38px #18385324,0 2px 7px #18385312;font:inherit;text-align:left;box-sizing:border-box;overscroll-behavior:contain}
+.word-help .word-help-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 17px 12px;background:#eef4fc;border:0;border-bottom:1px solid #cedcf0;border-radius:14px 14px 0 0;position:static}
+.word-help .word-help-label{display:block;font-size:11px;line-height:1.4;letter-spacing:.025em;font-weight:600;color:#5b7394}
+.word-help [data-word-title]{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;font-weight:650;line-height:1.5;margin:4px 0 0;overflow-wrap:anywhere;color:#21486f}
+.word-help .word-help-close{display:grid;place-items:center;flex:none;width:29px;height:29px;padding:5px;background:transparent;color:#506c90;border:0;border-radius:8px;cursor:pointer}
+.word-help .word-help-close svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}
+.word-help .word-help-close:hover{background:#dce8f8;color:#1d4777}
+/* An answer reached from a word of another answer (Spanish and English): the arrow goes back to it. */
+.word-help .word-help-heading{flex:1 1 auto;min-width:0}
+.word-help .word-help-back{display:grid;place-items:center;flex:none;width:29px;height:29px;margin:2px -4px 0 -6px;padding:5px;background:transparent;color:#506c90;border:0;border-radius:8px;cursor:pointer}
+.word-help .word-help-back svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}
+.word-help .word-help-back:hover{background:#dce8f8;color:#1d4777}
+.word-help[data-nested="1"] :is([data-word-answer],[data-word-example]){-webkit-user-select:text;user-select:text;cursor:text}
+.word-help .word-help-body{padding:15px 17px 17px}
+.word-help [data-word-answer],.word-help [data-word-example]{font-size:14px;line-height:1.65;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#244666}
+.word-help [data-word-example]{padding:11px 12px;margin-top:13px;border-radius:9px;background:#f1f5fb;color:#3d5d83}
+.word-help [hidden]{display:none!important}
+.word-help[data-state=error] [data-word-answer]{color:#7e4b25}
+.word-help[data-state=running] [data-word-answer]:empty::after{content:'Finder betydningen …'}
+.word-help .word-help-retry{display:inline-flex;align-items:center;justify-content:center;margin:13px 0 0;padding:7px 12px;border:1px solid #abc1df;border-radius:8px;background:#f3f7fd;color:#285788;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+.word-help .word-help-retry:hover{background:#e5eefb}
+.word-help button:focus-visible{outline:2px solid #336cca;outline-offset:2px}
+.word-help-action,.word-help-action[popover]{position:fixed;inset:auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:8px 13px;border:1px solid #7094c0;border-radius:9px;background:#e5eefc;color:#204e88;box-shadow:0 4px 15px #19365d26;font:inherit;font-size:13px;font-weight:650;line-height:1.4;z-index:100001;cursor:pointer;user-select:none}
+.word-help-action svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+.word-help-action:hover{background:#d3e4fc;border-color:#315f9c}
+.word-help-action:focus-visible{outline:3px solid #3979cc;outline-offset:3px}
+body :is(.book-summary-body,.presentation-term,.readtext,.module-excerpt-reader,.module-chat-message,.training-message-copy){-webkit-user-select:text;user-select:text}
+/* A sentence marked across its blanks is one marking: the fields in it (word-help.js marks them) take the colour of
+   the marked text, the 3px beside each field is filled (its margin becomes a clear border of the same width, so
+   nothing moves), and the text around uses the same colour. The selection
+   paints it, also while the marking is explained or translated (the explanation's highlight would leave the spaces
+   between words bare), so it is never painted twice. (The weight of the field rule matches the exercise's own field
+   rules, which set the background with !important. The browser lays the selection's colour over a field inside it,
+   so the field's own background is clear while it is marked.) */
+:root{--word-help-mark:rgba(0,122,255,.24)}
+html[data-theme="dark"]{--word-help-mark:rgba(120,165,255,.38)}
+html body .word-help-fields ::selection,html body .word-help-fields::selection{background:var(--word-help-mark)!important}
+html body .word-help-fields ::highlight(lectio-word),html body .word-help-fields::highlight(lectio-word){background:transparent}
+html body .word-help-fields input[data-training-blank].word-help-field.word-help-field{background:var(--word-help-mark)!important;background-clip:border-box!important;margin-left:0!important;margin-right:0!important;border-left:3px solid transparent!important;border-right:3px solid transparent!important;box-shadow:none!important;-webkit-user-select:none!important;user-select:none!important;border-top-left-radius:0!important;border-top-right-radius:0!important}

@@ -1,0 +1,45 @@
+/* Node- og lytteøvelserne i Musik (training-music.js): a section on the subject's page and a page of their own (view
+   "music"), made as the grammar page and the schemes' page. Every colour is the chosen design's; the notes are drawn
+   in the page's ink (currentColor), so they follow light and dark. */
+.training-shell[data-view="music"] :is(.tr-welcome,.training-messages,.tr-dock,.tr-thinking,.tr-error,.tr-jump,.tr-below){display:none!important}
+.mu-tiles .tr-skill-text small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mu-page{gap:16px}
+.mu-card{display:flex;flex-direction:column;align-items:center;gap:16px;padding:18px 20px 22px;border:1px solid var(--t-line);border-radius:20px;background:var(--t-surface)}
+.mu-score{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;align-self:stretch;margin:0;color:var(--t-muted);font-size:13px;font-variant-numeric:tabular-nums}
+.mu-score strong{color:var(--t-ink);font-weight:650}
+html body[data-page="training"] .training-shell .mu-ask{margin:0;font-family:inherit;font-size:19px;line-height:1.3;font-weight:650;letter-spacing:-.01em;color:var(--t-ink);text-align:center}
+.mu-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:132px;color:var(--t-ink)}
+html body[data-page="training"] .training-shell .mu-svg{display:block;max-width:100%;height:auto;overflow:visible}
+.mu-staff{padding:2px 6px}
+html body[data-page="training"] .training-shell .mu-play{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 20px 0 16px;border:0;border-radius:999px;background:var(--t-accent);color:var(--d-on-accent,#fff);font:inherit;font-size:14.5px;font-weight:600;box-shadow:none;cursor:pointer;transition:filter .15s,transform .15s var(--t-ease)}
+html body[data-page="training"] .training-shell .mu-play svg{width:18px;height:18px}
+html body[data-page="training"] .training-shell .mu-play:hover{filter:brightness(1.08)}
+html body[data-page="training"] .training-shell .mu-play:active{transform:scale(.97)}
+.mu-note{margin:0;color:var(--t-muted);font-size:13px}
+.mu-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px;align-self:stretch}
+.mu-choices:is(.is-notes,.is-ear){grid-template-columns:repeat(auto-fit,minmax(56px,1fr));max-width:520px;width:100%;margin:0 auto}
+.mu-choices.is-rhythm{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+html body[data-page="training"] .training-shell .mu-choice{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;min-height:48px;padding:8px 14px;border:1px solid transparent;border-radius:14px;background:var(--t-soft);color:var(--t-ink);font:inherit;font-size:15px;font-weight:550;box-shadow:none;cursor:pointer;transition:background .15s,border-color .15s,transform .15s var(--t-ease)}
+html body[data-page="training"] .training-shell .mu-choices:is(.is-notes,.is-ear) .mu-choice{font-size:18px;font-weight:650}
+html body[data-page="training"] .training-shell .mu-choice:hover:not(:disabled){background:var(--t-sunken)}
+html body[data-page="training"] .training-shell .mu-choice:active:not(:disabled){transform:scale(.98)}
+html body[data-page="training"] .training-shell .mu-choice:focus-visible,html body[data-page="training"] .training-shell :is(.mu-play,.mu-next):focus-visible{outline:2px solid var(--t-accent);outline-offset:2px}
+html body[data-page="training"] .training-shell .mu-choice:disabled{cursor:default;opacity:1!important;background:var(--t-soft)!important;color:var(--t-muted)!important;border-color:transparent!important}
+html body[data-page="training"] .training-shell .mu-choice.is-right:disabled{border-color:color-mix(in srgb,var(--tk-ok) 45%,transparent)!important;background:color-mix(in srgb,var(--tk-ok) 12%,var(--t-surface))!important;color:var(--t-ink)!important}
+html body[data-page="training"] .training-shell .mu-choice.is-wrong:disabled{border-color:color-mix(in srgb,var(--tk-no) 45%,transparent)!important;background:color-mix(in srgb,var(--tk-no) 10%,var(--t-surface))!important;color:var(--t-ink)!important}
+.mu-choice.is-bar{justify-content:flex-start;padding:6px 12px}
+.mu-choice-no{flex:0 0 auto;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--t-surface);color:var(--t-muted);font-size:13px;font-weight:650;box-shadow:inset 0 0 0 1px var(--t-line)}
+.mu-choice.is-right .mu-choice-no{background:var(--tk-ok);color:#fff;box-shadow:none}
+.mu-choice.is-wrong .mu-choice-no{background:var(--tk-no);color:#fff;box-shadow:none}
+html body[data-page="training"] .training-shell .mu-bar{flex:0 1 auto;min-width:0}
+.mu-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;min-height:36px}
+.mu-result{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:14.5px;font-weight:600}
+.mu-result svg{width:18px;height:18px}
+.mu-result.is-right{color:color-mix(in srgb,var(--tk-ok) 84%,var(--t-ink))}
+.mu-result.is-wrong{color:color-mix(in srgb,var(--tk-no) 84%,var(--t-ink))}
+html body[data-page="training"] .training-shell .mu-next{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 10px 0 16px;border:0;border-radius:999px;background:var(--t-ink);color:var(--t-surface);font:inherit;font-size:14px;font-weight:600;box-shadow:none;cursor:pointer;transition:transform .15s var(--t-ease)}
+html body[data-page="training"] .training-shell .mu-next svg{width:16px;height:16px}
+html body[data-page="training"] .training-shell .mu-next:active{transform:scale(.97)}
+html[data-design="ny"][data-skin="glas"] body[data-page="training"] .training-shell .mu-card{border:1px solid var(--g-edge);background:var(--g-control);box-shadow:var(--g-rim),var(--d-shadow-sm)}
+html[data-design="ny"][data-skin="glas"] body[data-page="training"] .training-shell .mu-choice:not(:disabled){border:1px solid var(--g-edge);background:var(--g-control);box-shadow:var(--g-rim),var(--d-shadow-sm)}
+@media(prefers-reduced-motion:reduce){html body[data-page="training"] .training-shell :is(.mu-play,.mu-choice,.mu-next){transition:none}}

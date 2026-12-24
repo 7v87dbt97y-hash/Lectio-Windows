@@ -1,0 +1,136 @@
+/* The app's look, Glas: its colours and the rules for its parts. Its signature layer is in glas.css.
+   Built with the Impeccable craft floor in mind: restrained colour, real typefaces, themed browser surfaces, no decoration for its own sake.
+   Every typeface is one macOS already has, so nothing is downloaded. */
+html[data-design="ny"][data-skin="glas"]{--d-radius:22px;--d-radius-sm:13px;--z-font:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;--z-head:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',sans-serif;--z-size:14px}
+html[data-design="ny"][data-skin="glas"]{--z-bg:#f2f2f7;--z-surface:#ffffff;--z-surface-2:#f7f7fa;--z-sunken:#e9e9ef;--z-line:#d9d9e0;--z-line-strong:#b4b4be;--z-ink:#1d1d1f;--z-ink-2:#3a3a3c;--z-muted:#636366;--z-accent:#0066cc;--z-accent-hover:#004f9e;--z-accent-soft:#e3f0ff;--z-accent-ink:#00509e;--z-on-accent:#ffffff;--z-fill:#0071e3;--z-fill-hover:#0064cf;--z-nav:#f6f6f9;--z-nav-ink:#3a3a3c;--z-nav-muted:#636366;--z-nav-hover:#e9e9ee;--z-nav-active:#ffffff;--z-nav-strong:#1d1d1f;--z-nav-line:#e0e0e6;--z-card:#dcecff;--z-card-hover:#cde3ff;--z-card-border:#b8d6fb;--z-card-edge:#007aff;--z-card-text:#003a80;--z-grid:#dedee5}
+/* Night with more contrast (1.12.2026): text, secondary text and lines lighter, so they stand clear of the glass and the coloured light behind it. */
+html[data-design="ny"][data-skin="glas"][data-theme="dark"]{--z-bg:#0b0b0f;--z-surface:#1c1c1e;--z-surface-2:#242426;--z-sunken:#2c2c2e;--z-line:#4a4a4e;--z-line-strong:#6c6c72;--z-ink:#ffffff;--z-ink-2:#ececf0;--z-muted:#c8c8ce;--z-accent:#2997ff;--z-accent-hover:#5eb0ff;--z-accent-soft:#0a2a4d;--z-accent-ink:#a8d2ff;--z-on-accent:#ffffff;--z-fill:#0071e3;--z-fill-hover:#0068d1;--z-nav:#1a1a1d;--z-nav-ink:#ececf0;--z-nav-muted:#bcbcc2;--z-nav-hover:#2a2a2d;--z-nav-active:#3a3a3d;--z-nav-strong:#ffffff;--z-nav-line:#3a3a3e;--z-card:#0f2c4f;--z-card-hover:#143a66;--z-card-border:#1d4f8a;--z-card-edge:#0a84ff;--z-card-text:#eef5ff;--z-grid:#4a4a4e}
+html[data-design="ny"][data-skin]{--d-bg:var(--z-bg);--d-surface:var(--z-surface);--d-surface-2:var(--z-surface-2);--d-sunken:var(--z-sunken);--d-line:var(--z-line);--d-line-strong:var(--z-line-strong);--d-ink:var(--z-ink);--d-ink-2:var(--z-ink-2);--d-muted:var(--z-muted);--d-accent:var(--z-accent);--d-accent-hover:var(--z-accent-hover);--d-accent-soft:var(--z-accent-soft);--d-accent-ink:var(--z-accent-ink);--d-on-accent:var(--z-on-accent);--d-nav:var(--z-nav);--d-nav-ink:var(--z-nav-ink);--d-nav-muted:var(--z-nav-muted);--d-nav-hover:var(--z-nav-hover);--d-nav-active:var(--z-nav-active);--d-ring:0 0 0 3px color-mix(in srgb,var(--z-accent) 26%,transparent)}
+html[data-design="ny"][data-skin] body{font-family:var(--z-font);font-size:var(--z-size);letter-spacing:0;caret-color:var(--z-accent)}
+html[data-design="ny"][data-skin] ::selection{background:color-mix(in srgb,var(--z-accent) 26%,transparent)}
+html[data-design="ny"][data-skin] :is(h1,h2,h3,.pagehead h1,.schedule-header h2,.dialoghead h2){font-family:var(--z-head);letter-spacing:-.01em}
+html[data-design="ny"][data-skin] .brand{color:var(--z-nav-strong)}
+html[data-design="ny"][data-skin] .brand .logo{box-shadow:none}
+html[data-design="ny"][data-skin] .nav button:hover{color:var(--z-nav-strong)}
+html[data-design="ny"][data-skin] .nav button:hover svg{color:var(--z-nav-strong)}
+html[data-design="ny"][data-skin] .nav button.active{color:var(--z-nav-strong);box-shadow:none}
+html[data-design="ny"][data-skin] .nav button.active svg{color:var(--z-nav-strong)}
+html[data-design="ny"][data-skin] .nav .count{background:var(--z-nav-hover);color:var(--z-nav-strong)}
+html[data-design="ny"][data-skin] .sidebottom{border-top-color:var(--z-nav-line)}
+html[data-design="ny"][data-skin] .profilebutton,html[data-design="ny"][data-skin] .profilebutton strong{color:var(--z-nav-strong)}
+html[data-design="ny"][data-skin] .sidebar .work-pill{background:var(--z-nav-hover)!important;border-color:var(--z-nav-line)!important;color:var(--z-nav-strong)!important}
+html[data-design="ny"][data-skin] .sidebar .work-pill:hover{background:var(--z-nav-active)!important}
+html[data-design="ny"][data-skin] .sidebar .work-dot{background:var(--z-accent)}
+html[data-design="ny"][data-skin] .btn.primary,html[data-design="ny"][data-skin] .btn.primary:hover:not(:disabled){color:var(--z-on-accent)}
+html[data-design="ny"][data-skin] :is(.schedule-shell,.homework-list){--schedule-card:var(--z-card);--schedule-card-hover:var(--z-card-hover);--schedule-card-border:var(--z-card-border);--schedule-card-edge:var(--z-card-edge);--schedule-text:var(--z-card-text);--schedule-grid:var(--z-grid)}
+html[data-design="ny"][data-skin] .schedule-shell .schedule-event:is(.daily-event,.weekly-event){border-left-width:1px;box-shadow:none}
+html[data-design="ny"][data-skin] *{scrollbar-color:var(--z-line-strong) transparent}
+html[data-design="ny"][data-skin] ::-webkit-scrollbar-thumb{background:var(--z-line-strong);background-clip:content-box;border:3px solid transparent}
+
+/* The selected day and view take the look's own colour, not the fixed blue underneath. */
+html[data-design="ny"][data-skin] .schedule-switch button:is(.selected,[aria-pressed=true]),html[data-design="ny"][data-skin] .schedule-date-strip button:is(.selected,.today,.today:not(.selected)){background:var(--z-accent);border-color:var(--z-accent);color:var(--z-on-accent)}
+html[data-design="ny"][data-skin] .schedule-date-strip button:is(.selected,.today,.today:not(.selected)) :is(span,strong){color:var(--z-on-accent)}
+html[data-design="ny"][data-skin] .schedule-date-strip button:not(.selected):not(.today){background:var(--z-sunken);color:var(--z-ink-2)}
+html[data-design="ny"][data-skin] .schedule-date-strip button:not(.selected):not(.today) :is(span,strong){color:var(--z-ink-2)}
+html[data-design="ny"][data-skin] .schedule-shell :is(.btn,.iconbtn,select){background:var(--z-sunken);border-color:var(--z-line);color:var(--z-ink-2)}
+html[data-design="ny"][data-skin] .schedule-shell .schedule-switch{background:var(--z-sunken);border-color:var(--z-line)}
+html[data-design="ny"][data-skin] .schedule-shell .schedule-switch button:not(.selected):not([aria-pressed=true]){color:var(--z-ink-2)}
+
+/* What the tokens alone cannot reach. Fixed blues are handled in appearance.py (skin_stylesheet). */
+html[data-design="ny"][data-skin] :is(.assignment-section,.module-panel,.module-task-section,.module-materials,.module-book-links){--mark:var(--z-accent)}
+html[data-design="ny"][data-skin] .assignment-section>h3{box-shadow:none}
+html[data-design="ny"][data-skin] :is(.module-panel-heading,.module-task-section-head){box-shadow:none!important}
+html[data-design="ny"][data-skin] :is(button,.btn):disabled{background:var(--z-sunken)!important;border-color:var(--z-line)!important;color:var(--z-muted)!important;opacity:1!important}
+html[data-design="ny"][data-skin] .conn-section{color:var(--z-ink);font-size:13px;letter-spacing:0;text-transform:none}
+html[data-design="ny"][data-skin] :is(.assignment-facts dt,.assignment-column-head,.assignment-column-head span){font-size:12px;letter-spacing:0;text-transform:none}
+html[data-design="ny"][data-skin] .schedule-date{color:var(--z-muted);font-size:13px;letter-spacing:0;text-transform:none}
+html[data-design="ny"][data-skin] .schedule-period{display:flex;flex-direction:column-reverse;gap:2px}
+html[data-design="ny"][data-skin] .brand .logo{filter:grayscale(1)}
+html[data-design="ny"][data-skin] .toast{border-radius:var(--d-radius-sm)}
+html[data-design="ny"][data-skin] ::placeholder{color:var(--z-muted);opacity:1}
+html[data-design="ny"][data-skin] a{text-underline-offset:.2em}
+html[data-design="ny"][data-skin] :is(td,th,.mail-date,.assignment-row-date,.schedule-event small,.daily-module-number,.homework-number,.ibog-count,.conn-pill,.auto-row small){font-variant-numeric:tabular-nums}
+html[data-design="ny"][data-skin] :is(.module-panel-heading,.module-task-section-head){background:var(--z-surface-2)!important;border-bottom:1px solid var(--z-line)!important}
+html[data-design="ny"][data-skin] :is(.module-panel-heading,.module-task-section-head) h3{color:var(--z-ink)!important}
+html[data-design="ny"][data-skin] .assignment-section>h3{background:var(--z-surface-2);border-bottom:1px solid var(--z-line);color:var(--z-ink)}
+html[data-design="ny"][data-skin] .module-task-column>h5{background:transparent!important;color:var(--z-ink)!important;letter-spacing:0;text-transform:none}
+/* Every look's own corner, also where the app has a fixed one. */
+html[data-design="ny"][data-skin] :is(.schedule-event,.schedule-date-strip button,.schedule-switch,.schedule-switch button,.iconbtn,.btn,.picker-button,input:not([type=checkbox],[type=radio]),select,textarea,.integrated-tabs,.integrated-tabs button,.assignment-tabs,.assignment-tabs button,.instruction-subject,.mail-row,.module-resource,.module-task-card,.module-task-column){border-radius:var(--d-radius-sm)}
+html[data-design="ny"][data-skin] :is(.training-compose,.module-chat-compose,.module-chat-panel,.panel,.conn-group,.assignment-section,.assignment-list,.instruction-subjects,.instruction-workspace,.module-panel,.module-task-section,.profile-card,.profile-app-card,.auto-summary,.schedule-shell,#detail){border-radius:var(--d-radius)!important}
+
+/* Today is toned down while another day is chosen, so the chosen day is the strongest; chosen today keeps the full accent. */
+html[data-design="ny"][data-skin] .schedule-date-strip button.today:not(.selected){background:var(--z-sunken);border-color:color-mix(in srgb,var(--z-accent) 55%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--z-accent) 55%,transparent);color:var(--z-accent)}
+html[data-design="ny"][data-skin] .schedule-date-strip button.today:not(.selected) :is(span,strong){color:var(--z-accent)}
+/* The chosen day is the strongest in every theme; older generated dark rules still made a chosen non-today day dim. */
+html[data-design="ny"][data-skin][data-skin] .schedule-shell .schedule-date-strip button.selected{background:var(--z-accent);border-color:var(--z-accent);color:var(--z-on-accent);box-shadow:0 6px 16px -6px color-mix(in srgb,var(--z-accent) 70%,transparent)}
+html[data-design="ny"][data-skin][data-skin] .schedule-shell .schedule-date-strip button.selected :is(span,strong){color:var(--z-on-accent)}
+html[data-design="ny"][data-skin][data-skin] .schedule-shell.weekly-shell .weekly-day.today{background:var(--z-accent);color:var(--z-on-accent)}
+html[data-design="ny"][data-skin][data-skin] .schedule-shell.weekly-shell .weekly-day.today .weekly-day-label,html[data-design="ny"][data-skin][data-skin] .schedule-shell.weekly-shell .weekly-day.today .weekly-day-label :is(strong,span){color:var(--z-on-accent)}
+html[data-design="ny"]:not([data-skin])[data-design] .schedule-shell .schedule-date-strip button.selected{background:var(--d-primary);border-color:var(--d-primary);color:var(--d-on-primary);box-shadow:none}
+html[data-design="ny"]:not([data-skin])[data-design] .schedule-shell .schedule-date-strip button.selected :is(span,strong){color:var(--d-on-primary)}
+
+/* Timetable laid out like Lectio, in the app's own colours, for both Day and Week:
+   every module period is a row between two thin lines with "1. modul / 8:10 - 9:20" at its top,
+   the breaks between periods are narrow lighter bands, and each card fills its row with a little air. */
+html[data-design="ny"][data-skin]{--sch-row:var(--z-surface);--sch-gap:var(--z-surface-2);--sch-line:var(--z-line);--sch-label:var(--z-ink-2);--sch-muted:var(--z-muted);--sch-edge:var(--z-card-edge)}
+html[data-design="ny"]:not([data-skin]){--sch-row:var(--d-surface);--sch-gap:var(--d-surface-2);--sch-line:var(--d-line);--sch-label:var(--d-ink-2);--sch-muted:var(--d-muted);--sch-edge:var(--d-primary)}
+html[data-design] .schedule-shell.schedule-shell :is(.daily-timeline,.weekly-column,.weekly-times){background:var(--sch-gap)!important}
+html[data-design] .schedule-shell.schedule-shell :is(.daily-slot,.weekly-slot,.weekly-slot-time){position:absolute;left:0;right:0;box-sizing:border-box;background:var(--sch-row)!important;border-top:1px solid var(--sch-line)!important;border-bottom:1px solid var(--sch-line)!important}
+html[data-design] .schedule-shell.schedule-shell .daily-slot-time{position:absolute;left:0;top:0;width:7rem;box-sizing:border-box}
+html[data-design] .schedule-shell.schedule-shell :is(.daily-slot-time,.weekly-slot-time){display:flex;flex-direction:column;justify-content:flex-start;gap:2px;padding:6px 8px!important;color:var(--sch-label)!important;pointer-events:none}
+html[data-design] .schedule-shell.schedule-shell :is(.daily-slot-time,.weekly-slot-time) strong{font-size:13px;line-height:1.25;font-weight:600;color:var(--sch-label)!important}
+html[data-design] .schedule-shell.schedule-shell :is(.daily-slot-time,.weekly-slot-time) span{font-size:12px;line-height:1.25;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--sch-muted)!important}
+html[data-design] .schedule-shell.schedule-shell :is(.daily-module-pair,.weekly-event){margin-block:4px}
+html[data-design] .schedule-shell.schedule-shell .schedule-event:is(.daily-event,.weekly-event){border-left:4px solid var(--sch-edge)!important}
+html[data-design] .schedule-shell.schedule-shell.weekly-shell .weekly-grid{grid-template-columns:106px repeat(5,minmax(0,1fr))!important}
+/* A narrow week gives the days the room: the module column shrinks to its labels ("1. modul" over "8:10 -
+   9:20"), so the five day columns stay as wide as they can without a sideways scroll bar. */
+@container schedule (max-width:720px){
+ html[data-design] .schedule-shell.schedule-shell.weekly-shell .weekly-grid{grid-template-columns:62px repeat(5,minmax(0,1fr))!important}
+ html[data-design] .schedule-shell.schedule-shell.weekly-shell .weekly-slot-time{padding:5px 4px 5px 6px!important}
+ html[data-design] .schedule-shell.schedule-shell.weekly-shell .weekly-slot-time strong{font-size:11.5px;white-space:nowrap}
+ html[data-design] .schedule-shell.schedule-shell.weekly-shell .weekly-slot-time span{font-size:10.5px;white-space:normal;overflow-wrap:normal}
+}
+/* Exams are yellow as in Lectio, recognised by Lectio's own activity type ("Eksamen"), never by the title. Only the colour changes. */
+html[data-design] .schedule-shell.schedule-shell .schedule-event.exam-event.exam-event{background:#fbe7a1!important;border-color:#e5c65c!important;border-left:4px solid #c19a1b!important;color:#3a2e05!important}
+html[data-design] .schedule-shell.schedule-shell .schedule-event.exam-event.exam-event:hover{background:#f8de85!important}
+html[data-design] .schedule-shell.schedule-shell .schedule-event.exam-event.exam-event :is(.schedule-module-heading,.schedule-module-topic,.weekly-meta,.daily-event-time,.weekly-event-time,strong,span){color:#3a2e05!important}
+html[data-design][data-theme="dark"] .schedule-shell.schedule-shell .schedule-event.exam-event.exam-event{background:#4a3c10!important;border-color:#6b5717!important;border-left-color:#d9b23a!important;color:#fbefc6!important}
+html[data-design][data-theme="dark"] .schedule-shell.schedule-shell .schedule-event.exam-event.exam-event:hover{background:#574713!important}
+html[data-design][data-theme="dark"] .schedule-shell.schedule-shell .schedule-event.exam-event.exam-event :is(.schedule-module-heading,.schedule-module-topic,.weekly-meta,.daily-event-time,.weekly-event-time,strong,span){color:#fbefc6!important}
+/* A cancelled lesson is clearly red and has no accent edge of a lesson that takes place: its edge is red too. In the week, the day and Lektier. */
+html[data-design] .schedule-shell.schedule-shell .schedule-event.cancelled.cancelled{background:#f7c5cc!important;border-color:#e08e9a!important;border-left:4px solid #c5283d!important;color:#74101f!important}
+html[data-design] .schedule-shell.schedule-shell .schedule-event.cancelled.cancelled:hover{background:#f3b3bc!important}
+html[data-design] .schedule-shell.schedule-shell .schedule-event.cancelled.cancelled :is(.schedule-module-heading,.schedule-module-topic,.weekly-meta,.daily-event-time,.weekly-event-time,strong,span){color:#74101f!important}
+html[data-design] .homework-module.cancelled.cancelled{background:#f7c5cc!important;border-color:#e08e9a!important;border-left-color:#c5283d!important;color:#74101f!important}
+html[data-design][data-theme="dark"] .schedule-shell.schedule-shell .schedule-event.cancelled.cancelled{background:#5c1c26!important;border-color:#853140!important;border-left-color:#f26d7d!important;color:#ffdde1!important}
+html[data-design][data-theme="dark"] .schedule-shell.schedule-shell .schedule-event.cancelled.cancelled:hover{background:#6a212c!important}
+html[data-design][data-theme="dark"] .schedule-shell.schedule-shell .schedule-event.cancelled.cancelled :is(.schedule-module-heading,.schedule-module-topic,.weekly-meta,.daily-event-time,.weekly-event-time,strong,span){color:#ffdde1!important}
+html[data-design][data-theme="dark"] .homework-module.cancelled.cancelled{background:#5c1c26!important;border-color:#853140!important;border-left-color:#f26d7d!important;color:#ffdde1!important}
+
+/* Lektier's lesson cards follow the timetable's in every theme. */
+html[data-design="ny"][data-skin] .homework-module{box-shadow:none}
+/* A low window: every look gives the side menu's last line (the profile) its room, also the looks with their own spacing. */
+@media(max-height:680px){
+ html[data-design="ny"][data-skin] .nav{gap:1px}
+ html[data-design="ny"][data-skin] .sidebar{padding-top:12px;padding-bottom:8px}
+}
+
+/* The desktop rail's top and height must both reset on a fixed bottom bar. */
+@media(max-width:600px){
+ html[data-design="ny"][data-skin] body .shell>.sidebar{top:auto;bottom:8px;height:auto;padding:5px 6px;overflow:hidden}
+ html[data-design="ny"][data-skin] body .sidebar .nav{gap:3px;overflow-x:auto;scrollbar-width:none}
+ html[data-design="ny"][data-skin] body .sidebar .nav button{flex:0 0 auto;min-width:68px;min-height:50px;gap:5px;padding:6px 9px;font-size:11px}
+ html[data-design="ny"][data-skin] body .shell .page{padding-inline:12px}
+ html[data-design="ny"][data-skin] body[data-page="chat"] .main{height:calc(100dvh - 100px)}
+}
+@media(min-width:601px) and (max-height:680px){
+ html[data-design="ny"][data-skin] body .sidebar{padding-block:8px}
+ html[data-design="ny"][data-skin] body .sidebar .brand{padding-block:0 10px}
+ html[data-design="ny"][data-skin] body .sidebar .nav{gap:1px}
+ html[data-design="ny"][data-skin] body .sidebar .nav button{height:clamp(28px,5vh,34px);min-height:28px;padding-block:0;flex-shrink:0}
+ html[data-design="ny"][data-skin] body .sidebottom{padding-top:5px}
+ html[data-design="ny"][data-skin] body .profilebutton{padding:5px}
+}
+/* The second picker sits against the right edge of the settings column. */
+html[data-design="ny"][data-skin] .ai-default-picker[data-default-picker="effort"] .ai-default-menu{left:auto;right:0}

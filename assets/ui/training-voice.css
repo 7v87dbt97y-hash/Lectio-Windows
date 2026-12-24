@@ -1,0 +1,47 @@
+/* Mundtlig eksamen som samtale (training-voice.js): samtalen øverst, én stor knap nederst. */
+.training-shell.is-voice .tr-stage>:is(.tr-scroll,.tr-dock){display:none!important}
+.tv{position:absolute;inset:0;display:flex;flex-direction:column;min-height:0;background:var(--t-surface);color:var(--t-ink)}
+.tv-head{display:flex;align-items:center;gap:10px;padding:12px 20px;border-bottom:1px solid var(--t-line)}
+.tv-time{flex:1;color:var(--t-muted);font-size:13px;font-variant-numeric:tabular-nums}
+html body[data-page="training"] .training-shell .tv :is(.tv-quiet,.tv-end,.tv-side){display:inline-flex;align-items:center;justify-content:center;gap:7px;height:34px;padding:0 14px;border:1px solid var(--t-line);border-radius:999px;background:transparent;color:var(--t-ink);font-size:13px;font-weight:600;white-space:nowrap}
+html body[data-page="training"] .training-shell .tv :is(.tv-quiet,.tv-end,.tv-side):hover:not(:disabled){background:var(--t-hover)}
+html body[data-page="training"] .training-shell .tv .tv-end{border-color:transparent;background:var(--t-press)}
+.tv-quiet svg{width:15px;height:15px}
+.tv-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;outline:none}
+.tv-column{display:flex;flex-direction:column;justify-content:flex-end;box-sizing:border-box;width:100%;max-width:720px;min-height:100%;margin:0 auto;padding:28px 24px 20px}
+.tv-turn{margin:0 0 22px;max-width:88%}
+.tv-turn h3{margin:0 0 4px;color:var(--t-muted);font-size:12px;font-weight:650}
+.tv-turn p{margin:0;font-size:16px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.tv-turn.is-you{width:fit-content;margin-left:auto}
+.tv-turn.is-you h3{text-align:right}
+.tv-turn.is-you p{padding:10px 15px;border-radius:18px;background:var(--t-accent-soft)}
+.tv-turn.is-now p{font-size:20px;line-height:1.5}
+.tv-turn.is-examiner.is-now p{color:var(--t-muted)}
+.tv-turn .tv-said{color:var(--t-ink)}
+.tv-turn mark{border-radius:5px;background:var(--t-accent-soft);color:inherit;box-shadow:0 0 0 2px var(--t-accent-soft)}
+.tv-turn .tv-partial{opacity:.72}
+.tv-dock{display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px 20px 24px}
+.tv-status{margin:0;color:var(--t-ink-2);font-size:14px;font-weight:600}
+.tv-error{max-width:560px;margin:0;color:var(--t-ink-2);font-size:13px;text-align:center}
+html body[data-page="training"] .training-shell .tv-error button{padding:0;border:0;background:none;color:var(--t-accent);font-weight:650;text-decoration:underline}
+.tv-buttons{display:grid;grid-template-columns:130px auto 130px;align-items:center;gap:22px}
+html body[data-page="training"] .training-shell .tv .tv-side{justify-self:end;color:var(--t-muted)}
+html body[data-page="training"] .training-shell .tv .tv-side:last-child{justify-self:start}
+html body[data-page="training"] .training-shell .tv .tv-orb{position:relative;display:grid;place-items:center;width:84px;height:84px;padding:0;border:0;border-radius:50%;background:var(--t-press);color:var(--t-ink);transition:background .2s,color .2s,transform .15s}
+.tv-orb svg{width:32px;height:32px}
+html body[data-page="training"] .training-shell .tv[data-phase="listening"] .tv-orb{background:var(--t-accent);color:var(--d-on-accent,#fff)}
+html body[data-page="training"] .training-shell .tv .tv-orb:active{transform:scale(.96)}
+html body[data-page="training"] .training-shell .tv .tv-orb[aria-disabled="true"]{cursor:default}
+.tv-orb i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--t-accent);opacity:0;pointer-events:none}
+.tv[data-phase="listening"] .tv-orb i{animation:tv-ring 2.4s ease-out infinite}
+.tv-orb.is-hearing i{animation-duration:1.1s!important}
+.tv[data-phase="speaking"] .tv-orb i{opacity:.55}
+.tv[data-phase="thinking"] .tv-orb svg{animation:tv-think 1.5s ease-in-out infinite}
+@keyframes tv-ring{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.38);opacity:0}}
+@keyframes tv-think{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.tv-orb i,.tv-orb svg{animation:none!important}.tv[data-phase="listening"] .tv-orb i{opacity:.55}}
+@media(max-width:720px){.tv-head{flex-wrap:wrap;padding:10px 14px}.tv-quiet span{display:none}.tv-buttons{grid-template-columns:1fr auto 1fr;gap:12px}}
+/* Den rigtige samtale med ChatGPT's stemme (training-live.js): én knap, mikrofonen til og fra. */
+.tv-note{margin:-6px 0 0;color:var(--t-muted);font-size:12px}
+.tv:not([data-live="on"]) .tv-note{display:none}
+.tv[data-live="on"] .tv-side{visibility:hidden}

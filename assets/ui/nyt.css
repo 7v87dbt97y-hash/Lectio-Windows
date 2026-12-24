@@ -1,0 +1,122 @@
+/* The study pages (nyt.js), on the pages they belong to. Only the look's own colours (--d-…), so light and dark follow. */
+.nyt{--n-surface:var(--d-surface,#fff);--n-ink:var(--d-ink,#20283d);--n-muted:var(--d-muted,#5b6577);--n-line:var(--d-line,#dfe5ef);--n-sunken:var(--d-sunken,#eef1f6);--n-accent:var(--d-accent,#2f63e0);--n-good:color-mix(in srgb,hsl(146 66% 38%) 80%,var(--n-ink));--n-bad:color-mix(in srgb,hsl(5 70% 54%) 82%,var(--n-ink));--n-warn:color-mix(in srgb,hsl(33 90% 42%) 80%,var(--n-ink));display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:900px;color:var(--n-ink);font-size:15px;line-height:1.5}
+.nyt :is(h2,h3,p,ul,ol,figure,blockquote){margin:0;padding:0}
+.nyt :is(ul,ol){list-style:none}
+.nyt h2{font-size:20px;font-weight:650;line-height:1.3;letter-spacing:-.01em;color:var(--n-ink)}
+.nyt h3{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:650;color:var(--n-ink)}
+.nyt h3 svg{width:17px;height:17px;color:var(--n-muted)}
+.nyt small{color:var(--n-muted);font-size:13px}
+.nyt-top{display:flex;align-items:center;gap:10px}
+.nyt .nyt-back{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:var(--n-sunken);color:var(--n-ink);cursor:pointer;box-shadow:none}
+.nyt-back svg{width:18px;height:18px}
+.nyt-pills{display:flex;flex-wrap:wrap;gap:6px}
+.nyt .nyt-pills button{min-height:34px;padding:0 13px;border:1px solid var(--n-line);border-radius:999px;background:var(--n-surface);color:var(--n-ink);font:inherit;font-size:14px;cursor:pointer;box-shadow:none}
+.nyt .nyt-pills button[aria-pressed="true"]{border-color:var(--n-accent);color:var(--n-accent);font-weight:600}
+.nyt-folds{display:grid;grid-template-columns:minmax(0,1fr)}
+.nyt-folds:empty{display:none}
+.nyt-folds>details{border-top:1px solid var(--n-line)}
+.nyt-folds>details:first-child{border-top:0}
+.nyt .nyt-folds>details>summary{padding:12px 0;color:var(--n-ink);font-size:15px}
+.nyt-folds>details[open]{padding-bottom:14px}
+.nyt-folds>details>:is(p,q,.nyt-actions,h3)+:is(p,q,.nyt-actions,h3),.nyt-folds>details>textarea+.nyt-actions,.nyt-folds>details>:is(.nyt-actions,ul)+:is(h3,p){margin-top:10px}
+.nyt q{display:block;padding-left:14px;border-left:3px solid var(--n-line);color:var(--n-muted);font-size:14px;quotes:none}
+.nyt-good{color:var(--n-good);font-style:normal;font-weight:650}
+.nyt-list{gap:0;padding:8px 22px}
+.nyt-body{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.nyt-card{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:20px 22px;border:1px solid var(--n-line);border-radius:18px;background:var(--n-surface)}
+.nyt-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.nyt-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px}
+.nyt .nyt-link{padding:4px 0;border:0;background:none;color:var(--n-accent);font:inherit;font-size:14px;font-weight:550;text-align:left;cursor:pointer;box-shadow:none}
+.nyt .nyt-link:hover{text-decoration:underline}
+.nyt :is(button,input,textarea,select,summary):focus-visible{outline:2px solid var(--n-accent);outline-offset:2px}
+.nyt .nyt-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 14px;width:100%;min-width:0;padding:12px 0;border:0;border-top:1px solid var(--n-line);border-radius:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;box-shadow:none}
+.nyt .nyt-row:first-child,.nyt summary+.nyt-row{border-top:0}
+.nyt .nyt-row:hover strong{color:var(--n-accent)}
+.nyt-row strong{flex:1 1 220px;min-width:0;font-weight:600;overflow-wrap:anywhere}
+.nyt-quiet{color:var(--n-muted);font-size:14px}
+.nyt-error{padding:12px 16px;border:1px solid var(--n-bad);border-radius:12px;color:var(--n-bad)}
+.nyt input[type="checkbox"]{flex:none;width:17px;height:17px;margin:0;accent-color:var(--n-accent)}
+.nyt-part{display:grid;gap:12px;padding:0 0 14px}
+.nyt-part-text{max-height:340px;overflow:auto;padding:14px 16px;border-radius:12px;background:var(--n-sunken);user-select:text}
+/* The round */
+.nyt-round{gap:16px}
+.nyt-progress{display:flex;align-items:center;gap:14px;color:var(--n-muted);font-size:14px}
+.nyt-progress progress{flex:1;height:6px;border:0;border-radius:999px;background:var(--n-sunken);overflow:hidden;appearance:none}
+.nyt-progress progress::-webkit-progress-bar{background:var(--n-sunken)}
+.nyt-progress progress::-webkit-progress-value{border-radius:999px;background:var(--n-accent)}
+.nyt-round h2{font-size:19px;font-weight:600;white-space:normal}
+.nyt-sentence{font-size:18px;line-height:1.55}
+.nyt-gap{display:inline-block;width:74px;height:1em;border-bottom:2px solid var(--n-accent);vertical-align:-.1em}
+.nyt-options{display:grid;gap:8px}
+.nyt .nyt-option{display:flex;align-items:center;gap:12px;min-height:50px;padding:10px 14px;border:1px solid var(--n-line);border-radius:12px;background:var(--n-surface);color:var(--n-ink);font:inherit;font-size:16px;text-align:left;cursor:pointer;box-shadow:none;opacity:1}
+.nyt .nyt-option:not([aria-disabled]):hover{border-color:var(--n-accent);background:color-mix(in srgb,var(--n-accent) 6%,var(--n-surface))}
+.nyt .nyt-option[aria-disabled]{cursor:default}
+.nyt-option kbd{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:7px;background:var(--n-sunken);color:var(--n-muted);font:600 13px/1 inherit;font-family:inherit}
+.nyt .nyt-option.is-right{border-color:var(--n-good);background:color-mix(in srgb,var(--n-good) 12%,var(--n-surface))}
+.nyt .nyt-option.is-wrong{border-color:var(--n-bad);background:color-mix(in srgb,var(--n-bad) 10%,var(--n-surface))}
+.nyt .nyt-option.is-rest{color:var(--n-muted)}
+.nyt-write{display:flex;gap:10px}
+.nyt :is(.nyt-write input,.nyt-field input,.nyt-form :is(input,select),textarea){box-sizing:border-box;width:100%;min-width:0;min-height:42px;padding:9px 13px;border:1px solid var(--d-line-strong,var(--n-line));border-radius:11px;background:var(--n-surface);color:var(--n-ink);font:inherit;font-size:16px}
+.nyt textarea{line-height:1.5;resize:vertical}
+.nyt-result{display:grid;gap:6px;padding:14px 16px;border-radius:12px;background:var(--n-sunken)}
+.nyt-result:is(.is-right,.is-solid)>strong{color:var(--n-good)}
+.nyt-result:is(.is-wrong,.is-missing)>strong{color:var(--n-bad)}
+.nyt-result.is-partly>strong{color:var(--n-warn)}
+.nyt-hint:empty{display:none}
+.nyt-score{font-size:20px}
+.nyt-score strong{font-size:44px;font-weight:700;letter-spacing:-.02em}
+.nyt-missed{display:grid;gap:10px;padding-top:6px}
+.nyt-missed li{display:grid;gap:2px}
+.nyt-missed span{overflow:hidden;color:var(--n-muted);font-size:14px;text-overflow:ellipsis;white-space:nowrap}
+.nyt .nyt-big{min-height:46px;padding:0 24px;font-size:16px}
+/* Forstå dit svar */
+.nyt-steps{display:flex;gap:8px}
+.nyt .nyt-steps button{width:34px;height:34px;padding:0;border:1px solid var(--n-line);border-radius:50%;background:transparent;color:var(--n-ink);font:inherit;font-weight:600;cursor:pointer;box-shadow:none}
+.nyt .nyt-steps .is-solid{border-color:var(--n-good);color:var(--n-good)}
+.nyt .nyt-steps .is-partly{border-color:var(--n-warn);color:var(--n-warn)}
+.nyt .nyt-steps .is-missing{border-color:var(--n-bad);color:var(--n-bad)}
+.nyt .nyt-steps .is-on{background:var(--n-sunken);box-shadow:0 0 0 2px var(--n-accent)}
+.nyt blockquote{display:grid;gap:2px;padding:12px 16px;border-radius:12px;background:var(--n-sunken)}
+.nyt cite{color:var(--n-muted);font-size:13px;font-style:normal}
+.nyt summary{padding:6px 0;color:var(--n-accent);font-size:14px;font-weight:550;cursor:pointer}
+/* Eksamensplan */
+.nyt-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
+.nyt-form label{display:grid;flex:1 1 150px;gap:5px;color:var(--n-muted);font-size:13.5px}
+.nyt-topics{display:grid}
+.nyt-topics li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:9px 0;border-top:1px solid var(--n-line)}
+.nyt-topics li>span{display:grid;flex:1 1 220px}
+.nyt-pick{display:flex;gap:2px;padding:3px;border-radius:11px;background:var(--n-sunken)}
+.nyt .nyt-pick button{min-height:32px;padding:0 11px;border:0;border-radius:8px;background:transparent;color:var(--n-ink);font:inherit;font-size:13.5px;cursor:pointer;box-shadow:none}
+.nyt .nyt-pick button[aria-pressed="true"]{background:var(--n-surface);font-weight:650;box-shadow:0 1px 3px #0000001f}
+.nyt .nyt-pick .is-hard[aria-pressed="true"]{color:var(--n-bad)}
+.nyt .nyt-pick .is-unsure[aria-pressed="true"]{color:var(--n-warn)}
+.nyt .nyt-pick .is-good[aria-pressed="true"]{color:var(--n-good)}
+.nyt :is(.nyt-now,.nyt-weeks div){display:grid;gap:8px}
+.nyt-now{font-size:17px}
+.nyt-weeks li{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:baseline;gap:12px;padding:7px 0}
+.nyt :is(.nyt-now,.nyt-weeks) label{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.nyt :is(.nyt-now,.nyt-weeks) label input{margin-top:4px}
+.nyt :is(.nyt-now,.nyt-weeks) label:has(:checked) span{color:var(--n-muted);text-decoration:line-through}
+.nyt .nyt-remove{justify-self:start;color:var(--n-muted);font-weight:400}
+/* Lærernes rettelser */
+.nyt-points{display:grid;gap:14px;padding-top:8px}
+.nyt-points li{display:grid;gap:4px}
+.nyt-comments{display:grid;gap:14px;padding-top:8px}
+.nyt-comments li{display:grid;justify-items:start;gap:2px}
+.nyt-dots{display:inline-flex;gap:3px;margin-right:8px}
+.nyt-dots i{width:5px;height:5px;border-radius:50%;background:currentColor;animation:nyt-dot 1s ease-in-out infinite}
+.nyt-dots i:nth-child(2){animation-delay:.15s}.nyt-dots i:nth-child(3){animation-delay:.3s}
+@keyframes nyt-dot{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.nyt-dots i{animation:none}}
+@media (max-width:640px){.nyt-card{padding:17px 16px}}
+/* Where they stand on the other pages */
+.nyt[hidden],.book-review-page[hidden]{display:none}
+#homeworkAgain{max-width:none;margin-bottom:16px}
+#homeworkAgain .nyt-card{padding:4px 18px}
+.assignment-new{display:inline-block;margin-right:7px;padding:1px 7px;border-radius:999px;background:var(--d-accent-soft,#e6eefc);color:var(--d-accent-ink,#163f99);font-size:11px;font-weight:650}
+.tr-study{margin-bottom:30px}
+.tr-study .tr-subject-choice:first-child{grid-column:1/-1}
+.tr-study .tr-subject-choice>span:last-child{display:grid;min-width:0}
+.tr-study small{color:var(--t-muted);font-size:13px}
+.tr-study-icon{display:grid;flex:none;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--t-accent-soft);color:var(--t-accent)}
+.tr-study-icon svg{width:21px;height:21px}

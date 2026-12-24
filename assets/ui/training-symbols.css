@@ -1,0 +1,101 @@
+/* Subjekt og objekter med cirkel, trekant og firkant i Spansk (training-symbols.js): a page of its own (view "symbols") under
+   Grammatik, made as the grammar page and the music page. Each symbol has its own colour, mixed with the page's ink so
+   it follows light and dark; right and wrong are Træning's own. */
+.training-shell[data-view="symbols"]{--t-column:960px}
+.training-shell[data-view="symbols"] :is(.tr-welcome,.training-messages,.tr-dock,.tr-thinking,.tr-error,.tr-jump,.tr-below){display:none!important}
+.training-shell{--sy-s:color-mix(in srgb,hsl(212 85% 50%) 80%,var(--t-ink));--sy-d:color-mix(in srgb,hsl(26 92% 47%) 80%,var(--t-ink));--sy-i:color-mix(in srgb,hsl(282 60% 52%) 80%,var(--t-ink))}
+.training-shell .is-s{--sy:var(--sy-s)}
+.training-shell .is-d{--sy:var(--sy-d)}
+.training-shell .is-i{--sy:var(--sy-i)}
+.sy-mark{display:block;width:20px;height:20px;flex-shrink:0}
+.sy-sign{display:inline-flex;vertical-align:-.12em;margin:0 .12em;color:var(--sy)}
+.sy-sign .sy-mark{width:.92em;height:.92em}
+.sy-signs .sy-sign{font-size:15px}
+.sy-card-open .gr-group-card-icon{color:var(--sy-d)}
+/* Drawn anew at every press: no entrance, or the page would blink. */
+.sy-page{gap:16px;animation:none}
+.sy-page .gr-lead{margin:0}
+.sy-card{display:flex;flex-direction:column;align-items:center;gap:18px;padding:18px 22px 22px;border:1px solid var(--t-line);border-radius:20px;background:var(--t-surface)}
+.sy-count{display:flex;align-items:center;gap:12px;align-self:stretch;color:var(--t-muted);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sy-bar{flex:1;height:5px;overflow:hidden;border-radius:3px;background:var(--t-sunken)}
+.sy-bar i{display:block;height:100%;border-radius:3px;background:var(--t-accent);transition:width .3s var(--t-ease)}
+.sy-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-self:stretch}
+html body[data-page="training"] .training-shell .sy-tool{display:flex;align-items:center;gap:11px;min-width:0;min-height:56px;padding:8px 14px;border:2px solid transparent;border-radius:14px;background:var(--t-soft);color:var(--t-ink);font:inherit;text-align:left;box-shadow:none;cursor:pointer}
+html body[data-page="training"] .training-shell .sy-tool:hover{background:var(--t-sunken)}
+html body[data-page="training"] .training-shell .sy-tool.is-on{border-color:var(--sy);background:color-mix(in srgb,var(--sy) 9%,var(--t-surface))}
+.sy-tool>svg{width:24px;height:24px;color:var(--sy)}
+.sy-tool>span{display:grid;min-width:0}
+.sy-tool strong{font-size:14px;font-weight:650}
+.sy-tool small{overflow:hidden;color:var(--t-muted);font-size:12.5px;text-overflow:ellipsis;white-space:nowrap}
+.sy-ask{text-align:center}
+html body[data-page="training"] .training-shell .sy-ask h2{margin:0;color:var(--t-ink);font-family:inherit;font-size:19px;font-weight:650;line-height:1.35;letter-spacing:-.01em}
+.sy-ask p{margin:4px 0 0;color:var(--t-ink-2);font-size:15px}
+.sy-sentence{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:4px 0}
+html body[data-page="training"] .training-shell .sy-chunk{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:0;padding:8px 12px 10px;border:1px solid transparent;border-radius:14px;background:transparent;color:var(--t-ink);font:inherit;font-size:24px;font-weight:600;line-height:1.25;letter-spacing:-.01em;box-shadow:none}
+html body[data-page="training"] .training-shell button.sy-chunk{border-color:var(--t-line);background:var(--t-soft);cursor:pointer}
+html body[data-page="training"] .training-shell button.sy-chunk:hover{border-color:var(--t-line-strong);background:var(--t-sunken)}
+html body[data-page="training"] .training-shell .sy-chunk:is(.is-s,.is-d,.is-i){border-color:color-mix(in srgb,var(--sy) 45%,transparent)!important;background:color-mix(in srgb,var(--sy) 12%,var(--t-surface))!important}
+html body[data-page="training"] .training-shell .sy-chunk.is-asked{border-color:var(--sy)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--sy) 24%,transparent)}
+html body[data-page="training"] .training-shell .sy-chunk.is-wrong{border-color:var(--tk-no)!important;background:color-mix(in srgb,var(--tk-no) 9%,var(--t-surface))!important}
+.sy-top{display:grid;place-items:center;height:26px;color:var(--sy,inherit)}
+.sy-top .sy-mark{width:26px;height:26px}
+.sy-danish{margin:0;color:var(--t-muted);font-size:15px;text-align:center}
+.sy-note{display:flex;align-items:flex-start;gap:10px;box-sizing:border-box;max-width:640px;padding:12px 16px;border-radius:14px;color:var(--t-ink);font-size:15px;line-height:1.5}
+.sy-note p{margin:0}
+.sy-note>svg{width:20px;height:20px;flex-shrink:0;margin-top:1px}
+.sy-note>.sy-sign{margin:2px 0 0;font-size:20px}
+.sy-note.is-wrong{background:color-mix(in srgb,var(--tk-no) 10%,var(--t-surface))}
+.sy-note.is-wrong>svg{color:var(--tk-no)}
+.sy-note.is-right{background:color-mix(in srgb,var(--tk-ok) 12%,var(--t-surface))}
+.sy-note.is-right>svg{color:var(--tk-ok)}
+.sy-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+html body[data-page="training"] .training-shell .sy-quiet{min-height:42px;padding:0 18px;border:1px solid var(--t-line);border-radius:999px;background:transparent;color:var(--t-ink);font:inherit;font-size:14.5px;font-weight:600;box-shadow:none;cursor:pointer}
+html body[data-page="training"] .training-shell .sy-quiet:hover{background:var(--t-hover)}
+html body[data-page="training"] .training-shell .sy-quiet.is-on{border-color:var(--t-accent);background:var(--t-accent-soft);color:var(--t-accent)}
+.sy-options{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;width:100%;max-width:560px}
+.sy-options.is-pairs{grid-template-columns:repeat(4,minmax(0,1fr))}
+html body[data-page="training"] .training-shell .sy-option{min-width:0;min-height:50px;padding:6px;border:1px solid transparent;border-radius:14px;background:var(--t-soft);color:var(--t-ink);font:inherit;font-size:18px;font-weight:650;box-shadow:none;cursor:pointer}
+html body[data-page="training"] .training-shell .sy-option:hover:not(:disabled){background:var(--t-sunken)}
+html body[data-page="training"] .training-shell .sy-option:disabled{cursor:default;opacity:1!important;background:var(--t-soft)!important;color:var(--t-muted)!important}
+html body[data-page="training"] .training-shell .sy-option.is-right:disabled{border-color:color-mix(in srgb,var(--tk-ok) 45%,transparent)!important;background:color-mix(in srgb,var(--tk-ok) 12%,var(--t-surface))!important;color:var(--t-ink)!important}
+html body[data-page="training"] .training-shell .sy-option.is-wrong:disabled{border-color:color-mix(in srgb,var(--tk-no) 35%,transparent)!important;text-decoration:line-through}
+.sy-result{display:grid;gap:2px;text-align:center}
+.sy-result span{color:var(--t-muted);font-size:13px}
+.sy-result strong{color:var(--t-ink);font-size:24px;font-weight:650;letter-spacing:-.01em}
+.sy-table{border-collapse:collapse;color:var(--t-ink);font-size:14.5px;line-height:1.45;text-align:left}
+.sy-table :is(th,td){padding:8px 18px 8px 0;border-bottom:1px solid var(--t-line);font-weight:400;vertical-align:top}
+.sy-table tr:last-child :is(th,td){border-bottom:0}
+.sy-table :is(th,td):last-child{padding-right:0}
+html body[data-page="training"] .training-shell .sy-table tbody th{color:var(--t-ink);font-size:14.5px;font-weight:650;line-height:1.45;white-space:nowrap}
+.sy-table thead th{color:var(--t-muted);font-size:13px;font-weight:600}
+.sy-table small{display:block;color:var(--t-muted);font-size:13px}
+.sy-table th .sy-sign{margin:0 8px 0 0}
+.sy-table tbody th .sy-sign{margin-left:2px}
+.sy-table.is-pronouns td{font-weight:650}
+.sy-missed{display:grid;gap:10px;margin:0;padding:0;list-style:none;text-align:center}
+.sy-missed :is(strong,span){display:block;font-size:16px}
+.sy-missed strong{font-weight:600}
+.sy-missed span{color:var(--t-muted)}
+html body[data-page="training"] .training-shell .sy-sheet-toggle{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 16px;border:0;border-radius:14px;background:var(--t-soft);color:var(--t-ink);font:inherit;font-size:15px;font-weight:650;text-align:left;box-shadow:none;cursor:pointer}
+html body[data-page="training"] .training-shell .sy-sheet-toggle:hover{background:var(--t-sunken)}
+.sy-sheet-toggle svg{width:19px;height:19px;color:var(--t-muted)}
+.sy-sheet-toggle svg:last-child{margin-left:auto;width:16px;height:16px;transform:rotate(90deg);transition:transform .18s var(--t-ease)}
+.sy-sheet-toggle[aria-expanded="true"] svg:last-child{transform:rotate(-90deg)}
+.sy-sheet{display:grid;gap:20px;padding:2px 16px 0}
+html body[data-page="training"] .training-shell .sy-sheet h3{margin:0 0 4px;color:var(--t-ink);font-family:inherit;font-size:15.5px;font-weight:650}
+.sy-sheet ul{display:grid;gap:8px;margin:0;padding:0 0 0 18px;color:var(--t-ink);font-size:14.5px;line-height:1.5}
+.sy-scroll{overflow-x:auto}
+html body[data-page="training"] .training-shell :is(.sy-tool,.sy-chunk,.sy-quiet,.sy-option,.sy-sheet-toggle):focus-visible{outline:2px solid var(--t-accent);outline-offset:2px}
+html[data-design="ny"][data-skin="glas"] body[data-page="training"] .training-shell .sy-card{border:1px solid var(--g-edge);background:var(--g-control);box-shadow:var(--g-rim),var(--d-shadow-sm)}
+@media(max-width:620px){
+ .sy-card{padding:14px 12px 18px}
+ .sy-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .sy-options.is-pairs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html body[data-page="training"] .training-shell .sy-tool{flex-direction:column;gap:4px;padding:8px 6px;text-align:center}
+ .sy-tool small{max-width:100%}
+ .sy-tool strong{font-size:12.5px}
+ html body[data-page="training"] .training-shell .sy-chunk{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){.sy-bar i,.sy-sheet-toggle svg:last-child{transition:none!important}}
+.sy-options.sy-step{grid-template-columns:repeat(auto-fit,minmax(min(112px,100%),1fr))}
+html body[data-page="training"] .training-shell .sy-step .sy-option{font-size:16px}

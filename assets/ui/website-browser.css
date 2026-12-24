@@ -1,0 +1,2 @@
+/* Only its veil over the page is seen: the website itself is a window of the app's own on top. */
+.website-veil{width:1px;height:1px;padding:0;border:0;opacity:0;overflow:hidden}

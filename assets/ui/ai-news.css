@@ -1,0 +1,16 @@
+/* Nyt om AI'erne: the lost connection and the newer models, above the choice they are about (ai-news.js). */
+.ai-news{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:22px;padding:17px 19px;border:1px solid #c6d6ea;border-radius:12px;background:#edf4ff;color:#244363}
+.ai-news h3{margin:0 0 6px;font-size:14px;font-weight:650}
+.ai-news p{font-size:12px;line-height:1.65;color:#405d80}
+.ai-news ul{display:grid;gap:7px;margin:0 0 8px;padding:0;list-style:none}
+.ai-news li strong{display:block;font-size:13px;font-weight:600}
+.ai-news li small{display:block;margin-top:1px;font-size:12px;line-height:1.5;color:#526b85}
+.ai-news-actions{display:flex;flex:none;flex-wrap:wrap;justify-content:flex-end;gap:8px;max-width:50%}
+.ai-news.is-lost{border-color:#f0cf9b;background:#fdf3e2;color:#6b4306}
+.ai-news.is-lost p{color:#6b4306}
+.ai-provider-switch .ai-provider-lost{color:#8a4b00;font-weight:600}
+.settings-tabs .has-ai-news::after{content:"";display:inline-block;width:7px;height:7px;margin-left:6px;border-radius:50%;background:#e08600;vertical-align:middle}
+@media(max-width:700px){.ai-news{flex-direction:column;gap:14px}.ai-news-actions{justify-content:flex-start;max-width:none}}
+html[data-design="ny"][data-skin="glas"] .ai-news{border:0;border-radius:16px;background:var(--g-fill-4);color:var(--z-ink)}
+html[data-design="ny"][data-skin="glas"] .ai-news :is(p,small){color:var(--z-ink-2)}
+html[data-design="ny"][data-skin="glas"] .ai-news.is-lost{background:rgba(255,159,10,.16)}

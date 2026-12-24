@@ -1,0 +1,62 @@
+/* Rettelser ét trin ad gangen (8.12.2026; training-review-steps.js): the same steps as the feedback on a picture
+   description, in Træning's own colours and buttons. While the steps are open, the reply's own text and exercise wait
+   under them: they are the practice the steps lead on to. Written with siblings (9.12.2026): the earlier
+   ":has(> .tr-steps.is-open)>:not(.tr-steps)" made every change anywhere in the app work out the whole page's styles
+   again while a window was open (with "html:has(dialog:modal)"), which made the module's live transcript lag. Only
+   the answer's verdict (.tr-check) stands before the steps; the rest stands after them. */
+.training-assistant-content>.tr-steps.is-open~*,.training-assistant-content>.tr-check:has(+.tr-steps.is-open){display:none!important}
+.tr-steps{--trs-good:var(--tk-ok,hsl(146 67% 37%));--trs-fix:var(--tk-mid,hsl(38 100% 43%));--trs-tip:hsl(214 64% 52%);max-width:720px;margin:2px 0 16px}
+.tr-steps.is-open{padding:16px 18px;border:1px solid var(--t-line);border-radius:18px;background:var(--t-surface)}
+.trs-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:10px}
+.trs-head h3{margin:0;font-size:15.5px;font-weight:650;color:var(--t-ink)}
+.trs-count{color:var(--t-muted);font-size:12.5px;font-weight:600}
+html body[data-page="training"] .training-shell .trs-link{margin-left:auto;padding:0;border:0;background:none;box-shadow:none;color:var(--t-accent);font-size:13px;font-weight:600;cursor:pointer}
+html body[data-page="training"] .training-shell .trs-link:hover{text-decoration:underline}
+.trs-dots{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 14px}
+.trs-dots i{width:22px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--t-ink) 12%,transparent)}
+.trs-dots i.is-good:is(.is-done,.is-now){background:var(--trs-good)}
+.trs-dots i.is-fix:is(.is-done,.is-now){background:var(--trs-fix)}
+.trs-dots i.is-tip:is(.is-done,.is-now){background:var(--trs-tip)}
+.trs-dots i.is-end.is-now{background:var(--trs-good)}
+.trs-dots i.is-now{height:7px;margin-top:-1px}
+.trs-step{--trs-tone:var(--t-muted);padding:14px 16px;border:1px solid color-mix(in srgb,var(--trs-tone) 30%,var(--t-line));border-radius:14px;background:color-mix(in srgb,var(--trs-tone) 6%,var(--t-surface))}
+.trs-step.is-good,.trs-step.is-end{--trs-tone:var(--trs-good)}
+.trs-step.is-fix{--trs-tone:var(--trs-fix)}
+.trs-step.is-tip{--trs-tone:var(--trs-tip)}
+.trs-step h4{margin:4px 0 10px;font-size:15.5px;font-weight:650;line-height:1.4;color:var(--t-ink)}
+.trs-step h4 small{margin-left:4px;color:var(--t-muted);font-size:12.5px;font-weight:600}
+.trs-kind{display:flex;align-items:center;gap:8px;margin:0;font-size:12.5px;font-weight:700;color:color-mix(in srgb,var(--trs-tone) 80%,var(--t-ink))}
+.trs-icon{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex-shrink:0;border-radius:50%;background:var(--trs-tone,var(--trs-good));color:#fff;font-size:12px;font-weight:800}
+.trs-sentence{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:var(--t-surface);font-size:15px;line-height:1.6;color:var(--t-ink)}
+.trs-said{margin-right:4px;color:var(--t-muted);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.trs-mark{padding:1px 3px;border-radius:4px;color:inherit}
+.trs-mark:is(.is-good,.is-fixed){background:color-mix(in srgb,var(--trs-good) 20%,transparent);box-shadow:inset 0 -2px var(--trs-good)}
+.trs-mark.is-fix{background:color-mix(in srgb,var(--trs-fix) 22%,transparent);box-shadow:inset 0 -2px var(--trs-fix)}
+.trs-mark.is-tip{background:color-mix(in srgb,var(--trs-tip) 18%,transparent);box-shadow:inset 0 -2px var(--trs-tip)}
+.trs-explain{font-size:14px;line-height:1.55;color:var(--t-ink-2,var(--t-ink))}
+.trs-explain p{margin:0 0 6px}
+.trs-explain p:last-child{margin-bottom:0}
+.trs-fix{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:12px 0 0;font-size:15px}
+.trs-fix del{color:var(--tk-no,#b3261e);text-decoration-thickness:1.5px}
+.trs-fix ins{color:color-mix(in srgb,var(--trs-good) 75%,var(--t-ink));font-weight:700;text-decoration:none}
+.trs-try{margin-top:12px}
+.trs-try label{display:block;margin-bottom:6px;font-size:13px;font-weight:700;color:var(--t-ink)}
+.trs-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px}
+.trs-row :is(input,textarea){flex:1 1 220px;min-width:0;padding:8px 12px;border:1px solid var(--t-line-strong,var(--t-line));border-radius:12px;background:var(--t-surface);color:var(--t-ink);font:inherit;font-size:15px}
+.trs-row textarea{resize:vertical;min-height:70px}
+.trs-row :is(input,textarea):focus{outline:2px solid color-mix(in srgb,var(--t-accent) 45%,transparent);outline-offset:1px}
+.trs-result{margin:10px 0 0;font-size:14px;line-height:1.5}
+.trs-result.is-right strong{color:color-mix(in srgb,var(--trs-good) 80%,var(--t-ink))}
+.trs-result.is-wrong{color:color-mix(in srgb,var(--trs-fix) 70%,var(--t-ink))}
+.trs-tip-show{margin:12px 0 0}
+.trs-good{display:grid;gap:4px;margin:0 0 10px;padding:0;list-style:none}
+.trs-good li{position:relative;padding:3px 0 3px 22px;font-size:14px;line-height:1.5}
+.trs-good li::before{content:'✓';position:absolute;left:3px;color:var(--trs-good);font-weight:800}
+.trs-sum{margin:0;font-size:14px;line-height:1.5}
+.trs-nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}
+.trs-done{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 14px;border:1px solid color-mix(in srgb,var(--trs-good) 30%,var(--t-line));border-radius:14px;background:color-mix(in srgb,var(--trs-good) 6%,var(--t-surface))}
+.trs-done p{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0;font-size:14px;color:var(--t-ink)}
+.trs-done small{color:var(--t-muted);font-size:12.5px}
+.trs-done-actions{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.tr-steps.is-done>.tr-review{margin-top:10px}
+.trs-later{margin:0;color:var(--t-muted);font-style:italic}

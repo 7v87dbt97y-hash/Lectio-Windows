@@ -1,0 +1,4 @@
+/* Indsæt ord i rigtig form i Spansk (training-words.js): a page of its own (view "words"), made of the grammar page's sections (gr-*). */
+.training-shell[data-view="words"] :is(.tr-welcome,.training-messages,.tr-dock,.tr-thinking,.tr-error,.tr-jump,.tr-below){display:none!important}
+/* Drawn anew at every press: no entrance, or the page would blink. */
+#trainingWords .gr{animation:none}

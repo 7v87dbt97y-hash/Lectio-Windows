@@ -1,0 +1,42 @@
+/* The panes of a conversation (training-panes.js): the exercise on the page itself, the tools as cards beside it. */
+.training-shell.has-panes .training-work{display:block;overflow:hidden}
+.training-shell.has-panes .training-work>:is(.tr-stage,.training-set-pane,.tr-scheme,.tr-aside){position:absolute;min-width:0;z-index:1}
+.training-shell.has-panes .training-work>:is(.training-set-pane,.tr-scheme,.tr-aside):not([hidden]){display:flex;box-sizing:border-box;overflow:hidden;border:1px solid var(--t-line);border-radius:14px;background:var(--d-surface,#fff)!important;box-shadow:0 1px 2px #0000000a,0 8px 24px -18px #00000040}
+.training-shell.has-panes .tr-stage{overflow-x:hidden}
+.training-shell.is-settling .training-work>:is(.tr-stage,.training-set-pane,.tr-scheme,.tr-aside){transition:left .22s var(--t-ease),top .22s var(--t-ease),width .22s var(--t-ease),height .22s var(--t-ease)}
+/* One kind of head for all of them. */
+.training-shell :is(.training-set-head,.tr-scheme-head,.tr-aside-head){height:44px;padding:0 8px 0 14px;gap:8px;border-bottom:1px solid var(--t-line);background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.training-shell.has-panes :is(.training-set-head,.tr-scheme-head,.tr-aside-head){margin:0;padding-left:6px;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.training-shell.has-panes :is(.training-set-head,.tr-scheme-head,.tr-aside-head) .tr-crumb{cursor:inherit}
+.training-shell :is(.tr-scheme-head,.tr-aside-head) h3{min-width:0;overflow:hidden;font-size:14px;text-overflow:ellipsis;white-space:nowrap}
+html body[data-page="training"] .training-shell .training-set-head .tr-crumb{flex:0 1 auto;margin-left:-8px;max-width:none;font-size:14px;font-weight:650}
+html body[data-page="training"] .training-shell .tr-pane-grip{display:none;place-items:center;flex-shrink:0;width:20px;height:28px;padding:0;border:0;border-radius:6px;background:transparent;box-shadow:none;color:var(--t-muted);opacity:.55;cursor:inherit}
+html body[data-page="training"] .training-shell.has-panes .tr-pane-grip{display:grid}
+.tr-pane-grip svg{width:16px;height:16px;fill:currentColor}
+.training-shell :is(.training-set-head,.tr-scheme-head,.tr-aside-head):hover .tr-pane-grip{opacity:1}
+html body[data-page="training"] .training-shell .tr-pane-grip:focus-visible{opacity:1;outline:2px solid var(--t-accent);outline-offset:-1px}
+.training-shell.has-panes .training-set-body{margin:0;border:0;border-radius:0}
+/* The grip is mark enough, and the name gets the room. */
+.training-shell.has-panes .tr-aside-mark{display:none}
+/* Held: the pane follows the pointer, and the mark shows where it will stand. */
+.training-shell.is-arranging,.training-shell.is-arranging *{cursor:grabbing!important;-webkit-user-select:none!important;user-select:none!important}
+.training-shell:is(.is-arranging,.is-resizing) .training-set-frame{pointer-events:none}
+.training-shell.has-panes .training-work>.is-held{z-index:5!important;opacity:.82;pointer-events:none;box-shadow:0 18px 50px -14px #00000066!important}
+.tr-pane-mark{position:absolute;z-index:4;box-sizing:border-box;border:2px solid var(--t-accent);border-radius:14px;background:color-mix(in srgb,var(--t-accent) 14%,transparent);pointer-events:none;transition:left .12s var(--t-ease),top .12s var(--t-ease),width .12s var(--t-ease),height .12s var(--t-ease)}
+.tr-pane-line{position:absolute;z-index:2;touch-action:none}
+.tr-pane-line.is-w{cursor:col-resize}.tr-pane-line.is-h{cursor:row-resize}
+.tr-pane-line::after{content:'';position:absolute;border-radius:3px;background:var(--t-line-strong);opacity:.6;transition:opacity .15s,background .15s}
+.tr-pane-line.is-w::after{left:calc(50% - 2px);top:calc(50% - 18px);width:4px;height:36px}
+.tr-pane-line.is-h::after{top:calc(50% - 2px);left:calc(50% - 18px);width:36px;height:4px}
+.tr-pane-line:is(:hover,:focus-visible)::after{opacity:1;background:var(--t-accent)}
+.tr-pane-line:focus{outline:none}
+.training-shell.is-resizing.is-resizing-rows{cursor:row-resize}
+/* No room for two: the set is not shown, and a tool lies over the exercise from the right. */
+.training-shell:not(.has-panes) :is(.training-set-pane,#trainingScheme2,#trainingScheme3){display:none!important}
+.training-shell:not(.has-panes) .tr-aside{position:absolute;top:0;right:0;bottom:0;z-index:35;width:min(360px,100%);background:var(--d-surface,#fff)!important;box-shadow:-14px 0 36px -20px #00000055}
+.training-shell:not(.has-panes) .tr-scheme.is-over{background:var(--d-surface,#fff)!important}
+.training-shell:not(.has-panes).has-aside .tr-scheme{display:none}
+@media(prefers-reduced-motion:reduce){.training-shell.is-settling .training-work>*,.tr-pane-mark{transition:none!important}}
+/* A table of three verbs fits a narrow scheme. */
+.training-shell.has-panes .tr-scheme{container-type:inline-size}
+@container (max-width:340px){.tr-scheme .tr-scheme-scroll{padding:12px 8px 20px}.tr-scheme .tr-scheme-copy .training-table-scroll table{font-size:11.5px}.tr-scheme .tr-scheme-copy .training-table-scroll :is(th,td),.tr-scheme .tr-scheme-copy .training-table-scroll :is(th,td):first-child:not(:only-child){padding:5px 3px}.tr-scheme .tr-scheme-copy .training-table-scroll :is(th,td):first-child{padding-left:6px}}

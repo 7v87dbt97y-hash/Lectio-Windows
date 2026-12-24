@@ -1,0 +1,410 @@
+/* Glas: the look that follows the Mac's own design language. Glass floats above the content: the menu, the buttons,
+   the windows and the menus are translucent panes with a bright rim; the content rests on frosted cards over a quiet
+   wallpaper of light. Its tokens stand in designs.css; this layer is served after it.
+   Blur is only used where something really lies behind the pane (small windows, menus, the toast, bars). A card on
+   the wallpaper needs none: a blurred soft gradient is the same gradient, and a blur layer costs on every scroll.
+   Nothing depends on the blur: every pane that lies over content is dense enough to be read without it. */
+
+/* 1. Materials */
+html[data-design="ny"][data-skin="glas"]{--g-ease:cubic-bezier(.32,.72,0,1);--g-press:cubic-bezier(.3,.7,.4,1);--g-blur:blur(30px) saturate(180%);--g-blur-strong:blur(44px) saturate(190%);--g-pane:linear-gradient(165deg,rgba(255,255,255,.78),rgba(255,255,255,.46) 42%,rgba(255,255,255,.56));--g-window:rgba(247,248,252,.92);--g-card:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.66));--g-control:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.64));--g-control-hover:rgba(255,255,255,.96);--g-edge:rgba(255,255,255,.8);--g-rim:inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(255,255,255,.3);--g-fill-1:rgba(120,120,128,.2);--g-fill-2:rgba(120,120,128,.16);--g-fill-3:rgba(118,118,128,.12);--g-fill-4:rgba(116,116,128,.08);--g-well:rgba(255,255,255,.82);--g-separator:rgba(60,60,67,.13);--g-separator-strong:rgba(60,60,67,.24);--g-thumb:#fff;--g-thumb-shadow:0 1px 1px rgba(0,0,0,.05),0 3px 8px rgba(0,0,0,.13);--g-green:#248a3d;--g-green-fill:#34c759;--g-red:#d70015;--g-orange:#b25000;--g-tint:#007aff;--g-scrim:rgba(12,16,34,.26);--g-sheet:radial-gradient(60% 50% at 0% 0%,rgba(104,172,255,.2),transparent 70%),radial-gradient(50% 45% at 100% 0%,rgba(255,160,210,.14),transparent 70%),radial-gradient(60% 50% at 100% 100%,rgba(160,140,255,.14),transparent 70%),linear-gradient(180deg,#f8f9fd,#f1f2f8);--g-bar:rgba(246,247,252,.86)}
+html[data-design="ny"][data-skin="glas"]{--d-shadow-sm:0 1px 2px rgba(18,24,54,.07);--d-shadow:0 1px 2px rgba(18,24,54,.05),0 12px 32px -14px rgba(18,24,54,.22);--d-shadow-lg:0 2px 10px rgba(18,24,54,.1),0 36px 90px -24px rgba(18,24,54,.45);--d-ring:0 0 0 4px rgba(0,122,255,.28);--d-focus:0 0 0 4px rgba(0,122,255,.45);--d-control:36px;--d-ease:var(--g-ease)}
+/* At night the panes are denser and their edges, controls and hairlines brighter (1.12.2026): the text stands on a calmer
+   surface instead of the coloured light, and the parts of a page are told apart at a glance. */
+html[data-design="ny"][data-skin="glas"][data-theme="dark"]{--g-pane:linear-gradient(165deg,rgba(58,58,72,.74),rgba(28,28,36,.7) 42%,rgba(34,34,44,.72));--g-window:rgba(32,32,39,.94);--g-card:linear-gradient(180deg,rgba(54,54,66,.7),rgba(38,38,48,.66));--g-control:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.1));--g-control-hover:rgba(255,255,255,.22);--g-edge:rgba(255,255,255,.17);--g-rim:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05);--g-fill-1:rgba(120,120,128,.42);--g-fill-2:rgba(120,120,128,.36);--g-fill-3:rgba(118,118,128,.28);--g-fill-4:rgba(118,118,128,.2);--g-well:rgba(255,255,255,.1);--g-separator:rgba(255,255,255,.16);--g-separator-strong:rgba(255,255,255,.32);--g-thumb:rgba(255,255,255,.22);--g-thumb-shadow:0 1px 1px rgba(0,0,0,.2),0 3px 8px rgba(0,0,0,.3);--g-green:#30d158;--g-green-fill:#30d158;--g-red:#ff6961;--g-orange:#ffb340;--g-tint:#0a84ff;--g-scrim:rgba(0,0,0,.5);--g-sheet:radial-gradient(60% 50% at 0% 0%,rgba(40,96,255,.2),transparent 70%),radial-gradient(50% 45% at 100% 0%,rgba(214,44,150,.12),transparent 70%),radial-gradient(60% 50% at 100% 100%,rgba(116,66,255,.14),transparent 70%),linear-gradient(180deg,#18181e,#111116);--g-bar:rgba(24,24,30,.86)}
+html[data-design="ny"][data-skin="glas"][data-theme="dark"]{--d-shadow-sm:0 1px 2px rgba(0,0,0,.4);--d-shadow:0 1px 2px rgba(0,0,0,.35),0 14px 36px -14px rgba(0,0,0,.7);--d-shadow-lg:0 2px 10px rgba(0,0,0,.45),0 40px 100px -24px rgba(0,0,0,.9);--d-ring:0 0 0 4px rgba(10,132,255,.36);--d-focus:0 0 0 4px rgba(10,132,255,.6)}
+/* Lines. The look's line colours in designs.css are solid greys: the generated colour layer needs them, and the tests read
+   them. On glass a line is a hairline of ink, so the same two names are see-through here. Nearly every use is a border. */
+html[data-design="ny"][data-skin="glas"]{--z-line:var(--g-separator);--z-line-strong:var(--g-separator-strong)}
+/* The few things that are filled with a line colour (a switch that is off, a dot that waits) keep a fill that can be seen. */
+html[data-design="ny"][data-skin="glas"] :is(.answers-auto-switch:not([aria-checked="true"]),.book-source-switch:not([aria-checked="true"]) .book-source-track,.answer-auto-dot:not(.on),.work-row.queued .work-dot,.schedule-event.module-queued>.module-thinking .work-dot,.ibog-hero:not(.connected):not(.login):not(.checking) .ibog-mark i){background:var(--g-fill-1)}
+html[data-design="ny"][data-skin="glas"] :is(.answers-auto-switch[aria-checked="true"],.book-source-switch[aria-checked="true"] .book-source-track){background:var(--g-green-fill)}
+
+/* 2. The wallpaper: soft light in four corners, on its own fixed layer so the page scrolls over it without repainting. */
+html[data-design="ny"][data-skin="glas"]{background:var(--z-bg)}
+html[data-design="ny"][data-skin="glas"] body{background:transparent;font-size:var(--z-size);letter-spacing:-.003em}
+html[data-design="ny"][data-skin="glas"] body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(62vw 56vh at 0% 0%,rgba(104,172,255,.56),transparent 64%),radial-gradient(48vw 46vh at 100% 0%,rgba(255,160,210,.4),transparent 62%),radial-gradient(58vw 58vh at 100% 100%,rgba(160,140,255,.42),transparent 64%),radial-gradient(50vw 52vh at 0% 100%,rgba(100,224,204,.38),transparent 62%),linear-gradient(180deg,#f5f6fc,#eff1f8)}
+html[data-design="ny"][data-skin="glas"][data-theme="dark"] body::before{background:radial-gradient(62vw 56vh at 0% 0%,rgba(40,96,255,.5),transparent 64%),radial-gradient(48vw 46vh at 100% 0%,rgba(214,44,150,.34),transparent 62%),radial-gradient(58vw 58vh at 100% 100%,rgba(116,66,255,.38),transparent 64%),radial-gradient(50vw 52vh at 0% 100%,rgba(0,170,170,.3),transparent 62%),linear-gradient(180deg,#0d0d14,#08080c)}
+/* The view in the notch (?notch=1) is a see-through page on the notch's own dark card: no wallpaper there. */
+html[data-design="ny"][data-skin="glas"].notch-embed body::before{display:none}
+html[data-design="ny"][data-skin="glas"] :is(.shell,.main,.page){background:transparent;background-image:none}
+html[data-design="ny"][data-skin="glas"] ::selection{background:rgba(0,122,255,.26)}
+html[data-design="ny"][data-skin="glas"] *{scrollbar-color:var(--g-fill-1) transparent}
+html[data-design="ny"][data-skin="glas"] ::-webkit-scrollbar{width:11px;height:11px}
+html[data-design="ny"][data-skin="glas"] ::-webkit-scrollbar-thumb{background:var(--g-fill-1);background-clip:content-box;border:3px solid transparent;border-radius:999px}
+html[data-design="ny"][data-skin="glas"] ::-webkit-scrollbar-thumb:hover{background:var(--z-muted);background-clip:content-box}
+
+/* 3. The frame: the menu is a pane of glass floating beside the page, with corners that follow the window's. */
+html[data-design="ny"][data-skin="glas"] .shell{padding:10px;gap:6px;grid-template-columns:240px minmax(0,1fr)}
+/* A narrow window (the app's window goes down to 760 px) gives the page more of the width: the menu narrows, as it does
+   in the other designs, instead of staying 240 px (13.12.2026). */
+@media(max-width:1100px){html[data-design="ny"][data-skin="glas"] .shell{grid-template-columns:200px minmax(0,1fr)}}
+@media(max-width:900px){html[data-design="ny"][data-skin="glas"] .shell{grid-template-columns:176px minmax(0,1fr)}}
+html[data-design="ny"][data-skin="glas"] .sidebar{top:10px;height:calc(100dvh - 20px);padding:16px 10px 10px;border:1px solid var(--g-edge);border-radius:24px;background:var(--g-pane);box-shadow:var(--g-rim),var(--d-shadow);color:var(--z-nav-ink)}
+html[data-design="ny"][data-skin="glas"] .brand{padding:4px 10px 22px;gap:11px;font-family:var(--z-head);font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--z-nav-strong)}
+html[data-design="ny"][data-skin="glas"] .brand .logo{width:34px;height:34px;border-radius:23%;filter:none;box-shadow:0 1px 2px rgba(0,0,0,.12),0 6px 14px -6px rgba(18,24,54,.35)}
+html[data-design="ny"][data-skin="glas"] .navtitle{padding:0 12px;margin:6px 0 6px;font-size:11.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--z-nav-muted)}
+html[data-design="ny"][data-skin="glas"] .nav{gap:2px}
+html[data-design="ny"][data-skin="glas"] .nav button{height:38px;min-height:0;padding:0 11px;gap:11px;border:1px solid transparent;border-radius:12px;font-size:13.5px;font-weight:500;color:var(--z-nav-ink);transition:background .18s var(--g-ease),color .18s var(--g-ease),box-shadow .18s var(--g-ease),transform .18s var(--g-press)}
+html[data-design="ny"][data-skin="glas"] .nav button svg{width:18px;height:18px;color:var(--z-accent);stroke-width:1.8}
+html[data-design="ny"][data-skin="glas"] .nav button:hover{background:var(--g-fill-4);color:var(--z-nav-strong)}
+html[data-design="ny"][data-skin="glas"] .nav button:hover svg{color:var(--z-accent)}
+html[data-design="ny"][data-skin="glas"] .nav button:active{transform:scale(.975)}
+html[data-design="ny"][data-skin="glas"] .nav button.active,html[data-design="ny"][data-skin="glas"] .nav button.active:hover{background:var(--g-control-hover);border-color:var(--g-edge);color:var(--z-nav-strong);font-weight:600;box-shadow:var(--g-rim),0 1px 2px rgba(18,24,54,.08),0 8px 18px -10px rgba(18,24,54,.3)}
+html[data-design="ny"][data-skin="glas"][data-theme="dark"] .nav button.active,html[data-design="ny"][data-skin="glas"][data-theme="dark"] .nav button.active:hover{background:rgba(255,255,255,.14);box-shadow:var(--g-rim),0 8px 18px -10px rgba(0,0,0,.6)}
+html[data-design="ny"][data-skin="glas"] .nav button.active svg,html[data-design="ny"][data-skin="glas"] .nav button.active:hover svg{color:var(--z-accent)}
+html[data-design="ny"][data-skin="glas"] .nav .count{min-width:20px;padding:1px 7px;border-radius:999px;background:var(--g-fill-2);color:var(--z-nav-ink);font-size:11px;font-weight:600;text-align:center}
+html[data-design="ny"][data-skin="glas"] .sidebottom{border-top:0;padding-top:8px}
+html[data-design="ny"][data-skin="glas"] .localnote{color:var(--z-nav-muted)}
+html[data-design="ny"][data-skin="glas"] .profilebutton{padding:8px 9px;border:1px solid transparent;border-radius:16px;background:var(--g-fill-4);transition:background .18s var(--g-ease),transform .18s var(--g-press)}
+html[data-design="ny"][data-skin="glas"] .profilebutton:hover{background:var(--g-fill-2)}
+html[data-design="ny"][data-skin="glas"] .profilebutton:active{transform:scale(.98)}
+html[data-design="ny"][data-skin="glas"] .avatar{border-radius:50%;background:linear-gradient(180deg,#a8adb9,#7b808d);border:0;color:#fff;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+html[data-design="ny"][data-skin="glas"] .sidebar .work-pill{border-radius:12px;background:var(--g-fill-4)!important;border-color:transparent!important;color:var(--z-nav-strong)!important}
+html[data-design="ny"][data-skin="glas"] .sidebar .work-pill:hover{background:var(--g-fill-2)!important}
+html[data-design="ny"][data-skin="glas"] .sidebar .work-dot{background:var(--g-tint)}
+
+/* 4. The page: a large title, no rule under it. */
+html[data-design="ny"][data-skin="glas"] .page{max-width:1280px;padding:18px 30px 44px}
+html[data-design="ny"][data-skin="glas"] .overview-page .page{max-width:none;padding:0 4px 0 0}
+html[data-design="ny"][data-skin="glas"] .pagehead{margin-bottom:22px;padding-bottom:0;border-bottom:0;align-items:center}
+html[data-design="ny"][data-skin="glas"] .pagehead h1{font-family:var(--z-head);font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.025em;color:var(--z-ink)}
+html[data-design="ny"][data-skin="glas"] .pagehead p{margin-top:6px;font-size:14px;color:var(--z-muted)}
+html[data-design="ny"][data-skin="glas"] :is(h1,h2,h3,.schedule-header h2,.dialoghead h2){font-family:var(--z-head);letter-spacing:-.015em}
+html[data-design="ny"][data-skin="glas"] a{color:var(--z-accent)}
+
+/* 5. Cards: frosted panes with a bright rim, carried by a soft shadow instead of a line. */
+html[data-design="ny"][data-skin="glas"] :is(.panel,.profileform,.instruction-workspace,.instruction-subjects,.answer-style-section,.test-loaded,.library-intro,.favorite-book,.book,.stat,.absence-metric,.account-card,.profile-app-card,.profile-card,.integrated-section,.integrated-form,.service-form,.answer-item,.answer-control,.local-chapter,.conn-group,.grades-summary,.schedule-shell,.assignment-section,.assignment-list,.module-panel,.module-task-section,.auto-summary,.setup-head,.setup-step){background:var(--g-card)!important;border:1px solid var(--g-edge)!important;border-radius:var(--d-radius)!important;box-shadow:var(--g-rim),var(--d-shadow)!important}
+html[data-design="ny"][data-skin="glas"] :is(.panel,.account-card,.integrated-section,.service-form,.answer-control,.conn-group,.answer-item,.profile-app-card,.profile-card,.assignment-section,.module-panel,.module-task-section) :is(.panel,.account-card,.integrated-section,.integrated-form,.service-form,.answer-control,.answer-item,.stat,.book,.local-chapter){background:var(--g-fill-4)!important;border-color:transparent!important;border-radius:var(--d-radius-sm)!important;box-shadow:none!important}
+html[data-design="ny"][data-skin="glas"] .panelhead{padding:16px 20px;background:transparent!important;border-bottom:1px solid var(--g-separator)!important}
+html[data-design="ny"][data-skin="glas"] .panelhead h2{font-size:17px;font-weight:650;letter-spacing:-.015em}
+html[data-design="ny"][data-skin="glas"] .row{border-color:var(--g-separator)}
+html[data-design="ny"][data-skin="glas"] .row:hover{background:var(--g-fill-4)}
+html[data-design="ny"][data-skin="glas"] :is(.tag,.badge){background:var(--g-fill-2);color:var(--z-ink-2);border:0;border-radius:999px}
+html[data-design="ny"][data-skin="glas"] .notice{border:0;border-radius:var(--d-radius-sm);background:rgba(255,204,0,.2);color:#6b4a00}
+html[data-design="ny"][data-skin="glas"][data-theme="dark"] .notice{background:rgba(255,214,10,.16);color:#ffd60a}
+html[data-design="ny"][data-skin="glas"] .empty{border-radius:var(--d-radius)}
+html[data-design="ny"][data-skin="glas"] .empty .emptyicon{border-radius:23%;background:var(--g-fill-3);color:var(--z-muted)}
+/* No inset: the heading starts at the edge of the cards under it and of the page title (it sat 6px in). */
+html[data-design="ny"][data-skin="glas"] .conn-section{margin:26px 0 10px;padding:0;font-family:var(--z-head);font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--z-ink)}
+
+/* 6. Buttons: capsules of glass. The main button is the tint itself. */
+html[data-design="ny"][data-skin="glas"] .btn{min-height:var(--d-control);padding:7px 16px;border:1px solid var(--g-edge);border-radius:999px;background:var(--g-control);color:var(--z-ink);font-size:13px;font-weight:550;box-shadow:var(--g-rim),0 1px 2px rgba(18,24,54,.07),0 6px 14px -8px rgba(18,24,54,.22);transition:background .18s var(--g-ease),color .18s var(--g-ease),box-shadow .18s var(--g-ease),transform .18s var(--g-press)}
+html[data-design="ny"][data-skin="glas"] .btn:hover:not(:disabled){background:var(--g-control-hover);border-color:var(--g-edge);color:var(--z-ink)}
+html[data-design="ny"][data-skin="glas"] .btn:active:not(:disabled){transform:scale(.965)}
+html[data-design="ny"][data-skin="glas"] :is(.btn.primary,.instruction-save){border-color:transparent;background:var(--z-fill);color:var(--z-on-accent);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 2px rgba(0,50,120,.28),0 10px 22px -10px rgba(0,113,227,.75)}
+html[data-design="ny"][data-skin="glas"] :is(.btn.primary,.instruction-save):hover:not(:disabled){border-color:transparent;background:var(--z-fill-hover);color:var(--z-on-accent)}
+html[data-design="ny"][data-skin="glas"] .btn.text{min-height:0;padding:4px 6px;border:0;border-radius:8px;background:none;box-shadow:none;color:var(--z-accent)}
+html[data-design="ny"][data-skin="glas"] .btn.text:hover:not(:disabled){background:var(--g-fill-4);color:var(--z-accent);text-decoration:none}
+html[data-design="ny"][data-skin="glas"] .btn.danger,html[data-design="ny"][data-skin="glas"] .btn.text.danger{color:var(--g-red)}
+html[data-design="ny"][data-skin="glas"] .iconbtn{border-radius:50%;transition:background .18s var(--g-ease),transform .18s var(--g-press)}
+html[data-design="ny"][data-skin="glas"] .iconbtn:hover{background:var(--g-fill-3)}
+html[data-design="ny"][data-skin="glas"] .iconbtn:active{transform:scale(.92)}
+html[data-design="ny"][data-skin="glas"] :is(button,.btn):disabled{background:var(--g-fill-4)!important;border-color:transparent!important;color:var(--z-muted)!important;box-shadow:none!important;opacity:.7!important}
+
+/* 7. Fields: filled wells that light up in the tint. */
+html[data-design="ny"][data-skin="glas"] :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea){border:1px solid var(--g-separator-strong);border-radius:11px;background-color:var(--g-well);color:var(--z-ink);box-shadow:none;transition:background-color .18s var(--g-ease),border-color .18s var(--g-ease),box-shadow .18s var(--g-ease)}
+html[data-design="ny"][data-skin="glas"] :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea):hover{border-color:color-mix(in srgb,var(--z-ink) 38%,transparent)}
+html[data-design="ny"][data-skin="glas"] :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea):focus{border-color:var(--g-tint);background-color:var(--z-surface);box-shadow:var(--d-ring)}
+/* "#content input[type=text], #content select" (app.css) outweighs the wells above: inside the page those fields, and the
+   material form's file field, kept the old pale border and white fill beside date, phone and link fields that have the well
+   (Fravær, Materialer, Min profil). Træning keeps its own fields. */
+html[data-design="ny"][data-skin="glas"] body:not([data-page="training"]) #content :is(input[type=text],input[type=number],select,.own-material-form input[type=file]){border-color:var(--g-separator-strong);background-color:var(--g-well)}
+html[data-design="ny"][data-skin="glas"] body:not([data-page="training"]) #content :is(input[type=text],input[type=number],select,.own-material-form input[type=file]):hover{border-color:color-mix(in srgb,var(--z-ink) 38%,transparent)}
+html[data-design="ny"][data-skin="glas"] body:not([data-page="training"]) #content :is(input[type=text],input[type=number],select,.own-material-form input[type=file]):focus{border-color:var(--g-tint);background-color:var(--z-surface)}
+html[data-design="ny"][data-skin="glas"] select:not([multiple]):not([size]){border-radius:999px;padding-right:32px;font-weight:550;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23636366' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 9.5 4-4 4 4M8 14.5l4 4 4-4'/%3E%3C/svg%3E")!important;background-size:15px!important;background-position:right 10px center!important}
+html[data-design="ny"][data-skin="glas"][data-theme="dark"] select:not([multiple]):not([size]){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a1a1a6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 9.5 4-4 4 4M8 14.5l4 4 4-4'/%3E%3C/svg%3E")!important}
+html[data-design="ny"][data-skin="glas"] input[type=checkbox]:not([role=switch]):not(.switch-input){width:19px;height:19px;flex-basis:19px;border:1.5px solid var(--g-separator-strong);border-radius:6px;background:var(--z-surface);transition:background .15s var(--g-ease),border-color .15s var(--g-ease),transform .15s var(--g-press)}
+html[data-design="ny"][data-skin="glas"] input[type=checkbox]:not([role=switch]):not(.switch-input):active{transform:scale(.9)}
+html[data-design="ny"][data-skin="glas"] input[type=checkbox]:not([role=switch]):not(.switch-input):checked{background-color:var(--z-fill);border-color:var(--z-fill)}
+html[data-design="ny"][data-skin="glas"] input[type=checkbox],html[data-design="ny"][data-skin="glas"] input[type=radio]{accent-color:var(--z-fill)}
+html[data-design="ny"][data-skin="glas"] :is([class*="search"]:is(label,form,div),.schedule-task-search) input:not([type=checkbox]){border:0!important;background:transparent!important;box-shadow:none!important}
+html[data-design="ny"][data-skin="glas"] :is(.search,.assignment-search,.schedule-task-search,.message-server-search,.training-search){border:1px solid var(--g-separator)!important;border-radius:999px!important;background:var(--g-fill-4)!important;box-shadow:none;transition:border-color .18s var(--g-ease),box-shadow .18s var(--g-ease),background .18s var(--g-ease)}
+html[data-design="ny"][data-skin="glas"] :is(.search,.assignment-search,.schedule-task-search,.message-server-search,.training-search):focus-within{border-color:var(--g-tint)!important;background:var(--z-surface)!important;box-shadow:var(--d-ring)}
+html[data-design="ny"][data-skin="glas"] :focus-visible:not(:is(input:not([type=checkbox]):not([type=radio]),select,textarea)){outline:none}
+html[data-design="ny"][data-skin="glas"].keyboard-nav :focus-visible:not(:is(input:not([type=checkbox]):not([type=radio]),select,textarea)){box-shadow:var(--d-focus)!important}
+
+/* 8. Segmented controls: a sunken capsule with a thumb of glass. */
+html[data-design="ny"][data-skin="glas"] :is(.settings-tabs,.integrated-tabs,.assignment-tabs,.schedule-switch,.absence-tabs){padding:3px;gap:2px;border:0!important;border-radius:999px!important;background:var(--g-fill-3)!important;box-shadow:none!important}
+html[data-design="ny"][data-skin="glas"] :is(.settings-tabs button[data-page],.integrated-tabs button,.assignment-tabs button,.schedule-switch button,.absence-tabs button){border:0!important;border-radius:999px!important;background:transparent!important;color:var(--z-ink-2)!important;font-weight:550;box-shadow:none!important;transition:color .18s var(--g-ease),background .18s var(--g-ease),transform .18s var(--g-press)}
+html[data-design="ny"][data-skin="glas"] :is(.settings-tabs button[data-page],.integrated-tabs button,.assignment-tabs button,.schedule-switch button,.absence-tabs button):active{transform:scale(.96)}
+html[data-design="ny"][data-skin="glas"] :is(.integrated-tabs button.active,.assignment-tabs button.selected,.schedule-switch button:is(.selected,.active,[aria-pressed=true]),.absence-tabs button.selected),html[data-design="ny"][data-skin="glas"] .settings-tabs-indicator{border-radius:999px!important;background:var(--g-thumb)!important;color:var(--z-ink)!important;box-shadow:var(--g-thumb-shadow)!important}
+html[data-design="ny"][data-skin="glas"] .settings-tabs button[data-page].active{color:var(--z-ink)!important}
+html[data-design="ny"][data-skin="glas"] .assignment-tabs button span{background:var(--g-fill-2);color:var(--z-ink-2)}
+html[data-design="ny"][data-skin="glas"] .assignment-tabs button.selected span{background:var(--z-fill);color:var(--z-on-accent)}
+
+/* 9. Lists and tables: hairlines, no boxes. */
+html[data-design="ny"][data-skin="glas"] table th{background:transparent;color:var(--z-muted);font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;border-color:var(--g-separator)}
+html[data-design="ny"][data-skin="glas"] table td{border-color:var(--g-separator)}
+html[data-design="ny"][data-skin="glas"] tbody tr:hover{background:var(--g-fill-4)}
+html[data-design="ny"][data-skin="glas"] .assignment-column-head{background:transparent!important;border-bottom:1px solid var(--g-separator)!important}
+html[data-design="ny"][data-skin="glas"] .assignment-row{background:transparent!important;border-color:var(--g-separator)!important}
+html[data-design="ny"][data-skin="glas"] .assignment-row:hover{background:var(--g-fill-4)!important}
+
+/* 10. Windows, menus and the toast. A large window is a sheet with its own light (no blur: it covers most of the page
+   and would be blurred again in every frame it moves); a small one is glass with the page behind it. A bar that
+   content scrolls under (--g-bar with blur) is small enough to be real glass. */
+html[data-design="ny"][data-skin="glas"] dialog{border:1px solid var(--g-edge);border-radius:28px;background:var(--g-sheet);color:var(--z-ink);box-shadow:var(--g-rim),var(--d-shadow-lg);-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-design="ny"][data-skin="glas"] :is(#detail:not(.module-detail-dialog),.command-palette){background:var(--g-window);-webkit-backdrop-filter:var(--g-blur-strong);backdrop-filter:var(--g-blur-strong)}
+html[data-design="ny"][data-skin="glas"] dialog::backdrop{background:var(--g-scrim)}
+html[data-design="ny"][data-skin="glas"] dialog[open]{animation:g-window-in .34s var(--g-ease)}
+html[data-design="ny"][data-skin="glas"] #detail{border-radius:28px!important}
+html[data-design="ny"][data-skin="glas"] .dialoghead{padding:16px 22px;background:var(--g-bar);border-bottom:1px solid var(--g-separator);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
+html[data-design="ny"][data-skin="glas"] #detail:not(.module-detail-dialog) .dialoghead{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-design="ny"][data-skin="glas"] .dialogbody{background:transparent}
+html[data-design="ny"][data-skin="glas"] #closeDetail{background:var(--g-fill-3);color:var(--z-ink-2)}
+html[data-design="ny"][data-skin="glas"] #closeDetail:hover{background:var(--g-fill-1)}
+html[data-design="ny"][data-skin="glas"] .dialoghead h2{font-size:19px;font-weight:700;letter-spacing:-.02em}
+html[data-design="ny"][data-skin="glas"] .toast{padding:11px 20px;border:1px solid var(--g-edge);border-radius:999px;background:var(--g-window);color:var(--z-ink);font-weight:550;box-shadow:var(--g-rim),var(--d-shadow-lg);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
+html[data-design="ny"][data-skin="glas"] .statusbar{color:var(--z-muted)}
+@keyframes g-window-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html[data-design="ny"][data-skin="glas"] dialog[open]{animation:none}}
+
+/* 11. The timetable: a pane of glass with lessons as tinted cards. */
+html[data-design="ny"][data-skin="glas"]{--sch-row:transparent;--sch-gap:var(--g-fill-4);--sch-line:var(--g-separator);--sch-edge:var(--z-card-edge)}
+html[data-design="ny"][data-skin="glas"] .schedule-shell{overflow:hidden}
+html[data-design="ny"][data-skin="glas"] .schedule-shell :is(.schedule-header,.schedule-date-strip,.schedule-footer){background:transparent!important}
+html[data-design="ny"][data-skin="glas"] .schedule-header h2{font-size:28px;font-weight:700;letter-spacing:-.025em}
+html[data-design="ny"][data-skin="glas"] .schedule-date{color:var(--z-muted);font-size:13px}
+html[data-design="ny"][data-skin="glas"] .schedule-shell :is(.btn,.iconbtn,select){background:var(--g-control);border-color:var(--g-edge);color:var(--z-ink)}
+html[data-design="ny"][data-skin="glas"] .schedule-shell .iconbtn{border:1px solid var(--g-edge);border-radius:50%;box-shadow:var(--g-rim),0 1px 2px rgba(18,24,54,.07)}
+html[data-design="ny"][data-skin="glas"] .schedule-shell .iconbtn:hover{background:var(--g-control-hover)}
+html[data-design="ny"][data-skin="glas"] .schedule-round-button{border:1px solid var(--g-edge)!important;border-radius:50%;background:var(--g-control)!important;color:var(--z-ink)!important;box-shadow:var(--g-rim),0 1px 2px rgba(18,24,54,.07),0 6px 14px -8px rgba(18,24,54,.22)!important;transition:background .18s var(--g-ease),transform .18s var(--g-press)}
+html[data-design="ny"][data-skin="glas"] .schedule-round-button:hover{background:var(--g-control-hover)!important}
+html[data-design="ny"][data-skin="glas"] .schedule-round-button:active{transform:scale(.92)}
+html[data-design="ny"][data-skin="glas"][data-skin] .schedule-shell .schedule-switch{background:var(--g-fill-3);border-color:transparent}
+html[data-design="ny"][data-skin="glas"][data-skin] .schedule-date-strip button{border:1px solid transparent;border-radius:14px;transition:background .18s var(--g-ease),transform .18s var(--g-press)}
+html[data-design="ny"][data-skin="glas"][data-skin] .schedule-date-strip button:active{transform:scale(.96)}
+/* The days (4.12.2026): every day is a quiet tile. The chosen day is a stronger grey tile, never the accent; today is
+   told by the colour of its weekday and number alone, with no ring and no fill, chosen or not. Saturday and Sunday are dimmer, except when one of them is today (5.12.2026): today is always blue. */
+html[data-design="ny"][data-skin="glas"][data-skin] .schedule-shell .schedule-date-strip button:not(.selected){background:var(--g-fill-4);border-color:transparent;box-shadow:none;color:var(--z-ink)}
+html[data-design="ny"][data-skin="glas"][data-skin] .schedule-shell .schedule-date-strip button:not(.selected):hover{background:var(--g-fill-2)}
+html[data-design="ny"][data-skin="glas"][data-skin] .schedule-shell .schedule-date-strip button:not(.selected) span{color:var(--z-muted)}
+html[data-design="ny"][data-skin="glas"][data-skin] .schedule-shell .schedule-date-strip button:not(.selected) strong{color:var(--z-ink)}
+html[data-design="ny"][data-skin="glas"][data-skin] .schedule-shell .schedule-date-strip:not(.weekly-day-pill) button:nth-last-child(-n+2):not(.selected):not(.today) :is(span,strong){color:color-mix(in srgb,var(--z-ink) 50%,transparent)}
+html[data-design="ny"][data-skin="glas"][data-skin] .schedule-shell .schedule-date-strip button.selected{background:color-mix(in srgb,var(--z-ink) 24%,transparent);border-color:transparent;color:var(--z-ink);box-shadow:none}
+html[data-design="ny"][data-skin="glas"][data-skin] .schedule-shell .schedule-date-strip button.selected :is(span,strong){color:var(--z-ink)}
+html[data-design="ny"][data-skin="glas"][data-skin] .schedule-shell .schedule-date-strip button.today{color:var(--z-accent)}
+html[data-design="ny"][data-skin="glas"][data-skin] .schedule-shell .schedule-date-strip:is(.weekly-day-pill,:not(.weekly-day-pill)) button.today :is(span,strong){color:var(--z-accent)}
+html[data-design="ny"][data-skin="glas"][data-skin] .schedule-shell.weekly-shell .weekly-day.today{background:var(--z-fill);color:var(--z-on-accent)}
+html[data-design="ny"][data-skin="glas"] .weekly-day{background:transparent;border-color:var(--g-separator)}
+html[data-design="ny"][data-skin="glas"] .schedule-shell .schedule-event:is(.daily-event,.weekly-event){border-color:transparent;border-radius:12px;box-shadow:none;transition:background .18s var(--g-ease),transform .18s var(--g-press),box-shadow .18s var(--g-ease)}
+html[data-design="ny"][data-skin="glas"] .schedule-shell .schedule-event:is(.daily-event,.weekly-event):hover{transform:translateY(-1px);box-shadow:0 10px 22px -12px rgba(0,60,140,.45)}
+html[data-design="ny"][data-skin="glas"] .schedule-shell .schedule-event:is(.daily-event,.weekly-event):active{transform:scale(.99)}
+html[data-design="ny"][data-skin="glas"] .homework-module{border-color:transparent;border-left-color:var(--sch-edge);border-radius:12px}
+html[data-design="ny"][data-skin="glas"] .homework-today{background:var(--z-fill);color:var(--z-on-accent)}
+html[data-design="ny"][data-skin="glas"] .overview-page .main{height:calc(100dvh - 20px)}
+
+/* 12. Shapes: the looks' common corner rule gives every control one small radius; here a control is a capsule. */
+html[data-design="ny"][data-skin="glas"][data-skin] :is(.btn,.picker-button,.schedule-switch,.schedule-switch button,.integrated-tabs,.integrated-tabs button,.assignment-tabs,.assignment-tabs button){border-radius:999px}
+html[data-design="ny"][data-skin="glas"][data-skin] .btn.text{border-radius:8px}
+html[data-design="ny"][data-skin="glas"][data-skin] .iconbtn{border-radius:50%}
+html[data-design="ny"][data-skin="glas"][data-skin] :is(input:not([type=checkbox],[type=radio]),textarea){border-radius:11px}
+html[data-design="ny"][data-skin="glas"][data-skin] select:not([multiple]):not([size]){border-radius:999px}
+html[data-design="ny"][data-skin="glas"][data-skin] :is(.schedule-event,.module-resource,.module-task-card,.module-task-column,.mail-row,.instruction-subject){border-radius:13px}
+html[data-design="ny"][data-skin="glas"][data-skin] .schedule-date-strip button{border-radius:14px}
+
+/* 13. Forbindelser: rows as in System Settings, each with its coloured tile. */
+html[data-design="ny"][data-skin="glas"] .conn-row{padding:14px 18px}
+html[data-design="ny"][data-skin="glas"] .conn-group .conn-row+.conn-row,html[data-design="ny"][data-skin="glas"] .conn-group>div+div>.conn-row,html[data-design="ny"][data-skin="glas"] .conn-group>.conn-row+*,html[data-design="ny"][data-skin="glas"] #aiStatus .conn-note,html[data-design="ny"][data-skin="glas"] #ibogStatus .ibog-books{border-color:var(--g-separator)}
+html[data-design="ny"][data-skin="glas"] .conn-icon{border-radius:26%;background:linear-gradient(180deg,#b9b9c0,#8e8e93);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 5px 10px -5px rgba(18,24,54,.4)}
+html[data-design="ny"][data-skin="glas"] #autoStatus .conn-icon{background:linear-gradient(180deg,#3d9bff,#0071e3)}
+html[data-design="ny"][data-skin="glas"] #autoStatus .conn-row+.conn-row .conn-icon{background:linear-gradient(180deg,#5fd97b,#28a745)}
+html[data-design="ny"][data-skin="glas"] #aiStatus .conn-icon{background:linear-gradient(180deg,#c68bf7,#8f46d8)}
+html[data-design="ny"][data-skin="glas"] #ibogStatus .conn-icon{background:linear-gradient(180deg,#ffb84d,#f08a00)}
+html[data-design="ny"][data-skin="glas"] .conn-text strong{color:var(--z-ink);font-weight:600}
+html[data-design="ny"][data-skin="glas"] .conn-text small,html[data-design="ny"][data-skin="glas"] .conn-note{color:var(--z-muted)}
+html[data-design="ny"][data-skin="glas"] .conn-pill{background:var(--g-fill-2);color:var(--z-ink-2)}
+html[data-design="ny"][data-skin="glas"] .conn-pill.ok{background:rgba(52,199,89,.2);color:#1a6b30}
+html[data-design="ny"][data-skin="glas"] .conn-pill.warn{background:rgba(255,159,10,.22);color:#7a4a00}
+html[data-design="ny"][data-skin="glas"] .conn-pill.busy{background:rgba(0,122,255,.16);color:var(--z-accent-ink)}
+html[data-design="ny"][data-skin="glas"][data-theme="dark"] .conn-pill.ok{background:rgba(48,209,88,.2);color:#6fe08a}
+html[data-design="ny"][data-skin="glas"][data-theme="dark"] .conn-pill.warn{background:rgba(255,159,10,.22);color:#ffc266}
+html[data-design="ny"][data-skin="glas"][data-theme="dark"] .conn-pill.busy{background:rgba(10,132,255,.24);color:#8cc4ff}
+html[data-design="ny"][data-skin="glas"] .conn-switch{width:46px;height:28px}
+html[data-design="ny"][data-skin="glas"] .conn-switch span{background:var(--g-fill-1);transition:background .25s var(--g-ease)}
+html[data-design="ny"][data-skin="glas"] .conn-switch span::after{top:2px;left:2px;width:24px;height:24px;box-shadow:0 2px 5px rgba(0,0,0,.22),0 0 0 .5px rgba(0,0,0,.06);transition:transform .25s var(--g-ease),width .2s var(--g-ease)}
+html[data-design="ny"][data-skin="glas"] .conn-switch input:checked+span{background:var(--g-green-fill)}
+html[data-design="ny"][data-skin="glas"] .conn-switch input:checked+span::after{transform:translateX(18px)}
+html[data-design="ny"][data-skin="glas"] .conn-switch:active span::after{width:29px}
+html[data-design="ny"][data-skin="glas"] .conn-switch:active input:checked+span::after{transform:translateX(13px)}
+html[data-design="ny"][data-skin="glas"] .conn-switch input:focus-visible+span{outline:0;box-shadow:var(--d-focus)}
+
+/* 14. Menus: small panes of glass; the row under the pointer takes the tint, as in a Mac menu. */
+html[data-design="ny"][data-skin="glas"] .conn-menu{padding:5px;border:1px solid var(--g-edge);border-radius:14px;background:var(--g-window);box-shadow:var(--g-rim),var(--d-shadow-lg);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
+html[data-design="ny"][data-skin="glas"] .conn-menu button{border-radius:9px;color:var(--z-ink)}
+html[data-design="ny"][data-skin="glas"] .conn-menu button:hover:not(:disabled){background:var(--z-fill);color:var(--z-on-accent)}
+
+/* 15. Udseende: the choice of look. */
+
+/* Skema og Lektier. Every lesson has the same colour, the look's own blue, as an event in Calendar wears its
+   calendar's: a tinted card, the text in a deep shade of the same hue, and the hue itself as the edge. One colour for
+   all subjects keeps the timetable calm; red and yellow still mean a cancelled lesson and an exam. */
+html[data-design="ny"][data-skin="glas"] :is(.schedule-event,.homework-module){--hue:var(--g-tint)}
+html[data-design="ny"][data-skin="glas"] :is(.schedule-event,.homework-module){--schedule-card:color-mix(in srgb,var(--hue) 13%,var(--z-surface));--schedule-card-hover:color-mix(in srgb,var(--hue) 21%,var(--z-surface));--schedule-card-border:transparent;--schedule-text:color-mix(in srgb,var(--hue) 46%,var(--z-ink));--sch-edge:var(--hue);--schedule-card-edge:var(--hue)}
+html[data-design="ny"][data-skin="glas"][data-theme="dark"] :is(.schedule-event,.homework-module){--schedule-card:color-mix(in srgb,var(--hue) 24%,var(--z-surface));--schedule-card-hover:color-mix(in srgb,var(--hue) 33%,var(--z-surface));--schedule-text:color-mix(in srgb,var(--hue) 16%,#fff)}
+html[data-design="ny"][data-skin="glas"] .schedule-shell .schedule-event:is(.daily-event,.weekly-event):hover{box-shadow:0 10px 22px -12px color-mix(in srgb,var(--hue) 70%,transparent)}
+html[data-design="ny"][data-skin="glas"] .homework-module{transition:background .18s var(--g-ease),transform .18s var(--g-press),box-shadow .18s var(--g-ease)}
+html[data-design="ny"][data-skin="glas"] .homework-module:hover{transform:translateY(-1px);box-shadow:0 10px 22px -12px color-mix(in srgb,var(--hue) 70%,transparent)}
+html[data-design="ny"][data-skin="glas"] .homework-module:active{transform:scale(.995)}
+
+/* The timetable's frame. */
+html[data-design="ny"][data-skin="glas"] .schedule-header{padding-top:14px}
+html[data-design="ny"][data-skin="glas"] .schedule-unread{top:-4px;left:auto;right:-4px;min-width:20px;height:20px;border:0;background:#ff3b30;color:#fff;font-size:11px;font-weight:650;box-shadow:0 2px 6px rgba(255,59,48,.5)}
+html[data-design="ny"][data-skin="glas"] .weekly-scroll{background:transparent!important;border-radius:0}
+html[data-design="ny"][data-skin="glas"] .schedule-shell :is(.daily-scroll,.weekly-column,.weekly-times){background:transparent!important}
+html[data-design="ny"][data-skin="glas"] .weekly-grid{background:transparent!important}
+html[data-design="ny"][data-skin="glas"] .weekly-corner{background:transparent!important;border-color:var(--g-separator)}
+html[data-design="ny"][data-skin="glas"] .weekly-day .weekly-day-label strong{font-weight:650}
+html[data-design="ny"][data-skin="glas"] .weekly-day-label:hover{background:var(--g-fill-4)}
+html[data-design="ny"][data-skin="glas"][data-skin] .schedule-shell.weekly-shell .weekly-day.today{background:transparent;color:var(--z-ink)}
+html[data-design="ny"][data-skin="glas"][data-skin] .schedule-shell.weekly-shell .weekly-day.today .weekly-day-label,html[data-design="ny"][data-skin="glas"][data-skin] .schedule-shell.weekly-shell .weekly-day.today .weekly-day-label strong{color:var(--z-accent)}
+html[data-design="ny"][data-skin="glas"][data-skin] .schedule-shell.weekly-shell .weekly-day.today .weekly-day-label span{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:#ff3b30;color:#fff;font-weight:650}
+html[data-design="ny"][data-skin="glas"] .weekly-untimed{border-radius:10px!important;background:var(--g-fill-4);border-color:transparent;box-shadow:none}
+html[data-design="ny"][data-skin="glas"] :is(.daily-now,.weekly-now){opacity:1;background:#ff3b30}
+html[data-design="ny"][data-skin="glas"] :is(.daily-now,.weekly-now):before{background:#ff3b30;box-shadow:0 0 0 3px rgba(255,59,48,.25)}
+
+/* Lektier */
+html[data-design="ny"][data-skin="glas"] .homework-day-head h2{font-size:20px;font-weight:700;letter-spacing:-.02em}
+html[data-design="ny"][data-skin="glas"] .homework-only{border-radius:999px!important}
+html[data-design="ny"][data-skin="glas"] .homework-only.selected{background:var(--z-accent-soft)!important;border-color:transparent!important;color:var(--z-accent-ink)!important}
+html[data-design="ny"][data-skin="glas"] .homework-offers summary small{background:var(--g-fill-2);color:var(--z-ink-2)}
+
+/* 16. What the app paints in its primary colour (a chosen subject under Eksamen, a chosen paper in Opgaveretter) takes the tint. */
+html[data-design="ny"][data-skin="glas"]{--d-primary:var(--z-fill);--d-primary-hover:var(--z-fill-hover);--d-on-primary:var(--z-on-accent)}
+
+/* 17. Pages that are one surface of their own (Karakterer, Træning, Eksamen, Dokumenter …) are frosted panes like the cards;
+   what lies in them is see-through, so the pane is seen once and not as a box in a box. */
+html[data-design="ny"][data-skin="glas"] :is(.grades-shell,.training-shell,.exam-library,.docs-folders,.docs-files,.own-material-add,.ai-default-settings,.lectio-login-panel,.absence-toolbar,.changes){background:var(--g-card)!important;border:1px solid var(--g-edge)!important;border-radius:var(--d-radius)!important;box-shadow:var(--g-rim),var(--d-shadow)!important}
+
+/* Tab strips that the app draws as squares or as underlined words are the same sunken capsule as the others. */
+html[data-design="ny"][data-skin="glas"] :is(.message-tabs,.docs-sides,.exam-sections,.mainmenu-tabs){padding:3px;gap:2px;border:0!important;border-radius:999px!important;background:var(--g-fill-3)!important;box-shadow:none!important}
+html[data-design="ny"][data-skin="glas"] :is(.message-tabs button,.docs-sides button,.exam-section,.mainmenu-tabs button){margin:0;border:0!important;border-radius:999px!important;background:transparent!important;color:var(--z-ink-2)!important;font-weight:550;box-shadow:none!important;transition:color .18s var(--g-ease),background .18s var(--g-ease),transform .18s var(--g-press)}
+html[data-design="ny"][data-skin="glas"] :is(.message-tabs button,.docs-sides button,.exam-section,.mainmenu-tabs button):active{transform:scale(.96)}
+html[data-design="ny"][data-skin="glas"] :is(.message-tabs button[aria-selected="true"],.docs-sides button.active,.exam-section[aria-pressed="true"],.mainmenu-tabs button.active){background:var(--g-thumb)!important;color:var(--z-ink)!important;box-shadow:var(--g-thumb-shadow)!important}
+html[data-design="ny"][data-skin="glas"] :is(.mainmenu-tabs,.exam-sections){display:inline-flex;width:fit-content;max-width:100%}
+html[data-design="ny"][data-skin="glas"] .mainmenu-tabs button{padding:7px 14px;font-size:13px}
+/* While the mark glides from one tab to the next, the tab it lands on is empty; the glider carries the thumb. */
+html[data-design="ny"][data-skin="glas"][data-skin] .mark-gliding :is(button.active,button.selected,button.grades-tab-active,button[aria-selected="true"],button[aria-pressed="true"],button[aria-checked="true"],.exam-section[aria-pressed="true"]){background:transparent!important;box-shadow:none!important}
+
+/* Karakterer */
+html[data-design="ny"][data-skin="glas"] .grades-shell{overflow:hidden}
+html[data-design="ny"][data-skin="glas"] :is(.grades-toolbar,.grades-tabs,.grades-panel,.grades-table-wrap){background:transparent!important;border-color:var(--g-separator)!important}
+html[data-design="ny"][data-skin="glas"] .grades-tabs{gap:4px;padding:10px 20px}
+html[data-design="ny"][data-skin="glas"] .grades-tab{padding:7px 13px;border-radius:999px;color:var(--z-ink-2);transition:background .18s var(--g-ease),color .18s var(--g-ease)}
+html[data-design="ny"][data-skin="glas"] .grades-tab:hover{background:var(--g-fill-4);color:var(--z-ink)}
+html[data-design="ny"][data-skin="glas"] .grades-tab-active,html[data-design="ny"][data-skin="glas"] .grades-tab-active:hover{background:var(--z-accent-soft);color:var(--z-accent-ink)}
+html[data-design="ny"][data-skin="glas"] .grades-tab-active:after{display:none}
+html[data-design="ny"][data-skin="glas"] .grades-tab span{border-radius:999px;background:var(--g-fill-2);color:var(--z-ink-2)}
+html[data-design="ny"][data-skin="glas"] .grades-tab-active span{background:var(--z-fill);color:var(--z-on-accent)}
+html[data-design="ny"][data-skin="glas"] .grades-empty-icon{border-radius:23%;background:var(--g-fill-3);color:var(--z-muted)}
+
+/* Eksamen: the subjects are capsules of glass and the chosen one is the tint; a set is a tile of glass. */
+html[data-design="ny"][data-skin="glas"] .exam-subject{border:1px solid var(--g-edge);background:var(--g-control);color:var(--z-ink);box-shadow:var(--g-rim),0 1px 2px rgba(18,24,54,.07);transition:background .18s var(--g-ease),color .18s var(--g-ease),transform .18s var(--g-press)}
+html[data-design="ny"][data-skin="glas"] .exam-subject:hover{background:var(--g-control-hover)}
+html[data-design="ny"][data-skin="glas"] .exam-subject:active{transform:scale(.96)}
+html[data-design="ny"][data-skin="glas"] .exam-subject[aria-pressed="true"]{border-color:transparent;background:var(--z-fill);color:var(--z-on-accent);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 18px -10px rgba(0,113,227,.75)}
+html[data-design="ny"][data-skin="glas"] :is(.exam-tile,.exam-set,.exam-file){border:1px solid var(--g-edge);background:var(--g-control);box-shadow:var(--g-rim),var(--d-shadow-sm);transition:background .18s var(--g-ease),transform .18s var(--g-press),box-shadow .18s var(--g-ease)}
+html[data-design="ny"][data-skin="glas"] .exam-tile{border-radius:16px}
+html[data-design="ny"][data-skin="glas"] :is(.exam-tile,.exam-file):hover{background:var(--g-control-hover);border-color:var(--g-edge);transform:translateY(-1px);box-shadow:var(--g-rim),var(--d-shadow)}
+html[data-design="ny"][data-skin="glas"] :is(.exam-tile,.exam-file):active{transform:scale(.98)}
+html[data-design="ny"][data-skin="glas"] .exam-set>summary:hover{background:var(--g-fill-4)}
+html[data-design="ny"][data-skin="glas"] .exam-avatar{border-radius:26%}
+
+/* Træning: one pane of glass with the conversations in a see-through side. The page has its own colours (--t-…);
+   lines become hairlines and soft fills become see-through, the rest follows the look as before. */
+html[data-design="ny"][data-skin="glas"] .training-shell{--t-line:var(--g-separator);--t-line-strong:var(--g-separator-strong);--t-soft:var(--g-fill-4);--t-sunken:var(--g-fill-3);--t-hover:var(--g-fill-4);--t-press:var(--g-fill-2);--t-accent:var(--g-tint);overflow:hidden}
+/* Ordbogen on another page (training.css, .tr-dict-host): the same lines, fills and tint as in Træning. */
+html[data-design="ny"][data-skin="glas"] .tr-dict-host{--t-line:var(--g-separator);--t-line-strong:var(--g-separator-strong);--t-soft:var(--g-fill-4);--t-accent:var(--g-tint)}
+html[data-design="ny"][data-skin="glas"] .training-shell :is(.tr-main,.training-set-pane){background:transparent}
+html[data-design="ny"][data-skin="glas"] .training-shell .training-set-head{background:var(--g-bar);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
+html[data-design="ny"][data-skin="glas"] .training-shell.is-narrow .tr-rail{background:var(--g-window);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
+html[data-design="ny"][data-skin="glas"] .training-shell[data-view="chat"] .tr-dock::before{background:none}
+html[data-design="ny"][data-skin="glas"] .training-shell :is(.tr-rail-search,.tr-lib-search){border-radius:999px;background:var(--g-fill-3)}
+html[data-design="ny"][data-skin="glas"] .training-shell .tr-row.is-active{background:var(--g-control-hover);box-shadow:var(--g-rim),0 1px 2px rgba(18,24,54,.08),0 8px 18px -12px rgba(18,24,54,.3)}
+html[data-design="ny"][data-skin="glas"] .training-shell .tr-composer{border-color:var(--g-edge);border-radius:26px!important;background:var(--g-control);box-shadow:var(--g-rim),var(--d-shadow)}
+/* The writing field has focus the moment Training opens, so it gets no tinted edge and no ring for that: it looks
+   as it does at rest, and the caret shows where one writes (as in the lesson chat). */
+html[data-design="ny"][data-skin="glas"] .training-shell .tr-composer:focus-within{border-color:var(--g-edge);box-shadow:var(--g-rim),var(--d-shadow)}
+html[data-design="ny"][data-skin="glas"] .training-shell :is(.tr-chip,.tr-tool,.tr-pill,.tr-card,.tr-jump,.tr-convos,.training-source-list article,.training-message-attachments>button){border-color:var(--g-edge);background:var(--g-control);color:var(--z-ink);box-shadow:var(--g-rim),0 1px 2px rgba(18,24,54,.07)}
+html[data-design="ny"][data-skin="glas"] .training-shell :is(.tr-chip,.tr-tool,.tr-pill,.tr-card):hover:not(:disabled){border-color:var(--g-edge);background:var(--g-control-hover);color:var(--z-ink)}
+html[data-design="ny"][data-skin="glas"] .training-shell .tr-card{border-radius:16px;transition:background .18s var(--g-ease),transform .18s var(--g-press),box-shadow .18s var(--g-ease)}
+html[data-design="ny"][data-skin="glas"] .training-shell .tr-card:hover{transform:translateY(-1px);box-shadow:var(--g-rim),var(--d-shadow)}
+html[data-design="ny"][data-skin="glas"] .training-shell :is(.tr-send,.tr-stop,.tr-upload,.tr-pill.is-on,.tr-chip[aria-pressed="true"],.tr-error button,.tr-menu-rename button){border-color:transparent;background:var(--z-fill);color:var(--z-on-accent)}
+html[data-design="ny"][data-skin="glas"] .training-shell :is(.tr-send,.tr-stop,.tr-upload,.tr-pill.is-on,.tr-chip[aria-pressed="true"]):hover:not(:disabled){border-color:transparent;background:var(--z-fill-hover);color:var(--z-on-accent)}
+html[data-design="ny"][data-skin="glas"] .training-shell .tr-pill.is-on span{color:rgba(255,255,255,.78)}
+html[data-design="ny"][data-skin="glas"] .training-shell .tr-chip:disabled{background:var(--g-fill-4)!important;border-color:transparent!important}
+/* What the student wrote is a bubble in the tint, as in Messages. */
+html[data-design="ny"][data-skin="glas"] .training-shell .training-user-content{background:var(--z-fill);color:var(--z-on-accent)}
+html[data-design="ny"][data-skin="glas"] .training-shell .training-user-content::selection{background:rgba(255,255,255,.34)}
+
+/* Dokumenter */
+html[data-design="ny"][data-skin="glas"] .docs-folder{border-radius:10px;transition:background .18s var(--g-ease)}
+html[data-design="ny"][data-skin="glas"] .docs-folder:hover{background:var(--g-fill-4)}
+html[data-design="ny"][data-skin="glas"] .docs-folder.active,html[data-design="ny"][data-skin="glas"] .docs-folder.active:hover{background:var(--z-accent-soft);color:var(--z-accent-ink)}
+html[data-design="ny"][data-skin="glas"] :is(.docs-head,.docs-file){border-color:var(--g-separator)}
+
+/* AI-indstillinger */
+html[data-design="ny"][data-skin="glas"] .ai-default-icon{border:0;border-radius:26%;background:linear-gradient(180deg,#c68bf7,#8f46d8);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 5px 10px -5px rgba(18,24,54,.4)}
+html[data-design="ny"][data-skin="glas"] .ai-provider-switch>button{border:1px solid var(--g-edge);border-radius:16px;background:var(--g-control);color:var(--z-ink);box-shadow:var(--g-rim),var(--d-shadow-sm);transition:background .18s var(--g-ease),transform .18s var(--g-press),box-shadow .18s var(--g-ease)}
+html[data-design="ny"][data-skin="glas"] .ai-provider-switch>button:hover:not(:disabled){background:var(--g-control-hover)}
+html[data-design="ny"][data-skin="glas"] .ai-provider-switch>button:active:not(:disabled){transform:scale(.98)}
+html[data-design="ny"][data-skin="glas"] .ai-provider-switch>button[aria-checked="true"]{border-color:var(--g-tint);box-shadow:0 0 0 1px var(--g-tint),var(--d-ring)}
+html[data-design="ny"][data-skin="glas"] .ai-default-picker>summary{border:1px solid var(--g-separator-strong);border-radius:11px;background:var(--g-well)}
+html[data-design="ny"][data-skin="glas"] .ai-default-picker[open]>summary{border-color:var(--g-tint);box-shadow:var(--d-ring)}
+html[data-design="ny"][data-skin="glas"] .ai-default-settings :is(footer,header){border-color:var(--g-separator)}
+html[data-design="ny"][data-skin="glas"] .ai-default-help{border:0;border-radius:var(--d-radius-sm);background:var(--g-fill-4)}
+html[data-design="ny"][data-skin="glas"] :is(.module-chat-model-choice,.module-chat-model-refresh){border-color:var(--g-separator);background:transparent}
+html[data-design="ny"][data-skin="glas"] .module-chat-model-choice:hover{background:var(--g-fill-4)}
+html[data-design="ny"][data-skin="glas"] .module-chat-model-choice[aria-pressed="true"]{background:var(--z-accent-soft);color:var(--z-accent-ink)}
+
+/* Log ind */
+html[data-design="ny"][data-skin="glas"] .login-symbol{border:0;border-radius:26%;background:linear-gradient(180deg,#b9b9c0,#8e8e93);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 5px 10px -5px rgba(18,24,54,.4)}
+html[data-design="ny"][data-skin="glas"] .login-account{border-color:var(--g-separator)}
+
+/* Fravær */
+html[data-design="ny"][data-skin="glas"] .absence-table th{border-color:var(--g-separator);border-radius:0!important;background:transparent}
+html[data-design="ny"][data-skin="glas"] .absence-toolbar :is(.absence-sort,.absence-period-controls){border-color:var(--g-separator)}
+
+/* Hovedmenu: Lectio's own pages, each on a frosted pane. */
+html[data-design="ny"][data-skin="glas"] .mainmenu-subtabs button{border-radius:999px;transition:background .18s var(--g-ease),color .18s var(--g-ease)}
+html[data-design="ny"][data-skin="glas"] .mainmenu-subtabs button:hover{background:var(--g-fill-4)}
+html[data-design="ny"][data-skin="glas"] .mainmenu-subtabs button.active,html[data-design="ny"][data-skin="glas"] .mainmenu-subtabs button.active:hover{background:var(--z-accent-soft);color:var(--z-accent-ink)}
+html[data-design="ny"][data-skin="glas"] .mainmenu-find{border:1px solid var(--g-separator);border-radius:999px;background:var(--g-fill-4);transition:border-color .18s var(--g-ease),box-shadow .18s var(--g-ease),background .18s var(--g-ease)}
+html[data-design="ny"][data-skin="glas"] .mainmenu-find:focus-within{border-color:var(--g-tint);background:var(--z-surface);box-shadow:var(--d-ring)}
+html[data-design="ny"][data-skin="glas"] :is(.mainmenu-step,.mainmenu-refresh){border:1px solid var(--g-edge);border-radius:50%;background:var(--g-control);color:var(--z-ink);box-shadow:var(--g-rim),0 1px 2px rgba(18,24,54,.07);transition:background .18s var(--g-ease),transform .18s var(--g-press)}
+html[data-design="ny"][data-skin="glas"] :is(.mainmenu-step,.mainmenu-refresh):hover:not(:disabled){background:var(--g-control-hover)}
+html[data-design="ny"][data-skin="glas"] :is(.mainmenu-step,.mainmenu-refresh):active:not(:disabled){transform:scale(.92)}
+html[data-design="ny"][data-skin="glas"] .mainmenu-badge{border-radius:999px}
+html[data-design="ny"][data-skin="glas"] .changes{overflow:hidden}
+html[data-design="ny"][data-skin="glas"] .changes :is(.changes-slot,.changes-day,.changes-when){border-color:var(--g-separator)}
+html[data-design="ny"][data-skin="glas"] .changes-row{border-radius:8px}
+html[data-design="ny"][data-skin="glas"] .changes-row:hover{background:var(--g-fill-4)}
+
+/* The module window and Opgaveretter: a panel is one frosted card; its heading and body let the card through. */
+html[data-design="ny"][data-skin="glas"] :is(.module-panel-heading,.module-panel-body,.module-task-section-head,.module-task-file){background:transparent!important}
+/* Under its heading, Opgaveopsætning is blue and Besvarelse green: the two columns are told apart at a glance.
+   In light mode only a soft wash: at twice the strength the two fields stood out too hard against the white (2.12.2026). */
+html[data-design="ny"][data-skin="glas"] .module-task-setup>.module-task-files{background:rgba(10,132,255,.1)}
+html[data-design="ny"][data-skin="glas"] .module-task-response>.module-task-files{background:rgba(48,209,88,.12)}
+html[data-design="ny"][data-skin="glas"] .module-task-setup .module-collapse-button{color:#1d4fb8}
+html[data-design="ny"][data-skin="glas"][data-theme="dark"] .module-task-setup>.module-task-files{background:rgba(10,132,255,.3)}
+html[data-design="ny"][data-skin="glas"][data-theme="dark"] .module-task-response>.module-task-files{background:rgba(48,209,88,.28)}
+html[data-design="ny"][data-skin="glas"][data-theme="dark"] .module-task-setup .module-collapse-button{color:#a9c4ff}
+/* A task's PowerPoint is red, PowerPoint's own colour, not Besvarelse's green, though it sits in the answer's place (1.12.2026).
+   Red is darker than blue and green at the same strength, so it is weaker here: equally light as the two (OKLab L .961 against .958/.965). */
+html[data-design="ny"][data-skin="glas"] .module-present-deck>.module-task-files{background:rgba(255,59,48,.09)}
+html[data-design="ny"][data-skin="glas"][data-theme="dark"] .module-present-deck>.module-task-files{background:rgba(255,69,58,.28)}
+html[data-design="ny"][data-skin="glas"] .module-present-deck .module-task-files>.module-task-file:is(:hover:not(:disabled),:focus-visible){box-shadow:inset 0 0 0 2px #c4402c}
+html[data-design="ny"][data-skin="glas"][data-theme="dark"] .module-present-deck .module-task-files>.module-task-file:is(:hover:not(:disabled),:focus-visible){box-shadow:inset 0 0 0 2px #ff8a7a}
+/* "Se hvad der mangler" is a glass button of its own on the coloured answer, like Lav igen and Lav svar, with app.css's orange mark:
+   it lifts off the green instead of being tinted into it (2.12.2026). */
+html[data-design="ny"][data-skin="glas"] .module-task-missing{border:1px solid var(--g-edge);background:var(--g-control);color:var(--g-orange);box-shadow:var(--g-rim),0 1px 2px rgba(18,24,54,.08),0 6px 14px -8px rgba(18,24,54,.28)}
+html[data-design="ny"][data-skin="glas"] .module-task-missing:hover{border-color:var(--g-edge);background:var(--g-control-hover)}
+html[data-design="ny"][data-skin="glas"] :is(.module-panel-heading,.module-task-section-head){border-color:var(--g-separator)}
+html[data-design="ny"][data-skin="glas"] .module-resource{border-color:var(--g-edge);background:var(--g-control);box-shadow:var(--g-rim),var(--d-shadow-sm)}
+html[data-design="ny"][data-skin="glas"] :is(.book-review-drop,.instruction-reference-drop){border-color:var(--g-separator-strong);background:var(--g-fill-4)}
+html[data-design="ny"][data-skin="glas"] .instruction-writing-area{border-color:var(--g-separator-strong);border-radius:14px;background-color:var(--g-well)}
+html[data-design="ny"][data-skin="glas"] .instruction-editor-footer{background:transparent!important}
+
+/* 18. Everything that opens over the page (a list of choices, a preview, a hint) is a small pane of glass, dense enough to be read without its blur. */
+html[data-design="ny"][data-skin="glas"] :is(.picker-menu,.tr-menu,.tr-scope>div,.ai-default-menu,.assignment-subject-menu,.assignment-view-menu,.message-toolbar .message-more-body,.module-style-panel,.module-generation-model-panel,.module-chat-pop,.remake-wish,.module-hover-preview,.message-preview-card,.exam-hint,.word-help,.word-help-action,.highlight-bar){border:1px solid var(--g-edge);background:var(--g-window);box-shadow:var(--g-rim),var(--d-shadow-lg);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}

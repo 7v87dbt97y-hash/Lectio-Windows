@@ -1,0 +1,53 @@
+.module-feedback .fb-lectio{margin-bottom:14px;padding:12px 14px;border:1px solid var(--line,#e3e8f0);border-radius:10px;background:var(--d-surface-2,#f7f9fb)}
+.fb-lectio h4{margin:0 0 6px;font-size:13px}
+.fb-lectio p{margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.fb-lectio p:last-child{margin-bottom:0}
+.fb-files{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.fb-files .btn{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.module-feedback svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.fb-editor-card{border:1px solid var(--line,#d9dfe7);border-radius:12px;background:var(--white,#fff)}
+.fb-editor-card:focus-within{border-color:var(--blue,#1f5bd8)}
+.fb-toolbar{position:sticky;top:0;z-index:2;padding:8px 10px;border-bottom:1px solid var(--line,#e3e8f0);border-radius:12px 12px 0 0;background:var(--d-surface-2,#f7f9fb)}
+.fb-toolbar.is-reading{opacity:.45;pointer-events:none}
+.fb-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.fb-row-insert{margin-top:6px;padding-top:6px;border-top:1px solid var(--line,#e3e8f0);gap:2px}
+.fb-row-label{margin-right:6px;font-size:12px;font-weight:600;color:var(--muted,#56647a)}
+.fb-group{display:flex;gap:1px}
+.fb-tool{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:30px;height:30px;padding:0 6px;border:0;border-radius:7px;background:none;color:var(--ink,#0e1726);font:inherit;font-size:13px;cursor:pointer}
+.fb-tool:hover{background:#1f3b6a14}
+.fb-tool[aria-pressed="true"]{background:#2456a722;color:var(--blue,#1f5bd8)}
+.fb-tool-labelled{padding:0 8px}
+.fb-letter{font-weight:700;border-bottom:3px solid #b91c1c;line-height:1.1}
+.fb-letter-mark{border-bottom-color:#e6c700}
+.fb-format{height:30px;padding:0 26px 0 8px!important;min-height:0!important;width:auto!important;font-size:13px;border-radius:7px}
+.fb-pop{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin-top:8px;padding:8px;border:1px solid var(--line,#e3e8f0);border-radius:9px;background:var(--white,#fff)}
+.fb-pop[hidden]{display:none}
+.fb-pop label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:600}
+.fb-pop input{font:inherit;font-size:13px;padding:5px 8px;min-width:90px}
+.fb-pop-symbols .fb-tool{font-size:15px}
+.fb-swatch{width:24px;height:24px;border:1px solid #0002;border-radius:50%;cursor:pointer}
+.fb-editor{min-height:170px;padding:16px 18px;outline:none;font-size:14px;line-height:1.6;overflow-wrap:anywhere;border-radius:0 0 12px 12px}
+.fb-editor:empty::before{content:attr(data-placeholder);color:var(--muted,#56647a);font-style:italic}
+.fb-editor h2{font-size:20px;margin:12px 0 6px}.fb-editor h3{font-size:17px;margin:12px 0 6px}.fb-editor h4{font-size:15px;margin:10px 0 4px}
+.fb-editor p{margin:0 0 8px}
+.fb-editor blockquote{margin:8px 0;padding:4px 12px;border-left:3px solid #a6b4c6;color:var(--muted,#56647a)}
+.fb-editor pre{padding:8px 10px;border-radius:7px;background:var(--d-sunken,#e9edf2);white-space:pre-wrap}
+.fb-editor table{width:100%;margin:8px 0;border-collapse:collapse}
+.fb-editor td,.fb-editor th{min-width:40px;padding:6px 8px;border:1px solid #a6b4c6;vertical-align:top}
+.fb-editor img,.fb-editor video{display:block;max-width:100%;height:auto;margin:8px 0;border-radius:6px}
+.fb-editor audio{display:block;width:100%;margin:8px 0}
+.fb-editor .fb-file{display:inline-block;padding:2px 8px;border:1px solid var(--line,#d9dfe7);border-radius:7px;background:var(--d-surface-2,#f7f9fb);color:var(--blue,#1f5bd8);cursor:pointer;text-decoration:none}
+.fb-editor .fb-formula{padding:0 4px;font-family:'Cambria Math',Cambria,Georgia,serif;font-style:italic}
+.fb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.fb-actions .btn{display:inline-flex;align-items:center;gap:6px}
+.fb-status{margin-left:auto}
+.fb-note{margin:10px 0 0}
+html[data-theme="dark"] .fb-tool:hover{background:#ffffff14}
+html[data-theme="dark"] .fb-tool[aria-pressed="true"]{background:#6d9bff33}
+/* The card shows focus with its border; a ring on the writing area alone sticks out past the toolbar. */
+html[data-design] body .module-feedback .fb-editor-card .fb-editor[contenteditable]:focus-visible{box-shadow:none!important;outline:none}
+.fb-editor-card{overflow:clip}
+.fb-tool sub,.fb-tool sup{font-size:9px;line-height:0;position:relative;vertical-align:baseline}
+.fb-tool sub{bottom:-.35em}
+.fb-tool sup{top:-.45em}
+.fb-row-label{margin-left:6px}

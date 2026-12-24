@@ -1,0 +1,19 @@
+.module-context{max-width:980px}
+.module-context-head{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+/* [data-skin]: glas.css gives every .conn-section margin 26px 0 10px with the same weight, later; the day then sat 8px below its arrows. */
+.module-context-head .conn-section,html[data-design="ny"][data-skin] .module-context-head .conn-section{margin:0 6px;padding:0 6px;min-width:13.5rem;text-align:center}
+.module-context-head .btn{padding:6px 9px}
+.module-context-head .btn svg{display:block;width:16px;height:16px}
+.module-context-next svg{transform:rotate(180deg)}
+.module-context-empty{margin:0 2px 14px;font-size:13px}
+.module-context-missing{margin:-4px 18px 14px 68px;padding:10px 14px;border:1px solid #f1dcae;border-radius:12px;background:#fffaf0}
+.module-context-missing ul{display:grid;gap:8px;margin:0 0 10px;padding:0;list-style:none}
+.module-context-missing li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+.module-context-missing strong{display:block;font-size:13px;color:#1d3048;overflow-wrap:anywhere}
+.module-context-missing small{display:block;font-size:11.5px;color:#66768a}
+.module-context-missing-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+.module-context-missing ul+.module-context-missing-foot{padding-top:10px;border-top:1px solid #f1dcae}
+@media(max-width:700px){.module-context-missing{margin-left:18px}.module-context-missing li,.module-context-missing-foot{grid-template-columns:1fr}}
+.module-context-dialog{display:grid;gap:12px}
+.module-context-dialog textarea{width:100%;height:min(60vh,520px);padding:12px 14px;border:1px solid #dbe4ef;border-radius:12px;background:#fff;color:#1d3048;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}
+.module-context-dialog-actions{display:flex;justify-content:flex-end}

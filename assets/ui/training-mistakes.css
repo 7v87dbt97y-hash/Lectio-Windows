@@ -1,0 +1,22 @@
+/* Øv dine fejl i Spansk (training-mistakes.js): a page of its own (view "mistakes"), made as Dit niveau (training-level.css). */
+.training-shell[data-view="mistakes"]{--t-column:760px}
+.training-shell[data-view="mistakes"] :is(.tr-welcome,.training-messages,.tr-dock,.tr-thinking,.tr-error,.tr-jump,.tr-below){display:none!important}
+.tm-all{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
+.tm-section{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:start;border-bottom:1px solid var(--t-line)}
+.tm-section>.tl-go{margin-top:10px}
+.tm-section summary{display:flex;align-items:center;gap:10px;min-height:60px;cursor:pointer;list-style:none}
+.tm-section summary::-webkit-details-marker{display:none}
+.tm-section summary::before{content:"";flex:none;width:7px;height:7px;margin:0 4px 0 2px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;color:var(--t-muted);transform:rotate(-45deg);transition:transform .15s}
+.tm-section details[open]>summary::before{transform:rotate(45deg)}
+.tm-section summary strong{color:var(--t-ink);font-size:16px;font-weight:600}
+.tm-section summary:focus-visible{outline:2px solid var(--t-accent);outline-offset:-2px;border-radius:8px}
+.tm-list{margin:0 0 12px 17px!important}
+.tm-list li:last-child{border-bottom:0}
+.tm-list p{overflow-wrap:anywhere}
+.tm-rule{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.tm-rule small{color:var(--t-muted);font-size:12.5px}
+.tm-list .tm-sentence{color:var(--t-muted);font-size:13px}
+html body[data-page="training"] .training-shell .tm-gone{width:36px;height:36px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--t-muted);font-size:19px;line-height:1;cursor:pointer}
+html body[data-page="training"] .training-shell .tm-gone:hover{background:var(--t-hover);color:var(--t-ink)}
+.tr-desk-head .tm-left+.pd-link{margin-left:0}
+@media (prefers-reduced-motion:reduce){.tm-section summary::before{transition:none}}

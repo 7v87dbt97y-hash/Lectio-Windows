@@ -1,0 +1,55 @@
+.module-chapter-form{display:flex;gap:8px;max-width:520px}
+.module-chapter-form input{flex:1;min-width:0;height:38px;padding:0 12px;border:1px solid #cdd8e6;border-radius:10px;background:#fff;color:inherit;font:inherit;font-size:14px}
+.module-chapter-status{margin:8px 0 0;font-size:13px;color:#5f7089}
+.module-chapter-status:empty{display:none}
+.module-chapter-results:not(:empty){margin-top:12px}
+html[data-theme="dark"] .module-chapter-form input{background:#172130;border-color:#33445a}
+html[data-theme="dark"] .module-chapter-status{color:#a9b8cc}
+.module-chapter-find{position:relative}
+.module-chapter-find .module-book-reading-toggle{padding-right:32px}
+.module-chapter-remove{position:absolute;top:10px;right:10px;z-index:2;display:grid;place-items:center;width:26px;height:26px;padding:0;border:0;border-radius:7px;background:transparent;color:#5f7089;cursor:pointer}
+.module-chapter-remove:hover{background:#e6edf6;color:#243950}
+.module-chapter-remove svg{width:14px;height:14px}
+.module-chapter-find+.module-chapter-find{margin-top:10px}
+html[data-theme="dark"] .module-chapter-remove{color:#a9b8cc}
+html[data-theme="dark"] .module-chapter-remove:hover{background:#2a394c;color:#fff}
+.module-chapter-actions{display:flex;justify-content:flex-end;padding:10px 14px 2px}
+/* The book's own formula, model and explanations for a search: a book card like the chapters found (module-book-resource,
+   module-inline-reading, ibog-page), above the pages they are from. Only what a chapter card does not have is styled here. */
+.module-chapter-excerpts:not(:empty){margin-top:12px;display:flex;flex-direction:column;gap:12px}
+.module-chapter-excerpts:not(:empty)+.module-chapter-results:not(:empty){margin-top:12px}
+.module-chapter-excerpt{position:relative}
+.module-chapter-excerpt .module-book-reading-toggle{padding-right:32px}
+.ibog-page .module-excerpt-gap{margin:.2em 0 .9em;color:#8a97a8;letter-spacing:.3em;text-align:center}
+.module-excerpt-origin{display:flex;flex-wrap:wrap;gap:4px 18px}
+html[data-theme="dark"] .ibog-page .module-excerpt-gap{color:#8696ab}
+
+.module-chapter .module-chapter-form{max-width:680px;align-items:center;gap:10px}
+.module-chapter .module-chapter-form input{height:42px;border-radius:14px;padding-inline:15px;background:var(--g-control,var(--d-surface));border-color:var(--g-separator,var(--d-line))}
+.module-chapter .module-chapter-form input:focus-visible{outline:2px solid var(--d-accent);outline-offset:2px}
+.module-chapter .module-chapter-form .btn{min-height:40px;padding-inline:18px;border-radius:14px}
+.module-chapter-form:has(button:disabled)+.module-chapter-status{display:flex;align-items:center;gap:10px;padding:10px 0;line-height:1.5;color:var(--d-muted)}
+.module-chapter-form:has(button:disabled)+.module-chapter-status:before{content:"";flex:none;width:13px;height:13px;border-radius:50%;border:2px solid var(--d-line);border-top-color:var(--d-accent)}
+@media(prefers-reduced-motion:no-preference){
+ .module-chapter-form:has(button:disabled)+.module-chapter-status:before{animation:chapter-rotate .9s linear infinite}
+}
+@keyframes chapter-rotate{to{transform:rotate(360deg)}}
+.module-chapter :is(.module-chapter-excerpt,.module-chapter-find){border-radius:18px;scroll-margin-block:22px}
+.module-chapter .module-excerpt-origin{gap:8px 16px;align-items:center}
+.module-excerpt-origin .module-origin-link{white-space:normal;text-align:left;overflow-wrap:anywhere}
+.module-inline-reading:has(.ibog-page){border-radius:16px;border-color:var(--g-separator,var(--d-line));min-width:0}
+.module-inline-reading:has(.ibog-page) .module-theory-scroll{padding:clamp(16px,2.4vw,30px)}
+.module-inline-reading .ibog-page{min-width:0;gap:18px;line-height:1.65}
+.module-inline-reading .ibog-page :is(.ibog-section,.ibog-head,.ibog-head>h2){min-width:0}
+.module-inline-reading .ibog-page :is(h1,h2,h3,h4,p,figcaption){overflow-wrap:anywhere}
+.module-inline-reading .ibog-section:not(.ibog-intro){border-radius:14px;padding:18px 20px 6px}
+.module-inline-reading .ibog-section>h3:before{border-radius:8px}
+.module-inline-reading .ibog-page .ibog-table-scroll{display:block;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;min-width:0}
+.module-inline-reading .ibog-page :is(td,th){word-break:normal;overflow-wrap:normal;line-height:1.45}
+.module-inline-reading .ibog-page figure{margin-block:14px 20px}
+.module-inline-reading .ibog-page figure img{border-radius:8px}
+.module-inline-reading .ibog-page .ibog-section{scroll-margin-top:16px}
+@media(max-width:640px){
+ .module-inline-reading .ibog-section:not(.ibog-intro){padding:12px 12px 2px}
+ .module-chapter .module-chapter-form input{font-size:13px}
+}

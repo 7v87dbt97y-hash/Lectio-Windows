@@ -1,0 +1,1 @@
+"""The Mac app around the server: notifications, the menu bar, opening documents in Word, the copy in Documents, keeping the Mac awake, dark mode CSS, site logos and the in-app views of Word, PDF, Excel and web pages."""

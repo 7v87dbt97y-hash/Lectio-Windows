@@ -1,0 +1,133 @@
+/* The chosen mode changes paint only; document images retain their colors. */
+html{color-scheme:light}
+html.appearance-switching *,html.appearance-switching *::before,html.appearance-switching *::after{transition:none!important}
+html[data-theme="dark"]{color-scheme:dark;background:#0d0d0d;--blue:#9bc7ff;--blue-dark:#e0e0e0;--ink:#f6f6f6;--muted:#cecece;--line:#747474;--bg:#0d0d0d;--white:#1f1f1f;--green:#8bddb4}
+html[data-theme="dark"] body{background:#0d0d0d;color:#f6f6f6}
+html[data-theme="dark"] .sidebar{background:#1a1a1a;border-color:#6b6b6b}
+html[data-theme="dark"] .topbar{background:#1a1a1a;border-color:#6b6b6b}
+html[data-theme="dark"] :is(input,textarea,select){color-scheme:dark}
+html[data-theme="dark"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),textarea,select){background:#121212;border-color:#7e7e7e;color:#f6f6f6}
+html[data-theme="dark"] :is(input,textarea)::placeholder{color:#c5c5c5;opacity:1}
+html[data-theme="dark"] .btn{background:#2a2a2a;border-color:#797979;color:#f7f7f7}
+html[data-theme="dark"] :is(.btn.primary,.instruction-save){background:#315f9c;border-color:#717171;color:#fff}
+html[data-theme="dark"] :is(.btn.primary,.instruction-save):hover{background:#3b6eaf}
+html[data-theme="dark"] :is(.nav button.active,.day.active){background:#244776;color:#fff}
+html[data-theme="dark"] :is(.day.active strong,.nav button.active svg){color:#fff}
+
+html[data-theme="dark"] .chatgpt-icon{filter:brightness(0) invert(1)}
+html[data-theme="dark"] .chat-think-icon{color:#fff}
+html[data-theme="dark"] :is(.answer-document,.module-material-document,.original-task-answer){color:#f6f6f6}
+html[data-theme="dark"] .schedule-shell{--schedule-surface:#111111;--schedule-card:#29496d;--schedule-card-hover:#505050;--schedule-card-border:#9e9e9e;--schedule-card-edge:#a5ccff;--schedule-text:#fafafa;--schedule-grid:#4f4f4f;--schedule-selected:#3567ab;border-color:#797979}
+html[data-theme="dark"] .homework-list{--schedule-surface:#111111;--schedule-card:#29496d;--schedule-card-hover:#505050;--schedule-card-border:#9e9e9e;--schedule-card-edge:#a5ccff;--schedule-text:#fafafa;--schedule-grid:#4f4f4f;--schedule-selected:#3567ab}
+html[data-theme="dark"] .schedule-shell :is(.schedule-header,.schedule-date-strip,.schedule-footer){background:#202020}
+html[data-theme="dark"] .schedule-shell :is(.weekly-day,.weekly-corner){background:#2f2f2f;color:#f6f6f6}
+html[data-theme="dark"] .schedule-shell .weekly-day.today{background:var(--schedule-selected)}
+html[data-theme="dark"] .schedule-date-strip button:not(.selected){background:#303030;color:#f6f6f6}
+html[data-theme="dark"] .schedule-date-strip button:not(.selected) span{color:#dbdbdb}
+html[data-theme="dark"] .schedule-shell :is(.btn,.iconbtn,select){background:#2f2f2f;border-color:#797979;color:#f2f2f2}
+html[data-theme="dark"] .module-detail-content .module-panel-heading,html[data-theme="dark"] .module-task-section-head{background:#414141;border-color:#a0a0a0}
+html[data-theme="dark"] .module-task-card>header{background:#2f2f2f;border-color:#a0a0a0}
+html[data-theme="dark"] .module-task-parts{border-color:#a0a0a0}
+html[data-theme="dark"] .module-detail-content .module-note>.module-panel-heading{background:#535353;border-color:#8cb1dd}
+html[data-theme="dark"] :is(.word-help-popover,.module-style-panel,.module-generation-model-panel,.ai-default-menu,.task-finder-dialog){box-shadow:0 16px 48px #0006}
+html[data-theme="dark"] :is([style*="background:#fff"],[style*="background: #fff"]){background:#1f1f1f!important}
+html[data-theme="dark"] dialog::backdrop{background:#0009}
+html[data-theme="dark"] ::selection{background:#606060;color:#fff}
+/* The content area is white like the cards in light mode; in dark mode it is the deep page
+   beneath them, so cards, panels and fields stand out as separate layers. */
+html[data-theme="dark"],html[data-theme="dark"] body,html[data-theme="dark"] .shell,html[data-theme="dark"] .main,html[data-theme="dark"] .page{background:#111111;background-image:none}
+/* A sun/moon switch in plain black and white, like the two modes it chooses between; the thumb slides to the active mode. */
+.appearance-toggle{position:relative;display:inline-flex;align-items:center;justify-content:space-between;flex:0 0 66px;width:66px;height:34px;padding:0 8px;border:1px solid #cfcfca;border-radius:999px;background:#efefec;box-shadow:inset 0 1px 2px #0000001a;cursor:pointer;transition:background .2s,border-color .2s}
+.appearance-thumb{position:absolute;top:3px;left:3px;width:28px;height:26px;border-radius:999px;background:#fff;box-shadow:0 1px 3px #00000033,0 0 0 1px #cfcfca;transition:transform .22s cubic-bezier(.3,.7,.4,1),background .2s}
+.appearance-toggle svg{position:relative;z-index:1;width:16px;height:16px;transition:color .2s}
+.appearance-sun{fill:currentColor;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;color:#0a0a0a}
+.appearance-moon{fill:currentColor;stroke:none;color:#8a8a85}
+.appearance-toggle:hover{border-color:#8a8a85}
+.appearance-toggle:focus-visible{outline:3px solid #7ca8e6;outline-offset:3px}
+.appearance-toggle[aria-pressed="true"] .appearance-thumb{transform:translateX(30px)}
+html[data-theme="dark"] .appearance-toggle{background:#1a1a1a;border-color:#3a3a3a;box-shadow:inset 0 1px 2px #0008}
+html[data-theme="dark"] .appearance-thumb{background:#fafafa;box-shadow:0 1px 3px #0009,0 0 0 1px #fafafa}
+html[data-theme="dark"] .appearance-sun{color:#8f8f8f}
+html[data-theme="dark"] .appearance-moon{color:#0a0a0a}
+html[data-theme="dark"] .appearance-toggle:hover{border-color:#8f8f8f}
+.pagehead>.actions .appearance-toggle{margin-right:4px}
+.statusbar.connectable{display:flex!important;padding:0;background:#edf4ff;border:1px solid #8ea8cc;border-radius:10px;color:#234a7d}
+.statusbar.connectable.error{background:#fff1f1;border-color:#ce7c88;color:#8e2536}
+.status-connect{display:flex;align-items:center;gap:10px;width:100%;padding:12px 16px;border:0;border-radius:inherit;background:transparent;color:inherit;text-align:left;font:inherit;line-height:inherit;cursor:pointer}
+.status-connect-message{flex:1;min-width:0}
+.status-connect-action{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;font-weight:650}
+.status-connect-action svg{width:15px;height:15px}
+.status-connect:hover:not(:disabled){background:#285cc60d}
+.status-connect:focus-visible{outline:3px solid #3979cc;outline-offset:3px}
+.status-connect:disabled{cursor:default;opacity:1}
+html[data-theme="dark"] .statusbar.connectable{background:#292929;border-color:#8aafd9;color:#f0f0f0}
+html[data-theme="dark"] .statusbar.connectable.error{background:#36212b;border-color:#c37885;color:#ffcad1}
+html[data-theme="dark"] .statusbar.error .dot{background:#f692a0}
+html[data-theme="dark"] .status-connect:hover:not(:disabled){background:#ffffff10}
+@media(max-width:650px){.status-connect{flex-wrap:wrap}.status-connect-message{flex-basis:calc(100% - 30px)}.status-connect-action{margin-left:18px}}
+@media(prefers-reduced-motion:reduce){.appearance-toggle,.appearance-toggle svg,.appearance-thumb{transition:none}}
+html[data-theme="dark"] .module-student-group{background:#1c1c1c;border-color:#7a7a7a}
+html[data-theme="dark"] .module-group-summary{background:#323232;color:#f6f6f6}
+html[data-theme="dark"] .module-group-summary:hover{background:#4a4a4a}
+html[data-theme="dark"] .module-student-group[open]>.module-group-summary{border-bottom-color:#7a7a7a}
+html[data-theme="dark"] .module-group-members{color:#f1f1f1}
+html[data-theme="dark"] .module-group-self{color:#a7d1ff}
+html[data-theme="dark"] .module-group-topic{color:#cecece}
+html[data-theme="dark"] .module-own-group{border-color:#99c8ff;box-shadow:0 0 0 2px #99c8ff20}
+html[data-theme="dark"] .module-own-group>.module-group-summary{background:#525252}
+html[data-theme="dark"] .module-own-group-label{background:#13283f;color:#e2e2e2}
+
+html[data-theme="dark"] .file-check-card{background:#181818;border-color:#747474}
+html[data-theme="dark"] .file-check-name strong,html[data-theme="dark"] .file-check-item strong{color:#f6f6f6}
+html[data-theme="dark"] :is(.file-check-name small,.file-check-item p){color:#d3d3d3}
+html[data-theme="dark"] .file-check-badge.ok,html[data-theme="dark"] .file-check-item.ok .file-check-mark{background:#1e4a39;color:#a8f0cf}
+html[data-theme="dark"] .file-check-badge.warn,html[data-theme="dark"] .file-check-item.warn .file-check-mark{background:#4d3812;color:#ffd994}
+html[data-theme="dark"] .file-check-badge.fail,html[data-theme="dark"] .file-check-item.fail .file-check-mark{background:#55212b;color:#ffb8c2}
+html[data-theme="dark"] .module-chat-panel{--chat-bg:#171717;--chat-ink:#f4f4f4;--chat-muted:#b8b8b8;--chat-line:#2d2d2d;--chat-soft:#202020;--chat-hover:#272727;--chat-bubble:#272727;--chat-accent:#4a7fc4;--chat-link:#9bc7ff;--chat-pop:#1c1c1c;--chat-shadow:0 16px 48px #0009}
+html[data-theme="dark"] .module-chat-state:not(:empty){background:#202020;border-color:#2d2d2d;color:#bcd6f5}
+html[data-theme="dark"] .module-chat-state.is-error{background:#3a1d24;border-color:#5b2a33;color:#ffc9d0}
+html[data-theme="dark"] .module-chat-effort-chips button[aria-pressed="true"]{background:#353535}
+html[data-theme="dark"] .settings-tabs{background:#1a1a1a;border-color:#434343}
+html[data-theme="dark"] .settings-tabs button[data-page]{color:#bcd0ea}
+html[data-theme="dark"] .settings-tabs button[data-page]:not(.active):hover{background:#272727;color:#fff}
+html[data-theme="dark"] .settings-tabs button[data-page].active{color:#fff}
+html[data-theme="dark"] .settings-tabs-indicator{background:#353535;box-shadow:0 1px 3px #0006}
+html[data-theme="dark"] .conn-group,html[data-theme="dark"] .conn-menu{background:#1a1a1a;border-color:#333333}
+html[data-theme="dark"] .conn-row+.conn-row,html[data-theme="dark"] .conn-group>div+div>.conn-row,html[data-theme="dark"] #aiStatus .conn-note,html[data-theme="dark"] #ibogStatus .ibog-books{border-color:#2a2a2a}
+html[data-theme="dark"] .conn-text strong{color:#f4f4f4}html[data-theme="dark"] .conn-text small,html[data-theme="dark"] .conn-note,html[data-theme="dark"] .conn-section{color:#b8b8b8}
+html[data-theme="dark"] .conn-icon{background:#272727;color:#bcd6f5}html[data-theme="dark"] .conn-pill{background:#272727;color:#d0d0d0}
+html[data-theme="dark"] .conn-pill.ok{background:#173a28;color:#8fe0b2}html[data-theme="dark"] .conn-pill.warn{background:#3d2e12;color:#f2cf8a}html[data-theme="dark"] .conn-pill.busy{background:#1d3352;color:#a9c8f5}
+html[data-theme="dark"] .conn-menu button{color:#efefef}html[data-theme="dark"] .conn-menu button:hover{background:#272727}
+html[data-theme="dark"] .module-source-kind{background:#272727;color:#bcd6f5}
+html[data-theme="dark"] .module-source-context,html[data-theme="dark"] .module-source-questions{color:#e2e2e2}
+html[data-theme="dark"] .module-source-from{color:#b8b8b8}
+html[data-theme="dark"] .module-reference-origin{background:#262626;color:#d6d6d6}
+html[data-theme="dark"] .module-source-questions>summary{background:#1a1a1a;border-color:#333333;color:#bcd6f5}
+html[data-theme="dark"] hr.module-document-rule{border-top-color:#333333}
+html[data-theme="dark"] mark.answer-mark{color:#111111}
+html[data-theme="dark"] .work-pill,html[data-theme="dark"] .work-lectio{background:#1d3352;border-color:#4a4a4a;color:#e4e4e4}
+html[data-theme="dark"] .work-row{background:#1a1a1a;border-color:#333333}html[data-theme="dark"] .work-row strong{color:#f4f4f4}html[data-theme="dark"] .work-row small{color:#b8b8b8}
+html[data-theme="dark"] .answers-subject,html[data-theme="dark"] .answers-find,html[data-theme="dark"] .answers-row{border-color:#2a2a2a}
+html[data-theme="dark"] .answers-subject>summary strong,html[data-theme="dark"] .answers-row strong{color:#f4f4f4}html[data-theme="dark"] .answers-row small{color:#b8b8b8}
+html[data-theme="dark"] .earlier-ref-lead{color:#efefef}html[data-theme="dark"] .earlier-ref-lesson,html[data-theme="dark"] .earlier-ref-logo{background:#272727;color:#bcd6f5}
+html[data-theme="dark"] .earlier-ref-file{background:#1a1a1a;border-color:#333333;color:#f4f4f4}html[data-theme="dark"] .earlier-ref-name small,html[data-theme="dark"] .earlier-ref-note{color:#b8b8b8}
+html[data-theme="dark"] .fullscreen-host:fullscreen,html[data-theme="dark"] .fullscreen-host.is-pseudo-fullscreen{background:#111111}
+html[data-theme="dark"] .fullscreen-toggle{background:#1a1a1ae8;border-color:#333333;color:#bcd6f5}
+html[data-theme="dark"] .module-presentation-expand{background:transparent;border-color:#555555;color:#9bc7ff}
+html[data-theme="dark"] .module-presentation-expand:hover,html[data-theme="dark"] .module-presentation-expand:focus-visible{background:#2a2a2a}
+html[data-theme="dark"] .module-chat-starters button:hover{border-color:#3a3a3a}html[data-theme="dark"] .module-chat-panel.is-empty .module-chat-compose{box-shadow:0 6px 28px #0007}
+/* Task cards: the full task text under the heading, the gaps pill and the report of gaps. */
+html[data-theme="dark"] .module-task-fulltitle{color:#cfcfcf}
+html[data-theme="dark"] .module-task-missing{background:#2b2622;border-color:#ff9a5c59;color:#ffb48a;box-shadow:0 1px 2px #0006}
+html[data-theme="dark"] .module-task-missing:hover{background:#362d26}
+html[data-theme="dark"] .module-task-missing::before{background:#ff9f0a;color:#1a1a1a}
+html[data-theme="dark"] .missing-report .missing-group h3{color:#f0f0f0}
+html[data-theme="dark"] .missing-report .missing-list{border-color:#5a5a5a}
+html[data-theme="dark"] .missing-report .missing-list li{background:#1f1f1f}
+html[data-theme="dark"] .missing-report .missing-list li+li{border-color:#3d3d3d}
+html[data-theme="dark"] .missing-report .missing-where{color:#d6d6d6}
+html[data-theme="dark"] .missing-report .missing-text{color:#f2f2f2}
+html[data-theme="dark"] .missing-report .missing-text small{color:#c4c4c4}
+html[data-theme="dark"] .missing-report .missing-login{background:#262626;border-color:#5a5a5a}
+html[data-theme="dark"] .missing-report .missing-login p{color:#e2e2e2}
+html[data-theme="dark"] .missing-report .missing-kind{background:#ff9a5c1f;color:#ffb48a}

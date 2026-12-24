@@ -1,0 +1,35 @@
+/* Ordklasser og fagord i Spansk (training-classes.js): a page of its own (view "classes") under Grammatik, made as
+   Subjekt og objekter. The card, the notes, the count and the buttons are that page's (sy-*); here is only what is new:
+   the answers as a list, the gap, and the field to write in. */
+.training-shell[data-view="classes"]{--t-column:960px}
+.training-shell[data-view="classes"] :is(.tr-welcome,.training-messages,.tr-dock,.tr-thinking,.tr-error,.tr-jump,.tr-below){display:none!important}
+.oc-card{gap:20px}
+.oc-area{overflow:hidden;max-width:46%;text-overflow:ellipsis}
+.oc-ask{max-width:680px}
+html body[data-page="training"] .training-shell .oc-ask h2{font-size:21px;font-weight:600;line-height:1.45}
+.oc-ask em{font-style:normal;font-weight:650}
+.oc-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:600px}
+.oc-options.is-long{grid-template-columns:minmax(0,1fr)}
+html body[data-page="training"] .training-shell .oc-option{min-height:52px;padding:10px 16px;font-size:16.5px;font-weight:600;line-height:1.35;text-align:center}
+html body[data-page="training"] .training-shell .oc-options.is-long .oc-option{font-size:15.5px;text-align:left}
+.oc-option em{font-style:normal;font-weight:700}
+.oc-gap{display:inline-block;min-width:3.2em;margin:0 .15em;border-bottom:2px solid var(--t-line-strong);vertical-align:baseline}
+.oc-gap:empty::before{content:"\00a0"}
+.oc-gap.is-filled{min-width:0;border-bottom-color:var(--tk-ok);color:var(--t-ink);font-weight:700}
+.oc-write{display:grid;justify-items:center;gap:10px;width:100%}
+html body[data-page="training"] .training-shell .oc-field{box-sizing:border-box;width:min(360px,100%);max-width:360px;justify-self:center;min-height:50px;padding:8px 16px;border:1px solid var(--t-line-strong);border-radius:14px;background:var(--t-surface);color:var(--t-ink);font:inherit;font-size:19px;font-weight:600;text-align:center;box-shadow:none}
+html body[data-page="training"] .training-shell .oc-field:focus{border-color:var(--t-accent);outline:2px solid color-mix(in srgb,var(--t-accent) 30%,transparent);outline-offset:0}
+html body[data-page="training"] .training-shell .oc-field::placeholder{color:var(--t-muted);font-weight:400}
+.oc-letters{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+html body[data-page="training"] .training-shell .oc-letter{min-width:36px;min-height:34px;padding:0 8px;border:0;border-radius:10px;background:var(--t-soft);color:var(--t-ink);font:inherit;font-size:16px;font-weight:600;box-shadow:none;cursor:pointer}
+html body[data-page="training"] .training-shell .oc-letter:hover{background:var(--t-sunken)}
+.sy-missed.oc-missed span{color:var(--t-ink-2);font-size:16px;line-height:1.5}
+.sy-missed.oc-missed strong{display:inline;color:var(--t-ink);font-weight:700}
+.oc-missed em{font-style:normal}
+html body[data-page="training"] .training-shell :is(.oc-letter,.oc-option):focus-visible{outline:2px solid var(--t-accent);outline-offset:2px}
+@media(max-width:620px){
+ .oc-options{grid-template-columns:minmax(0,1fr)}
+ html body[data-page="training"] .training-shell .oc-ask h2{font-size:18.5px}
+ .oc-card .sy-count{flex-wrap:wrap;white-space:normal}
+ .oc-area{order:-1;flex-basis:100%;max-width:none}
+}

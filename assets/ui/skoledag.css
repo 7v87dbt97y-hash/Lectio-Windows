@@ -1,0 +1,93 @@
+/* Skoledag (skoledag.js), its colours are those of nyt.css (--n-…). */
+.school-setup{gap:18px}
+.school-choice{display:grid;gap:8px}
+.school-two{display:flex;flex-wrap:wrap;gap:14px 32px;padding-top:4px}
+.school-setup .nyt-actions{margin-top:2px}
+/* The timetable */
+.nyt .school-day{display:grid}
+.school-day>li{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:4px 14px;min-height:64px;padding:10px 0;border-top:1px solid var(--n-line)}
+.school-day>li:first-child{border-top:0}
+.school-day>li.is-break{min-height:40px;color:var(--n-muted)}
+.school-day>li.is-break strong{font-weight:450}
+.school-day time{color:var(--n-muted);font-size:14px;font-variant-numeric:tabular-nums}
+.school-day>li>div:not(.school-picker){display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;min-width:0}
+.school-day strong{font-size:17px;font-weight:650}
+.school-day small{font-size:15px}
+.nyt .school-day .nyt-link{padding:0;font-size:13px}
+.nyt .school-day>li>div>.nyt-link:not(:hover,[aria-expanded="true"]){color:var(--n-muted);font-weight:450}
+.school-day>li.is-over{color:var(--n-muted)}
+.school-day>li.is-over strong{font-weight:500;text-decoration:line-through;text-decoration-thickness:1px}
+.school-day>li.is-on time{color:var(--n-accent);font-weight:650}
+.school-picker{grid-column:1/-1;display:grid;gap:14px;padding:14px 0 6px}
+.school-picker .nyt-row[aria-current="true"] strong{color:var(--n-accent)}
+/* A lesson */
+.school-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;font-size:16px}
+.school-clock{flex:none;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums}
+.school-clock.is-over{color:var(--n-warn);font-size:15px}
+.nyt .school-steps{display:flex;flex-wrap:wrap;gap:6px 4px}
+.nyt .school-steps button{min-height:32px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--n-muted);font:inherit;font-size:14px;cursor:pointer;box-shadow:none}
+.nyt .school-steps button:disabled{cursor:default;opacity:.55}
+.nyt .school-steps .is-done{color:var(--n-good)}
+.nyt .school-steps .is-on{background:var(--n-sunken);color:var(--n-ink);font-weight:650}
+.school-book .module-inline-reading{margin:0}
+.school-reader .module-theory-scroll{max-height:none;font-size:15.5px;user-select:text}
+.school-text{padding:4px 0;font-size:16px;line-height:1.65;user-select:text}
+.school-hand.is-drop{border-color:var(--n-accent);background:color-mix(in srgb,var(--n-accent) 6%,var(--n-surface))}
+.nyt .school-files{display:grid;gap:4px}
+.school-files li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 12px;border-radius:10px;background:var(--n-sunken);font-size:14px}
+.school-files span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nyt-result:is(.is-wrong,.is-missing)>strong,.school-result .is-missing>strong{color:var(--n-bad)}
+.school-solved{display:grid;justify-items:start;gap:6px;padding:8px 0}
+.school-solved .nyt-part-text{justify-self:stretch}
+@media (max-width:640px){.school-day>li{grid-template-columns:46px minmax(0,1fr) auto;gap:4px 10px}}
+.nyt .school-book>.nyt-head>.nyt-link:last-child{margin-left:auto}
+.nyt .school-book>.nyt-head>small{color:var(--n-muted)}
+/* The book keeps its own numbers and points: answers refer to them. */
+.nyt .book-reading-section :is(ol,ul){padding-left:1.6em}
+.nyt .book-reading-section ol{list-style:decimal}
+.nyt .book-reading-section ul{list-style:disc}
+/* A quiz from the book */
+.school-says{font-size:16.5px;line-height:1.6}
+.nyt .school-picture{max-width:min(100%,520px);max-height:360px;border-radius:10px;cursor:zoom-in}
+.school-form{display:grid;gap:8px;font-size:16.5px}
+.nyt .school-option{display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 14px;border:1px solid var(--n-line);border-radius:12px;cursor:pointer}
+.nyt .school-option:has(input:checked){border-color:var(--n-accent)}
+.nyt .school-option input,.nyt .school-picks input{flex:none;margin:0;accent-color:var(--n-accent)}
+.nyt :is(.school-option,.school-line) img{max-width:180px;max-height:120px;border-radius:8px;cursor:zoom-in}
+.school-flow{line-height:2.5}
+.school-flow.is-words{line-height:2.2}
+.nyt .school-gap{min-height:34px;max-width:100%;margin:0 4px;padding:2px 9px;border:1px solid var(--n-line);border-radius:9px;background:var(--n-surface);color:var(--n-ink);font:inherit;line-height:1.3}
+.nyt .school-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;padding:10px 0;border-top:1px solid var(--n-line)}
+.nyt .school-line:first-child{border-top:0}
+.school-line>span{flex:1 1 240px;min-width:0}
+.school-picks{display:flex;flex-wrap:wrap;gap:6px 16px}
+.nyt .school-picks label{display:flex;align-items:center;gap:7px;min-height:32px;cursor:pointer}
+.nyt .school-word{min-height:0;padding:1px 4px;border:0;border-radius:7px;background:transparent;color:inherit;font:inherit;box-shadow:none;cursor:pointer}
+.nyt .school-word:hover:not(:disabled){background:var(--n-sunken)}
+.nyt .school-word.is-marked{background:color-mix(in srgb,var(--n-accent) 14%,transparent);font-weight:600}
+.school-word small{margin-left:6px;font-size:12px;font-weight:500;color:var(--n-muted)}
+.school-scroll{overflow-x:auto}
+.nyt .school-form td{padding:7px 14px 7px 0;border-bottom:1px solid var(--n-line);vertical-align:middle}
+.nyt .school-order{display:grid;gap:6px;counter-reset:school}
+.nyt .school-order li{display:flex;align-items:center;gap:6px;padding:9px 14px;border:1px solid var(--n-line);border-radius:12px;counter-increment:school}
+.nyt .school-order li::before{content:counter(school) '.';color:var(--n-muted)}
+.school-order li>span{flex:1;min-width:0}
+/* Marked: a colour and a sign, so it is not the colour alone that tells */
+.nyt .school-form :is(.school-option,.school-order li).is-right{border-color:var(--n-good)}
+.nyt .school-form :is(.school-option,.school-order li).is-wrong{border-color:var(--n-bad);border-style:dashed}
+.nyt .school-form :is(.school-option,.school-order li).is-key{border-color:var(--n-accent)}
+.nyt .school-form :is(.is-right,.is-wrong,.is-key):disabled{opacity:1}
+.nyt .school-word.is-right{background:color-mix(in srgb,var(--n-good) 16%,transparent);color:var(--n-good)}
+.nyt .school-word.is-wrong{background:color-mix(in srgb,var(--n-bad) 12%,transparent);color:var(--n-bad);text-decoration:line-through}
+.school-form :is(.school-option,.school-line,.school-order li).is-right>span::after{content:' ✓';color:var(--n-good)}
+.school-form :is(.school-option,.school-line,.school-order li).is-wrong>span::after{content:' ✕';color:var(--n-bad)}
+.school-field{white-space:nowrap}
+/* The app's own field style (#content input) is stronger than a class */
+.nyt .school-form .school-gap{min-height:34px!important;padding:2px 9px!important;background:var(--n-surface)!important;color:var(--n-ink)!important;font-size:16px!important}
+.nyt .school-form .school-field.is-right .school-gap{border-color:var(--n-good)!important}
+.nyt .school-form .school-field.is-wrong .school-gap{border-color:var(--n-bad)!important;border-style:dashed!important}
+.nyt .school-form .school-field.is-key .school-gap{border-color:var(--n-accent)!important}
+.school-field.is-right::after{content:'✓';color:var(--n-good)}
+.school-field.is-wrong::after{content:'✕';color:var(--n-bad)}
+.nyt .school-form select.school-gap{padding-right:26px!important}
+.school-quiz>.nyt-head>h3{margin-right:auto}

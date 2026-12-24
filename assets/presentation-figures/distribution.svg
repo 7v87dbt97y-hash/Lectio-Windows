@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="191" viewBox="0 0 264 191">
+  <title>Distributionskæder</title>
+  <desc>Samme tekst og rækkefølge som den originale figur: indirekte distribution, indirekte distribution uden grossist og direkte distribution.</desc>
+  <rect width="264" height="191" fill="#eff5f7"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="6" fill="#141b1d">
+    <text x="11" y="16">Indirekte distribution</text>
+    <text x="11" y="73">Indirekte distribution uden grossist</text>
+    <text x="11" y="130">Direkte distribution fra producent til forbruger</text>
+  </g>
+  <g fill="#2e8294">
+    <path d="M11 29H64L77 42.5 64 56H11L24 42.5Z"/>
+    <path d="M129 29H182L195 42.5 182 56H129L142 42.5Z"/>
+    <path d="M188 29H241L254 42.5 241 56H188L201 42.5Z"/>
+    <path d="M11 86H64L77 99.5 64 113H11L24 99.5Z"/>
+    <path d="M70 86H123L136 99.5 123 113H70L83 99.5Z"/>
+    <path d="M129 86H182L195 99.5 182 113H129L142 99.5Z"/>
+    <path d="M11 143H64L77 156.5 64 170H11L24 156.5Z"/>
+    <path d="M70 143H123L136 156.5 123 170H70L83 156.5Z"/>
+  </g>
+  <path d="M70 29H123L136 42.5 123 56H70L83 42.5Z" fill="#aeced6" stroke="#7ea7b2" stroke-width=".5"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="6" text-anchor="middle" fill="#fff">
+    <text x="46" y="44.5">Producent</text>
+    <text x="164" y="44.5">Detailhandel</text>
+    <text x="223" y="44.5">Forbruger</text>
+    <text x="46" y="101.5">Producent</text>
+    <text x="105" y="101.5">Detailhandel</text>
+    <text x="164" y="101.5">Forbruger</text>
+    <text x="46" y="158.5">Producent</text>
+    <text x="105" y="158.5">Forbruger</text>
+  </g>
+  <text x="105" y="44.5" font-family="Arial, Helvetica, sans-serif" font-size="6" text-anchor="middle" fill="#253236">Grossist</text>
+</svg>

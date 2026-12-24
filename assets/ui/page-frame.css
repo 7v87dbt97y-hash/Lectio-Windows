@@ -1,0 +1,28 @@
+/* The panel in Træning and Billedbeskrivelser, sized as a window (page-frame.js). */
+body.is-framed:is([data-page="training"],[data-page="billedbeskrivelser"]) .page{padding:var(--frame-top) var(--frame-right) var(--frame-bottom) var(--frame-left)!important}
+/* At full size the panel's shadow is cut at the page's side; smaller, it stands free. */
+body.is-framed:is([data-page="training"],[data-page="billedbeskrivelser"]) :is(.page,#content){overflow:visible}
+body:not(.is-framed) [data-page-frame-full]{display:none!important}
+[data-page-frame-full] svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* The handles: 6 px outside the edge and 4 px inside it, so neither a scroll bar nor a button at the edge is covered. */
+#pageFrame{position:fixed;z-index:6;pointer-events:none}
+#pageFrame[hidden],body.lectio-locked #pageFrame{display:none}
+.pf-edge{position:absolute;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none}
+.pf-edge:is(.is-n,.is-s){left:12px;right:12px;height:10px;cursor:ns-resize}
+.pf-edge:is(.is-w,.is-e){top:12px;bottom:12px;width:10px;cursor:ew-resize}
+.pf-edge.is-n{top:-6px}.pf-edge.is-s{bottom:-6px}.pf-edge.is-w{left:-6px}.pf-edge.is-e{right:-6px}
+.pf-edge:is(.is-nw,.is-ne,.is-sw,.is-se){width:20px;height:20px}
+.pf-edge:is(.is-nw,.is-se){cursor:nwse-resize}.pf-edge:is(.is-ne,.is-sw){cursor:nesw-resize}
+.pf-edge:is(.is-nw,.is-ne){top:-6px}.pf-edge:is(.is-sw,.is-se){bottom:-6px}.pf-edge:is(.is-nw,.is-sw){left:-6px}.pf-edge:is(.is-ne,.is-se){right:-6px}
+.pf-edge:focus{outline:none}
+.pf-edge:focus-visible{border-radius:6px;box-shadow:0 0 0 2px var(--d-accent,#0a6cff)}
+body.is-framing,body.is-framing *{cursor:var(--frame-cursor)!important;-webkit-user-select:none!important;user-select:none!important}
+/* The bar over the panel, as a window's: taken to move it. The panel's own content begins under it. */
+.pf-bar{position:relative;z-index:40;box-sizing:border-box;flex-shrink:0;height:28px;border-bottom:1px solid var(--g-separator,var(--d-line,#dcdfee));background:color-mix(in srgb,var(--d-surface,#fff) 72%,transparent);cursor:default;touch-action:none;-webkit-user-select:none;user-select:none}
+.training-shell.has-frame-bar{padding-top:28px}
+.training-shell>.pf-bar{position:absolute;top:0;left:0;right:0}
+.training-shell.has-frame-bar.is-narrow .tr-rail,.training-shell.has-frame-bar .tr-rail-backdrop{top:28px!important}
+html body .pf-bar .pf-full{position:absolute;top:2px;right:10px;display:grid;place-items:center;width:30px;height:23px;min-height:0;padding:0;border:0;border-radius:7px;background:transparent;box-shadow:none;color:var(--d-ink-2,#5b6b80);cursor:pointer}
+html body .pf-bar .pf-full:hover{background:var(--g-control-hover,var(--d-surface-2,#e4edf9));color:var(--d-ink,#142c48)}
+html body .pf-bar .pf-full:focus-visible{outline:2px solid var(--d-accent,#0a6cff);outline-offset:-1px}
+.pf-full svg{width:15px;height:15px}

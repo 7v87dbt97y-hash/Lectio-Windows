@@ -1,0 +1,73 @@
+/* The iPhone app's flat look (iPhone/App/phone.js sets data-skin="phone"; phone.css adds the rest). It is packed into the
+   phone's app from here. The Mac never uses it: there the look is always Glas. */
+html[data-design="ny"][data-skin="phone"]{--z-bg:#ffffff;--z-surface:#ffffff;--z-surface-2:#f7f8fa;--z-sunken:#ebedf1;--z-line:#e5e7eb;--z-line-strong:#bfc3cc;--z-ink:#1d2027;--z-ink-2:#525866;--z-muted:#656b78;--z-accent:#1465d5;--z-accent-hover:#0951b4;--z-accent-soft:#eaf1ff;--z-accent-ink:#0951b4;--z-on-accent:#ffffff;--z-fill:#1465d5;--z-fill-hover:#0951b4;--z-nav:#f2f3f6;--z-nav-ink:#525866;--z-nav-muted:#656b78;--z-nav-hover:#e9ebef;--z-nav-active:#e2e5eb;--z-nav-strong:#1d2027;--z-nav-line:#dfe2e8;--z-card:#f2f6fc;--z-card-hover:#eaf1ff;--z-card-border:#e5e7eb;--z-card-edge:#79a4fd;--z-card-text:#1d2027;--z-grid:#e5e7eb;--lesson-tint:6%}
+html[data-design="ny"][data-skin="phone"][data-theme="dark"]{--z-bg:#18191c;--z-surface:#18191c;--z-surface-2:#202227;--z-sunken:#292b31;--z-line:#303238;--z-line-strong:#51545e;--z-ink:#f2f3f6;--z-ink-2:#bbbfc9;--z-muted:#a1a7b3;--z-accent:#80afff;--z-accent-hover:#a6c8ff;--z-accent-soft:#21304a;--z-accent-ink:#afcdff;--z-on-accent:#101a29;--z-fill:#80afff;--z-fill-hover:#a6c8ff;--z-nav:#121316;--z-nav-ink:#bbbfc9;--z-nav-muted:#a1a7b3;--z-nav-hover:#212329;--z-nav-active:#30323a;--z-nav-strong:#f2f3f6;--z-nav-line:#2c2e34;--z-card:#202736;--z-card-hover:#273246;--z-card-border:#303238;--z-card-edge:#6699ee;--z-card-text:#f2f3f6;--z-grid:#303238;--lesson-tint:12%}
+html[data-design="ny"][data-skin="phone"]{--z-font:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;--z-head:var(--z-font);--z-size:14px;--d-radius:10px;--d-radius-sm:6px;--d-shadow:none;--d-shadow-sm:none;--d-primary:var(--z-fill);--d-primary-hover:var(--z-fill-hover);--d-on-primary:var(--z-on-accent)}
+html[data-design="ny"][data-skin="phone"] :is(h1,h2,h3,.pagehead h1,.schedule-header h2,.dialoghead h2){font-family:var(--z-font);font-weight:600;letter-spacing:normal}
+html[data-design="ny"][data-skin="phone"] :is(.btn,.iconbtn,.search,.assignment-tabs,.assignment-tabs button,.feature-tabs button,.tr-subject-choice){border-radius:7px;box-shadow:none}
+html[data-design="ny"][data-skin="phone"] :is(.profileform,.profile-app-card,.module-panel,.gc-compose,.training-compose,.module-chat-compose,.exam-card,.assignment-section){border-radius:10px;box-shadow:none}
+html[data-design="ny"][data-skin="phone"] .topbar{background:var(--z-surface);border-bottom:1px solid var(--z-line)}
+html[data-design="ny"][data-skin="phone"] .pagehead h1{font-size:23px}
+html[data-design="ny"][data-skin="phone"] .schedule-shell{box-shadow:none;border:0;background:var(--z-surface)}
+html[data-design="ny"][data-skin="phone"] .schedule-header .schedule-date{font:600 22px/1.3 var(--z-font);color:var(--z-ink);letter-spacing:normal}
+html[data-design="ny"][data-skin="phone"] .weekly-shell .week-title-row{display:none}
+html[data-design="ny"][data-skin="phone"] .schedule-shell .schedule-switch{padding:3px;background:var(--z-sunken);border:0;border-radius:8px;box-shadow:none}
+html[data-design="ny"][data-skin="phone"] .schedule-shell .schedule-switch button{border:0;border-radius:6px;background:transparent;font:500 13px var(--z-font)}
+html[data-design="ny"][data-skin="phone"] .schedule-shell .schedule-switch button[aria-pressed=true]{background:var(--z-surface);color:var(--z-ink);box-shadow:0 1px 3px #0002}
+html[data-design="ny"][data-skin="phone"] .weekly-grid{border:1px solid var(--z-line);border-radius:10px}
+html[data-design="ny"][data-skin="phone"] .weekly-grid :is(.weekly-day,.weekly-corner,.weekly-times,.weekly-column){background:var(--z-surface)}
+html[data-design="ny"][data-skin="phone"] .weekly-shell .weekly-day .weekly-day-pill button:is(.today,.selected,:not(.selected)){background:transparent;box-shadow:none;border:0;display:flex;flex-direction:row;align-items:center;gap:5px}
+html[data-design="ny"][data-skin="phone"] .weekly-shell .weekly-day .weekly-day-pill button:is(.today,.selected,:not(.selected)) :is(strong,span){color:var(--z-ink-2);font:400 13px var(--z-font)}
+html[data-design="ny"][data-skin="phone"] .weekly-shell .weekly-day .weekly-day-pill button.selected.today strong{background:var(--z-fill);color:var(--z-on-accent);padding:5px;border-radius:50%;min-width:26px}
+html[data-design="ny"][data-skin="phone"] .weekly-shell .weekly-day .weekly-day-pill button:is(.selected,:not(.selected)):hover{background:var(--z-sunken)}
+html[data-design="ny"][data-skin="phone"] .schedule-event{--lesson:#4d89ed}
+html[data-design="ny"][data-skin="phone"] .subject-vø{--lesson:#20a699}
+html[data-design="ny"][data-skin="phone"] .subject-da{--lesson:#c77a46}
+html[data-design="ny"][data-skin="phone"] .subject-en{--lesson:#5483c7}
+html[data-design="ny"][data-skin="phone"] .subject-hi{--lesson:#ae8642}
+html[data-design="ny"][data-skin="phone"] .subject-ma{--lesson:#9661ee}
+html[data-design="ny"][data-skin="phone"] .subject-sp{--lesson:#e64c73}
+html[data-design="ny"][data-skin="phone"] .subject-iø{--lesson:#439e86}
+html[data-design="ny"][data-skin="phone"] .schedule-shell .schedule-event:is(.weekly-event,.daily-event):not(.cancelled,.changed,.exam-event){
+ background:color-mix(in srgb,var(--lesson) var(--lesson-tint),var(--z-surface));border:0;border-left:3px solid color-mix(in srgb,var(--lesson) 75%,var(--z-surface));border-radius:5px;color:var(--z-ink);box-shadow:none}
+html[data-design="ny"][data-skin="phone"] .schedule-shell .schedule-event:hover{--lesson-tint:19%}
+html[data-design="ny"][data-skin="phone"] .weekly-grid .weekly-event:not(.cancelled) .schedule-module-heading{font:600 13px/17px var(--z-font);color:var(--z-ink)}
+html[data-design="ny"][data-skin="phone"] .weekly-grid .weekly-event:not(.cancelled) .schedule-module-topic{font:400 12px/16px var(--z-font);color:var(--z-ink-2)}
+html[data-design="ny"][data-skin="phone"] .weekly-grid .weekly-event .lesson-place{font:400 11px/15px var(--z-font);color:var(--z-muted);margin-top:auto}
+html[data-design="ny"][data-skin="phone"] :is(.assignment-row,.homework-module:not(.cancelled,.changed)){box-shadow:none;border:0;border-bottom:1px solid var(--z-line);border-radius:0;background:var(--z-surface);color:var(--z-ink);padding-block:15px}
+html[data-design="ny"][data-skin="phone"] :is(.assignment-row,.homework-module:not(.cancelled,.changed)):hover{background:var(--z-surface-2)}
+html[data-design="ny"][data-skin="phone"] .assignment-row-main strong{font:500 15px/1.4 var(--z-font);order:-1}
+html[data-design="ny"][data-skin="phone"] .assignment-row-main small{color:var(--z-muted);font-weight:400}
+html[data-design="ny"][data-skin="phone"] .weekly-shell .weekly-scroll{box-shadow:none;border:0;border-radius:10px}
+html[data-design="ny"][data-skin="phone"] .weekly-shell .weekly-grid{overflow:hidden}
+html[data-design="ny"][data-skin="phone"] .schedule-shell .schedule-header.reference-header{padding-block:6px 18px}
+html[data-design="ny"][data-skin="phone"] .schedule-header .schedule-round-actions .schedule-round-button{border:0;background:transparent;box-shadow:none;color:var(--z-ink-2);border-radius:7px}
+html[data-design="ny"][data-skin="phone"] .schedule-header .schedule-round-actions .schedule-round-button:hover{background:var(--z-sunken)}
+html[data-design="ny"][data-skin="phone"] .weekly-shell .weekly-day .weekly-day-pill button.selected.today span{color:var(--z-accent)}
+html[data-design="ny"][data-skin="phone"] .weekly-shell .weekly-day .weekly-day-pill button strong{font-weight:600}
+html[data-design="ny"][data-skin="phone"] .weekly-shell .weekly-slot-time{color:var(--z-muted);font-variant-numeric:tabular-nums}
+html[data-design="ny"][data-skin="phone"] .weekly-shell .weekly-event .module-content-badge svg{fill:none;stroke:var(--z-muted)}
+html[data-design="ny"][data-skin="phone"] .weekly-shell .weekly-event:not(.cancelled,.changed,.exam-event){padding-inline:10px}
+html[data-design="ny"][data-skin="phone"] .weekly-shell .weekly-event.weekly-shared{padding-inline:3px}
+html[data-design="ny"][data-skin="phone"] .assignment-row .assignment-badge:not(.absence,.missing){background:none;font-weight:400}
+html[data-design="ny"][data-skin="phone"] #trainingWelcome .tr-subject-choice{background:var(--z-surface);border:0;border-bottom:1px solid var(--z-line);border-radius:0;box-shadow:none}
+html[data-design="ny"][data-skin="phone"] #trainingWelcome .tr-subject-choice:hover{background:var(--z-surface-2)}
+html[data-design="ny"][data-skin="phone"] #trPickTitle{font:600 23px/1.3 var(--z-font);letter-spacing:normal}
+@media(max-width:1000px){
+ html[data-design="ny"][data-skin="phone"] .schedule-header .schedule-date{font-size:17px}
+ html[data-design="ny"][data-skin="phone"] .weekly-shell .weekly-event:not(.cancelled,.changed,.exam-event){padding-inline:4px}
+ html[data-design="ny"][data-skin="phone"] .weekly-shell .weekly-day .weekly-day-pill button span{font-size:0}
+ html[data-design="ny"][data-skin="phone"] .weekly-shell .weekly-day .weekly-day-pill button span:before{content:attr(data-short);font-size:12px}
+}
+html[data-design="ny"][data-skin="phone"] #assignmentList{border:0;border-radius:0}
+html[data-design="ny"][data-skin="phone"] #assignmentList .assignment-column-head{background:transparent}
+html[data-design="ny"][data-skin="phone"] #assignmentList:has(.assignment-week) .assignment-column-head{display:none}
+html[data-design="ny"][data-skin="phone"] #assignmentList .assignment-week{margin:24px 0 6px;font:600 14px var(--z-font);color:var(--z-ink)}
+html[data-design="ny"][data-skin="phone"] #assignmentList .assignment-row{padding-inline:10px}
+html[data-design="ny"][data-skin="phone"] #assignmentList .assignment-row .assignment-badge:is(.waiting,.submitted){font:400 13px var(--z-font);background:transparent!important;color:var(--z-accent)!important;padding:0}
+html[data-design="ny"][data-skin="phone"] #assignmentList .assignment-row .assignment-badge.submitted{color:var(--green)!important}
+html[data-design="ny"][data-skin="phone"] .weekly-shell .weekly-event .module-content-badge svg path{fill:none!important;stroke:var(--z-muted)!important}
+@media(max-width:1000px){
+ html[data-design="ny"][data-skin="phone"] .weekly-shell .weekly-scroll{overflow:auto!important}
+ html[data-design="ny"][data-skin="phone"] .weekly-shell .weekly-scroll .weekly-grid{min-width:685px!important}
+}
